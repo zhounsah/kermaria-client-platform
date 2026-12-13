@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import Script from "next/script";
 import { base, tr, type Profile } from "../lib/model";
 export function Tour({
@@ -9,6 +10,34 @@ export function Tour({
   chapters: Profile["chapters"];
   production: number[];
 }) {
+  const [loadScene, enable] = useState(false);
+  useEffect(() => {
+    const section = document.getElementById("tour")!;
+    const onHash = () => {
+      if (
+        /^#(baies|stockage|eclate|prod|cpu|raid|facade|memoire|tour)$/.test(
+          location.hash,
+        )
+      )
+        enable(true);
+    };
+    onHash();
+    window.addEventListener("hashchange", onHash);
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          enable(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "500px" },
+    );
+    io.observe(section);
+    return () => {
+      io.disconnect();
+      window.removeEventListener("hashchange", onHash);
+    };
+  }, []);
   const t = tr(en),
     title = t(String(chapters[0][3])).split("\n");
   return (
@@ -19,6 +48,7 @@ export function Tour({
           <canvas id="mark" aria-hidden="true"></canvas>
           <img
             id="still"
+            loading="lazy"
             alt=""
             hidden
             width="1280"
@@ -52,14 +82,14 @@ export function Tour({
         </div>
         <div id="copy">
           <div id="kicker"></div>
-          <h1 id="headline" aria-live="polite">
+          <h2 id="headline" aria-live="polite">
             {title[0]} <span>{title[1]}</span>
-          </h1>
+          </h2>
           <p id="subtitle">{t(String(chapters[0][4]))}</p>
           <div className="choices">
             <button id="action">{t("Chargement…|Loading…")}</button>
             <button id="learn" aria-haspopup="dialog">
-              {t("Mon parcours|My journey")}
+              {t("En détail|Learn more")}
             </button>
           </div>
         </div>
@@ -118,11 +148,13 @@ export function Tour({
           ),
         }}
       />
-      <Script
-        type="module"
-        src={base + "/bundle/tour.js"}
-        strategy="afterInteractive"
-      />
+      {loadScene && (
+        <Script
+          type="module"
+          src={base + "/bundle/tour.js"}
+          strategy="afterInteractive"
+        />
+      )}
     </>
   );
 }

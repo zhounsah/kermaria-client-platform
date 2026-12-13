@@ -6,6 +6,26 @@ try {
     channel: process.env.BROWSER_CHANNEL || "msedge",
   });
   try {
+    for (const [lang, route] of [
+      ["fr", "index"],
+      ["en", "en"],
+    ]) {
+      const preview = await browser.newPage({
+        viewport: { width: 1200, height: 710 },
+        reducedMotion: "reduce",
+      });
+      await preview.goto(server.url + "/" + route + ".html");
+      await preview.addStyleTag({
+        content:
+          "#about{min-height:630px;padding:24px 0}.personal-actions,.profiles,.to-path{display:none!important}",
+      });
+      await preview.screenshot({
+        clip: { x: 0, y: 80, width: 1200, height: 630 },
+        path: "out/bundle/intro-" + lang + ".jpg",
+        quality: 92,
+      });
+      await preview.close();
+    }
     for (const id of ["cv", "resume"]) {
       const page = await browser.newPage();
       await page.goto(server.url + "/" + id + ".html");

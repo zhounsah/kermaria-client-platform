@@ -1,3 +1,4 @@
+import { Introduction } from "./Introduction";
 import { useState, useEffect } from "react";
 import { Frame } from "./Frame";
 import { Tour } from "./Tour";
@@ -23,7 +24,9 @@ function Story({ p, en }: { p: Profile; en: boolean }) {
           {p.story.map((x) => (
             <p key={x}>{t(x)}</p>
           ))}
-          <a href="#infra">{t("Les chiffres de la G6 ↓|G6 in numbers ↓")}</a>
+          <a className="discover" href="#tour">
+            {t("Visiter le PowerEdge en 3D ↓|Explore the PowerEdge in 3D ↓")}
+          </a>
         </div>
         <div className="blue">
           <div role="group" aria-label={t("Génération|Generation")}>
@@ -459,12 +462,9 @@ export function Home({ p, en }: { p: Profile; en: boolean }) {
       url={home(en)}
       alt={home(!en)}
       title={p.name + " · " + t("Systèmes et réseaux|Systems and networks")}
-      desc={t(String(p.chapters[0][4]))}
+      desc={t(p.introduction.role) + ". " + t(p.introduction.text)}
     >
-      <Tour en={en} production={p.production} chapters={p.chapters} />
-      <Story p={p} en={en} />
-      <Projects list={p.projects} en={en} />
-      <Infra p={p} en={en} />
+      <Introduction p={p} en={en} />
       <section id="path">
         <h2>{t("Mon parcours|My journey")}</h2>
         <div className="bio">
@@ -486,6 +486,10 @@ export function Home({ p, en }: { p: Profile; en: boolean }) {
           </div>
         ))}
       </section>
+      <Projects list={p.projects} en={en} />
+      <Story p={p} en={en} />
+      <Tour en={en} production={p.production} chapters={p.chapters} />
+      <Infra p={p} en={en} />
       <section id="zit">
         <h2>Zachary IT</h2>
         <div className="bio">

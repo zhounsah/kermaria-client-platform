@@ -27,9 +27,40 @@ try {
       if (m.type() === "error") errors.add(m.text().slice(0, 200));
     });
     await page.goto(url + "/index.html");
+    await page.locator("#identity").waitFor();
+    assert.equal(await page.locator("h1").count(), 1);
+    assert.equal(await page.locator("h1").textContent(), p.name);
+    assert.equal(
+      await page.locator(".profession").innerText(),
+      p.introduction.role.split("|")[0],
+    );
+    assert.equal(await page.locator('#about a[href="#projects"]').count(), 1);
+    assert.equal(await page.locator('#about a[href$="/cv.html"]').count(), 1);
+    assert.equal(await page.locator('#about a[href="#contact"]').count(), 1);
+    assert.equal(
+      await page.evaluate(
+        () =>
+          document.querySelector("#tour").getBoundingClientRect().top >
+          innerHeight,
+      ),
+      true,
+    );
+    assert.equal(
+      await page.evaluate(() =>
+        performance
+          .getEntriesByType("resource")
+          .some((r) => r.name.endsWith("/bundle/three.js")),
+      ),
+      false,
+    );
+    await page.waitForTimeout(800);
+    await page.screenshot({ path: "artifacts/home.jpg", quality: 94 });
+    await page.click("#about .to-path");
+    await page.waitForURL(/#path$/);
+    await page.click('#nav a[href="#tour"]');
     await page.locator("#chapters button").first().waitFor();
     assert.equal(await page.locator("#chapters button").count(), 12);
-    await page.screenshot({ path: "artifacts/home.jpg", quality: 90 });
+    await page.screenshot({ path: "artifacts/tour.jpg", quality: 90 });
     const maxError = await page.evaluate(async (root) => {
       const { drivePose } = await import(root + "/bundle/director.js");
       const { bayX } = await import(root + "/bundle/hardware.js");
@@ -91,7 +122,7 @@ try {
     await page.waitForURL(/\/en\//);
     await page.click(".logo");
     await page.waitForURL(/\/en.html/);
-    await page.locator("#chapters button").first().waitFor();
+    await page.locator("#identity").waitFor();
     await page.click("#theme");
     for (const width of [1920, 1366, 1024, 901, 900, 768, 390, 320]) {
       await page.setViewportSize({ width, height: width > 900 ? 810 : 844 });
@@ -105,10 +136,22 @@ try {
     }
     for (const c of ["#prod", "#baies", "#eclate"]) {
       await page.goto(url + "/index.html" + c);
+      await page.locator("#chapters button").first().waitFor();
       await page.waitForTimeout(300);
+      assert.equal(
+        await page.evaluate(
+          () =>
+            Math.abs(
+              document.querySelector("#tour").getBoundingClientRect().top,
+            ) < 80,
+        ),
+        true,
+      );
     }
+    assert.equal(await page.locator("#nav").isVisible(), false);
     await page.click("#menuTrigger");
-    await page.click('a[href="#infra"]');
+    assert.equal(await page.locator("#nav").isVisible(), true);
+    await page.click('#nav a[href="#story"]');
     assert.equal(
       await page.getAttribute("#menuTrigger", "aria-expanded"),
       "false",

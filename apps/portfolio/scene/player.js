@@ -84,9 +84,7 @@ function toolbar() {
   $("#action").innerHTML = icon(s) + a;
   $("#play").innerHTML = icon(s);
   $("#play").setAttribute("aria-label", a);
-  $("#learn").textContent = langText(
-    index === 0 ? "Mon parcours|My journey" : "En détail|Learn more",
-  );
+  $("#learn").textContent = langText("En détail|Learn more");
   $("#sound").innerHTML = icon(sound ? "music" : "mute");
   $("#sound").setAttribute("aria-pressed", String(sound));
   $("#sound").title = langText(
@@ -300,13 +298,9 @@ seek.oninput = () => {
   draw();
   toolbar();
 };
-function linkTo(id) {
-  if (document.fullscreenElement) document.exitFullscreen();
-  location.hash = id;
-}
 $("#learn").onclick = () => {
   pause();
-  if (!index) return linkTo("path");
+
   $("#modalIndex").textContent = langText(chapters[index][2]);
   $("#modalName").textContent = langText(chapters[index][3]).replace("\n", " ");
   $("#explain").textContent = langText(chapters[index][6]);
@@ -368,7 +362,7 @@ function openView() {
       rig.control.top = true;
       draw();
     }
-    window.scrollTo({ top: 0, behavior: "instant" });
+    tour.scrollIntoView({ block: "start", behavior: "instant" });
   }
 }
 addEventListener("hashchange", openView);

@@ -10,6 +10,7 @@ export type Project = {
   link?: string;
 };
 export type Profile = {
+  introduction: { school: string; region: string; role: string; text: string };
   cvBusiness?: string;
   cvIntro?: string;
   name: string;

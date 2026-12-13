@@ -77,7 +77,7 @@
       0,
       "Accueil|Home",
       "Simulation",
-      "Alex\nMartin",
+      "PowerEdge\nR740xd",
       "Données fictives|Sample data",
       "Demo",
       "Présentation du projet|Project overview"
@@ -181,5 +181,11 @@
       "Demo",
       "Présentation du projet|Project overview"
     ]
-  ]
+  ],
+  "introduction": {
+    "school": "Études informatiques|IT studies",
+    "region": "France",
+    "role": "Étudiant en informatique|IT student",
+    "text": "Mon parcours et mes projets.|My journey and projects."
+  }
 }

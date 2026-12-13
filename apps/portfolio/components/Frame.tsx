@@ -31,12 +31,12 @@ export function Frame({
   const [expanded, expand] = useState(false);
   const section = (id: string) => (url === home(en) ? "" : home(en)) + "#" + id;
   const nav = [
-    ["story", "HOME.BZH"],
-    ["photos", "Photos"],
-    ["projects", "Projets|Projects"],
-    ["infra", "Infra"],
+    ["about", "À propos|About"],
     ["path", "Parcours|Journey"],
+    ["projects", "Projets|Projects"],
     ["skills", "Compétences|Skills"],
+    ["story", "HOME.BZH"],
+    ["tour", "Visite 3D|3D tour"],
     ["zit", "Zachary IT"],
     ["watch", "Veille|Notes"],
     ["contact", "Contact"],
@@ -59,7 +59,9 @@ export function Frame({
         <meta property="og:url" content={canonical(url)} />
         <meta
           property="og:image"
-          content={canonical(base + "/render/poster0.webp")}
+          content={canonical(
+            base + (en ? "/bundle/intro-en.jpg" : "/bundle/intro-fr.jpg"),
+          )}
         />
       </Head>
       <a href="#home" className="skip">
@@ -77,13 +79,11 @@ export function Frame({
           ZHH
         </a>
         <nav id="nav" data-open={expanded}>
-          {nav
-            .filter(([id]) => id !== "photos" || p.photos.length)
-            .map(([id, text]) => (
-              <a key={id} href={section(id)} onClick={() => expand(false)}>
-                {t(text)}
-              </a>
-            ))}
+          {nav.map(([id, text]) => (
+            <a key={id} href={section(id)} onClick={() => expand(false)}>
+              {t(text)}
+            </a>
+          ))}
           <a href={base + (en ? "/resume.html" : "/cv.html")}>CV</a>
         </nav>
         <aside>
