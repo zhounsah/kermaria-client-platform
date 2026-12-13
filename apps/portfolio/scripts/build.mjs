@@ -23,6 +23,17 @@ if (
   profile.projects.some((p) => !/^[a-z0-9-]+$/.test(p.id))
 )
   throw Error("Invalid project id");
+if (
+  !profile.projects.length ||
+  !profile.chapters?.length ||
+  profile.chapters.length !== 12
+)
+  throw Error("Missing project or chapter");
+if (profile.contact.web && !profile.contact.web.startsWith("https://"))
+  throw Error("Invalid public link");
+for (const key of ["linkedin", "github"])
+  if (profile.contact[key] && !profile.contact[key].startsWith("https://"))
+    throw Error("Invalid social link");
 const target = "public/bundle";
 mkdirSync(target, { recursive: true });
 mkdirSync("generated", { recursive: true });
@@ -59,6 +70,14 @@ for (const n of ["hardware", "director", "labels", "player"])
     "scene/" + n + ".js",
     join(target, n === "player" ? "tour.js" : n + ".js"),
   );
+write(
+  join(target, "version.json"),
+  JSON.stringify({
+    name: "portfolio",
+    version: require("../package.json").version,
+    example: !process.env.PORTFOLIO_CONTENT,
+  }),
+);
 const task = process.argv.includes("--dev") ? "dev" : "build";
 const result = spawnSync(
   process.execPath,
@@ -77,6 +96,8 @@ if (task === "build") {
     const urls = [
       "/",
       "/en.html",
+      "/cv.html",
+      "/resume.html",
       ...profile.projects.flatMap((p) =>
         ["fr", "en"].map((l) => "/" + l + "/" + p.id + ".html"),
       ),

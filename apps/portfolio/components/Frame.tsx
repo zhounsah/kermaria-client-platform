@@ -28,6 +28,7 @@ export function Frame({
   const canonical = (s: string) =>
     "https://zacharyhounsa.ovh" +
     s.slice(base.length).replace("/index.html", "/");
+  const [expanded, expand] = useState(false);
   const section = (id: string) => (url === home(en) ? "" : home(en)) + "#" + id;
   const nav = [
     ["story", "HOME.BZH"],
@@ -64,18 +65,26 @@ export function Frame({
       <a href="#home" className="skip">
         {t("Aller au contenu|Skip to content")}
       </a>
-      <header>
+      <header
+        onKeyDown={(e) => {
+          if (e.key === "Escape") {
+            expand(false);
+            document.getElementById("menuTrigger")?.focus();
+          }
+        }}
+      >
         <a className="logo" href={home(en)} translate="no">
           ZHH
         </a>
-        <nav>
+        <nav id="nav" data-open={expanded}>
           {nav
             .filter(([id]) => id !== "photos" || p.photos.length)
             .map(([id, text]) => (
-              <a key={id} href={section(id)}>
+              <a key={id} href={section(id)} onClick={() => expand(false)}>
                 {t(text)}
               </a>
             ))}
+          <a href={base + (en ? "/resume.html" : "/cv.html")}>CV</a>
         </nav>
         <aside>
           <a
@@ -99,6 +108,14 @@ export function Frame({
             }}
           >
             ◐
+          </button>
+          <button
+            id="menuTrigger"
+            aria-controls="nav"
+            aria-expanded={expanded}
+            onClick={() => expand(!expanded)}
+          >
+            {expanded ? t("Fermer|Close") : "Menu"}
           </button>
         </aside>
       </header>

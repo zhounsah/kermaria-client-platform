@@ -400,9 +400,14 @@ function Slides({ en }: { en: boolean }) {
     const sections = [...document.querySelectorAll("main>section,footer")];
     let i = 0;
     const jump = () => sections[i]?.scrollIntoView({ block: "start" });
+    const sync = () => {
+      if (!document.fullscreenElement) set(false);
+    };
+    document.addEventListener("fullscreenchange", sync);
     const onkey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         set(false);
+        if (document.fullscreenElement) void document.exitFullscreen();
         return;
       }
       if ((e.target as HTMLElement)?.closest("dialog,input,#tour button"))
@@ -420,13 +425,22 @@ function Slides({ en }: { en: boolean }) {
     };
     jump();
     window.addEventListener("keydown", onkey);
-    return () => window.removeEventListener("keydown", onkey);
+    return () => {
+      window.removeEventListener("keydown", onkey);
+      document.removeEventListener("fullscreenchange", sync);
+    };
   }, [active]);
   return (
     <button
       className={active ? "presenting" : "pill"}
       aria-pressed={active}
-      onClick={() => set(!active)}
+      onClick={() => {
+        if (active && document.fullscreenElement)
+          void document.exitFullscreen();
+        if (!active && document.fullscreenEnabled)
+          void document.documentElement.requestFullscreen().catch(() => {});
+        set(!active);
+      }}
     >
       {t(
         active

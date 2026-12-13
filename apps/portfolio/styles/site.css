@@ -197,3 +197,14 @@ header {
     font-size: 10pt;
   }
 }
+
+#menuTrigger{display:none}
+@media(min-width:901px) and (max-width:1180px){
+  body>header nav{gap:1vw}body>header nav a{font-size:13px}
+}
+@media(max-width:900px){
+ #menuTrigger{display:inline-flex;align-items:center;font-size:14px}
+ body>header #nav{display:none}
+ body>header #nav[data-open=true]{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding-top:10px}
+ #nav a{font-size:15px;line-height:2;padding:6px 12px;border-radius:12px;background:var(--card)}
+}
