@@ -1,3 +1,11 @@
+# Recette du portfolio 2.0.0-rc.2 · 13 décembre 2026
+
+Révision applicative `9791d72`, release DEV `portfolio-9791d72-20261213141706`. Lot précédent pour revenir à la RC1 uniquement : `portfolio-f944a8e-20261213132033`. Archive DEV SHA-256 `8075e21e5e0230685f98729644e35049aa425a84959a8b4c23010e709c301d38`.
+
+Le champ bilingue `introduction` du profil est requis. Il comprend `school`, `region` (mention complémentaire, par exemple la promotion), `role` et `text`. Le premier chapitre de la visite décrit désormais le matériel. Garder les champs CV indépendants. Pour revenir à la RC1, reprendre également le profil archivé avec cette version.
+
+Contrôles réussis sur le profil personnalisé, 32 pages, 8 largeurs simulées, deux langues, menu mobile, présentation, galerie, PDF et chapitres. Chargement 3D différé sur la page principale. Navigation directe vérifiée sur les arrêts techniques. Deux nouveaux visuels sociaux générés par rendu du premier écran. 116 fichiers DEV identiques à l’export local via HTTPS, noindex vérifié. Identifiants de build commerciaux DEV et PROD inchangés. Aucun changement de routage public. Refaire la recette à la racine avant la bascule.
+
 # Recette du portfolio 2.0.0-rc.1 · 13 décembre 2026
 
 Branche `codex/portfolio-v2-rc` issue de `origin/main` à `8f00f8e`. Révision applicative livrée `f944a8e`. Le lot est une RC sur DEV. Aucune mise en production ni fusion. La version de la vitrine n'a pas changé.
