@@ -1,0 +1,4 @@
+generated/
+public/bundle/
+artifacts/
+next-env.d.ts

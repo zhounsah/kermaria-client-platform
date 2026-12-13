@@ -1,0 +1,97 @@
+import { spawnSync } from "node:child_process";
+import { createRequire } from "node:module";
+import {
+  readFileSync as read,
+  writeFileSync as write,
+  mkdirSync,
+  copyFileSync,
+} from "node:fs";
+import { join, resolve } from "node:path";
+const require = createRequire(import.meta.url);
+const folder = resolve(process.env.PORTFOLIO_CONTENT || "example");
+const profile = JSON.parse(read(join(folder, "profile.json"), "utf8"));
+const prefix = process.env.PORTFOLIO_BASE ?? "/portfolio-v2";
+if (profile.photos.length !== 0 && profile.photos.length !== 4)
+  throw Error("Use either zero or four photos");
+if (
+  profile.production.length !== 3 ||
+  !profile.production.every((n) => Number.isSafeInteger(n) && n > 0 && n <= 27)
+)
+  throw Error("Check VM allocation");
+if (
+  profile.projects.length !== new Set(profile.projects.map((p) => p.id)).size ||
+  profile.projects.some((p) => !/^[a-z0-9-]+$/.test(p.id))
+)
+  throw Error("Invalid project id");
+const target = "public/bundle";
+mkdirSync(target, { recursive: true });
+mkdirSync("generated", { recursive: true });
+write("generated/profile.json", JSON.stringify(profile));
+for (let i = 0; i < 4; i++) {
+  const path = join(target, "photo" + i + ".webp");
+  if (!profile.photos.length) {
+    if (require("node:fs").existsSync(path))
+      require("node:fs").unlinkSync(path);
+    continue;
+  }
+  const bytes = read(join(folder, "photo" + i + ".webp"));
+  if (
+    bytes.toString("ascii", 8, 12) !== "WEBP" ||
+    ["EXIF", "XMP ", "IPTC"].some((k) => bytes.includes(k))
+  )
+    throw Error("Unsafe metadata in photo " + i);
+  write(path, bytes);
+}
+copyFileSync(
+  "node_modules/three/build/three.module.min.js",
+  join(target, "three.js"),
+);
+copyFileSync("node_modules/three/LICENSE", join(target, "three-license.txt"));
+for (const i of [10, 11])
+  copyFileSync(
+    profile.photos.length
+      ? join(folder, "poster" + i + ".webp")
+      : "public/render/poster0.webp",
+    join(target, "poster" + i + ".webp"),
+  );
+for (const n of ["hardware", "director", "labels", "player"])
+  copyFileSync(
+    "scene/" + n + ".js",
+    join(target, n === "player" ? "tour.js" : n + ".js"),
+  );
+const task = process.argv.includes("--dev") ? "dev" : "build";
+const result = spawnSync(
+  process.execPath,
+  [require.resolve("next/dist/bin/next"), task, "--webpack"],
+  { stdio: "inherit" },
+);
+if (result.status !== 0) process.exit(result.status ?? 1);
+if (task === "build") {
+  write(
+    "out/robots.txt",
+    prefix
+      ? "User-agent: *\nDisallow: /\n"
+      : "User-agent: *\nAllow: /\nSitemap: https://zacharyhounsa.ovh/sitemap.xml\n",
+  );
+  if (!prefix) {
+    const urls = [
+      "/",
+      "/en.html",
+      ...profile.projects.flatMap((p) =>
+        ["fr", "en"].map((l) => "/" + l + "/" + p.id + ".html"),
+      ),
+    ];
+    write(
+      "out/sitemap.xml",
+      '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+        urls
+          .map(
+            (p) => "<url><loc>https://zacharyhounsa.ovh" + p + "</loc></url>",
+          )
+          .join("") +
+        "</urlset>",
+    );
+  }
+}
+
+if (task === "build") await import("./pdf.mjs");

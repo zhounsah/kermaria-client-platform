@@ -1,0 +1,185 @@
+{
+  "name": "Alex Martin",
+  "date": "2026",
+  "bio": [
+    "Systèmes et réseaux|Systems and networks"
+  ],
+  "career": [
+    [
+      "2026",
+      "Campus",
+      "Formation|Training"
+    ],
+    [
+      "2025",
+      "École|School",
+      "Projet|Project"
+    ]
+  ],
+  "story": [
+    "Un projet de démonstration.|A sample project."
+  ],
+  "milestones": [
+    [
+      "2026",
+      "Début|Start"
+    ]
+  ],
+  "business": [
+    "Exemple de présentation.|Sample introduction."
+  ],
+  "contact": {
+    "email": "demo@example.org",
+    "tel": "",
+    "web": "https://example.org/",
+    "address": "",
+    "linkedin": "",
+    "github": ""
+  },
+  "photos": [],
+  "production": [
+    9,
+    4,
+    2
+  ],
+  "metrics": [
+    [
+      "3",
+      "Hôtes|Hosts"
+    ]
+  ],
+  "ops": [
+    "Démonstration|Demo"
+  ],
+  "projects": [
+    {
+      "id": "sample",
+      "title": "Réseau|Network",
+      "category": "Campus",
+      "lead": "Exemple|Example",
+      "role": "Projet|Project",
+      "work": "Réseau|Network",
+      "result": "Schéma|Diagram",
+      "skills": [
+        "LAN"
+      ]
+    }
+  ],
+  "watch": [
+    [
+      "01",
+      "Journal|Notes",
+      "Exemple|Example"
+    ]
+  ],
+  "chapters": [
+    [
+      0,
+      "Accueil|Home",
+      "Simulation",
+      "Alex\nMartin",
+      "Données fictives|Sample data",
+      "Demo",
+      "Présentation du projet|Project overview"
+    ],
+    [
+      7,
+      "Façade|Front",
+      "Simulation",
+      "Simulation\n3D",
+      "Données fictives|Sample data",
+      "Demo",
+      "Présentation du projet|Project overview"
+    ],
+    [
+      16,
+      "Stockage|Storage",
+      "Simulation",
+      "Simulation\n3D",
+      "Données fictives|Sample data",
+      "Demo",
+      "Présentation du projet|Project overview"
+    ],
+    [
+      26,
+      "RAID 6",
+      "Simulation",
+      "Simulation\n3D",
+      "Données fictives|Sample data",
+      "Demo",
+      "Présentation du projet|Project overview"
+    ],
+    [
+      36,
+      "NVMe",
+      "Simulation",
+      "Simulation\n3D",
+      "Données fictives|Sample data",
+      "Demo",
+      "Présentation du projet|Project overview"
+    ],
+    [
+      46,
+      "Ventilation|Airflow",
+      "Simulation",
+      "Simulation\n3D",
+      "Données fictives|Sample data",
+      "Demo",
+      "Présentation du projet|Project overview"
+    ],
+    [
+      56,
+      "CPU",
+      "Simulation",
+      "Simulation\n3D",
+      "Données fictives|Sample data",
+      "Demo",
+      "Présentation du projet|Project overview"
+    ],
+    [
+      66,
+      "Mémoire|Memory",
+      "Simulation",
+      "Simulation\n3D",
+      "Données fictives|Sample data",
+      "Demo",
+      "Présentation du projet|Project overview"
+    ],
+    [
+      76,
+      "Système|Boot",
+      "Simulation",
+      "Simulation\n3D",
+      "Données fictives|Sample data",
+      "Demo",
+      "Présentation du projet|Project overview"
+    ],
+    [
+      86,
+      "Éclaté|Assembly",
+      "Simulation",
+      "Simulation\n3D",
+      "Données fictives|Sample data",
+      "Demo",
+      "Présentation du projet|Project overview"
+    ],
+    [
+      96,
+      "Hyper-V",
+      "Simulation",
+      "Simulation\n3D",
+      "Données fictives|Sample data",
+      "Demo",
+      "Présentation du projet|Project overview"
+    ],
+    [
+      106,
+      "Parc|Hosts",
+      "Simulation",
+      "Simulation\n3D",
+      "Données fictives|Sample data",
+      "Demo",
+      "Présentation du projet|Project overview"
+    ]
+  ]
+}
