@@ -30,6 +30,36 @@ try {
     await page.locator("#chapters button").first().waitFor();
     assert.equal(await page.locator("#chapters button").count(), 12);
     await page.screenshot({ path: "artifacts/home.jpg", quality: 90 });
+    const maxError = await page.evaluate(async (root) => {
+      const { drivePose } = await import(root + "/bundle/director.js");
+      const { bayX } = await import(root + "/bundle/hardware.js");
+      let error = 0;
+      for (let tick = 0; tick <= 11700; tick++) {
+        for (let i = 0; i < 24; i++) {
+          const [x, y, z] = drivePose(tick / 100, i);
+          error = Math.max(
+            error,
+            Math.abs(x - bayX(i)),
+            Math.abs(y + 0.01),
+            -z,
+          );
+        }
+      }
+      return error;
+    }, url);
+    assert.equal(maxError, 0);
+    for (const i of [3, 4, 5, 6, 7, 8, 9, 10, 11]) {
+      await page.locator("#chapters button").nth(i).click();
+      assert.equal(
+        await page
+          .locator("#headline")
+          .innerText()
+          .then((s) => s.replace(/\s+/g, " ")),
+        p.chapters[i][3].split("|")[0].replace(/\s+/g, " "),
+      );
+    }
+    await page.locator("#chapters button").first().click();
+
     await page.click("#action");
     await page.waitForTimeout(500);
     await page.click("#play");
@@ -39,6 +69,11 @@ try {
     await page.click("#learn");
     await page.keyboard.press("Escape");
     await page.click("#g5");
+    await page.click("#path .pill");
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("Escape");
+    await page.locator("#path .pill").waitFor();
+
     assert.equal(await page.getAttribute("#g5", "aria-pressed"), "true");
     if (p.photos.length) {
       await page.locator(".shot").first().click();
@@ -72,12 +107,17 @@ try {
       await page.goto(url + "/index.html" + c);
       await page.waitForTimeout(300);
     }
+    await page.click("#menuTrigger");
     await page.click('a[href="#infra"]');
+    assert.equal(
+      await page.getAttribute("#menuTrigger", "aria-expanded"),
+      "false",
+    );
     assert.equal(
       await page.locator(".units i").count(),
       p.production.reduce((a, b) => a + b, 0),
     );
-    for (const file of ["cv", "resume"]) {
+    for (const file of ["cv", "resume", "cv-ats", "resume-ats"]) {
       const res = await page.request.get(url + "/bundle/" + file + ".pdf");
       assert.equal(res.status(), 200);
       assert.equal((await res.body()).toString("ascii", 0, 4), "%PDF");

@@ -34,7 +34,7 @@ for (let i = 0; i < 2; i++)
     (html[i].match(/<i style=/g) || []).length,
     src.production.reduce((a, b) => a + b, 0),
   );
-for (const name of ["cv", "resume"])
+for (const name of ["cv", "resume", "cv-ats", "resume-ats"])
   assert.equal(
     file("out/bundle/" + name + ".pdf").toString("ascii", 0, 4),
     "%PDF",
