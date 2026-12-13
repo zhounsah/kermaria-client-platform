@@ -1,0 +1,25 @@
+# Simulation uniquement. Remplacer les locations de l'ancien hôte portfolio, conserver ACME et TLS.
+location = / { return 302 https://zacharyhounsa.ovh/; }
+location = /index.html { return 302 https://zacharyhounsa.ovh/; }
+location = /skills.html { return 302 "https://zacharyhounsa.ovh/#skills"; }
+location = /contact.html { return 302 "https://zacharyhounsa.ovh/#contact"; }
+location = /experience.html { return 302 "https://zacharyhounsa.ovh/#path"; }
+location = /cyber.html { return 302 "https://zacharyhounsa.ovh/#watch"; }
+location ~ ^/projects(?:/index\.html|/)?$ { return 302 "https://zacharyhounsa.ovh/#projects"; }
+location = /projects/infrastructure-home-bzh.html { return 302 https://zacharyhounsa.ovh/fr/migration.html; }
+location = /projects/audit-saint-vincent.html { return 302 https://zacharyhounsa.ovh/fr/audit.html; }
+location = /projects/projets-nsi.html { return 302 https://zacharyhounsa.ovh/fr/nsi.html; }
+location = /projects/radio-saint-vincent.html { return 302 https://zacharyhounsa.ovh/fr/radio.html; }
+location = /projects/radio-the-vxsxons.html { return 302 https://zacharyhounsa.ovh/fr/vxsxons.html; }
+# Conserver les deux démos et leur code dans l'ancien public.
+location ~ ^/projects/(application-recettes|analyse-mot-de-passe)/?$ {
+    return 302 https://portfolio.zacharyhounsa.ovh/projects/$1/index.html;
+}
+location ~ ^/(?:conducteur\.pdf|projects/(?:application-recettes|analyse-mot-de-passe)/(?:index\.html|script\.js|styles\.css|source\.zip))$ {
+    rewrite ^/(.*)$ /portfolio/$1 break;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-Host $host;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_pass http://kermaria_webportal;
+}
+location / { return 404; }

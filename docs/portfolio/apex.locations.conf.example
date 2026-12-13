@@ -1,0 +1,22 @@
+# Simulation uniquement. Inclure dans le serveur TLS de l'apex après validation du propriétaire.
+# Racine de publication statique dédiée sur le WebPortal existant.
+# Les validations ACME, les certificats et les en-têtes TLS sont gérés par le serveur parent.
+location = / {
+    proxy_set_header Host portfolio.zacharyhounsa.ovh;
+    proxy_set_header X-Forwarded-Host portfolio.zacharyhounsa.ovh;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_set_header Cookie "";
+    proxy_set_header Authorization "";
+    proxy_pass http://kermaria_webportal/portfolio-v2/index.html;
+}
+location = /index.html { return 302 /$is_args$args; }
+location ~ ^/(?:en\.html|cv\.html|resume\.html|(?:fr|en)/[a-z0-9-]+\.html|zhh\.svg|robots\.txt|sitemap\.xml|(?:bundle|render|_next/static|_next/data)/[a-zA-Z0-9._/\[\]~-]+)$ {
+    rewrite ^/(.*)$ /portfolio-v2/$1 break;
+    proxy_set_header Host portfolio.zacharyhounsa.ovh;
+    proxy_set_header X-Forwarded-Host portfolio.zacharyhounsa.ovh;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_set_header Cookie "";
+    proxy_set_header Authorization "";
+    proxy_pass http://kermaria_webportal;
+}
+location / { return 404; }
