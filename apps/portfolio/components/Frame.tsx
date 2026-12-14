@@ -33,10 +33,11 @@ export function Frame({
   const nav = [
     ["about", "À propos|About"],
     ["path", "Parcours|Journey"],
+    ...(p.training ? [["formation", "Formation|Studies"]] : []),
     ["projects", "Projets|Projects"],
     ["skills", "Compétences|Skills"],
     ["story", "HOME.BZH"],
-    ["tour", "Visite 3D|3D tour"],
+    ["tour", "3D"],
     ["zit", "Zachary IT"],
     ["watch", "Veille|Notes"],
     ["contact", "Contact"],

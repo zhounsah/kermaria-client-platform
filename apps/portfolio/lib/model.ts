@@ -9,7 +9,46 @@ export type Project = {
   skills: string[];
   link?: string;
 };
+export type Programme = {
+  school: string;
+  campus: string;
+  course: string;
+  cohort: string;
+  fullname: string;
+  text: string;
+  alternance: string;
+  sources: [string, string][];
+  blocks: {
+    key: string;
+    ref: string;
+    name: string;
+    action: string;
+    description: string;
+    projects: string[];
+  }[];
+};
+export type Experience = {
+  period: string;
+  place: string;
+  title: string;
+  position: string;
+  summary: string;
+  note: string;
+  url?: string;
+  label?: string;
+};
+export type Portrait = {
+  title: string;
+  paragraphs: string[];
+  interests: [string, string][];
+  direction: string;
+};
 export type Profile = {
+  portrait?: Portrait;
+  training?: Programme;
+  experiences?: Experience[];
+  education?: [string, string, string][];
+
   introduction: { school: string; region: string; role: string; text: string };
   cvBusiness?: string;
   cvIntro?: string;

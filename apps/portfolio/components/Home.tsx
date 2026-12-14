@@ -1,3 +1,4 @@
+import { Journey } from "./Journey";
 import { Introduction } from "./Introduction";
 import { useState, useEffect } from "react";
 import { Frame } from "./Frame";
@@ -465,27 +466,14 @@ export function Home({ p, en }: { p: Profile; en: boolean }) {
       desc={t(p.introduction.role) + ". " + t(p.introduction.text)}
     >
       <Introduction p={p} en={en} />
-      <section id="path">
-        <h2>{t("Mon parcours|My journey")}</h2>
-        <div className="bio">
-          {p.bio.map((s) => (
-            <p key={s}>{t(s)}</p>
-          ))}
-        </div>
+      <Journey p={p} en={en}>
         <div className="actions">
           <a href={base + (en ? "/resume.html" : "/cv.html")}>
             {t("Consulter mon CV|View my résumé")}
           </a>
           <Slides en={en} />
         </div>
-        {p.career.map(([d, title, text]) => (
-          <div className="row" key={title}>
-            <small>{t(d)}</small>
-            <h3>{t(title)}</h3>
-            <p>{t(text)}</p>
-          </div>
-        ))}
-      </section>
+      </Journey>
       <Projects list={p.projects} en={en} />
       <Story p={p} en={en} />
       <Tour en={en} production={p.production} chapters={p.chapters} />

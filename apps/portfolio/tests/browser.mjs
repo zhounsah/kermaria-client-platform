@@ -57,6 +57,34 @@ try {
     await page.screenshot({ path: "artifacts/home.jpg", quality: 94 });
     await page.click("#about .to-path");
     await page.waitForURL(/#path$/);
+    if (p.portrait) {
+      for (const [i, [title, text]] of p.portrait.interests.entries()) {
+        await page.locator(".interest-picker button").nth(i).click();
+        assert.equal(
+          await page
+            .locator(".interest-picker [aria-pressed=true]")
+            .innerText(),
+          title.split("|")[0],
+        );
+        assert.equal(
+          await page.locator(".interest p").innerText(),
+          text.split("|")[0],
+        );
+      }
+    }
+    if (p.training) {
+      for (const [i, block] of p.training.blocks.entries()) {
+        await page.locator("#formation button").nth(i).click();
+        assert.equal(
+          await page.locator("#unit h3").innerText(),
+          block.action.split("|")[0],
+        );
+        assert.equal(
+          await page.locator("#unit a").count(),
+          block.projects.length,
+        );
+      }
+    }
     await page.click('#nav a[href="#tour"]');
     await page.locator("#chapters button").first().waitFor();
     assert.equal(await page.locator("#chapters button").count(), 12);
