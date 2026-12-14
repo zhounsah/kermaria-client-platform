@@ -1,12 +1,26 @@
 import { readFileSync } from "node:fs";
-import type { Profile } from "./model";
+import type { Profile, Article } from "./model";
 export const source = () =>
-  JSON.parse(readFileSync("generated/profile.json", "utf8")) as Profile;
+  JSON.parse(readFileSync("generated/profile.json", "utf8")) as Omit<
+    Profile,
+    "articles"
+  > & { articles?: Article[] };
 
 export function homeSource() {
   const p = source();
   return {
     ...p,
+    ...(p.articles
+      ? {
+          articles: p.articles.map(({ id, track, date, title, intro }) => ({
+            id,
+            track,
+            date,
+            title,
+            intro,
+          })),
+        }
+      : {}),
     projects: p.projects.map(
       ({ id, title, category, context, lead, role, skills, work, result }) => ({
         id,
@@ -28,6 +42,7 @@ export function cvSource() {
     name: p.name,
     contact: p.contact,
     hasTraining: !!p.training,
+    hasSecurity: !!p.security,
     career: p.career,
     description: p.bio[0],
     intro: p.cvIntro ?? String(p.chapters[0][4]),

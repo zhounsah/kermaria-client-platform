@@ -1,3 +1,4 @@
+import { Enterprise, Journal, Security } from "./Journal";
 import { Journey } from "./Journey";
 import { Introduction } from "./Introduction";
 import { useState, useEffect } from "react";
@@ -478,33 +479,9 @@ export function Home({ p, en }: { p: Profile; en: boolean }) {
       <Story p={p} en={en} />
       <Tour en={en} production={p.production} chapters={p.chapters} />
       <Infra p={p} en={en} />
-      <section id="zit">
-        <h2>Zachary IT</h2>
-        <div className="bio">
-          {p.business.map((x) => (
-            <p key={x}>{t(x)}</p>
-          ))}
-        </div>
-        <p>{p.contact.address}</p>
-        <a href={p.contact.web}>
-          {t("Découvrir Zachary IT ↗|Explore Zachary IT ↗")}
-        </a>
-      </section>
-      <section id="watch">
-        <div className="tag">
-          {t("Veille et cybersécurité|Technology and security")}
-        </div>
-        <h2>{t("Journal de laboratoire|Lab notes")}</h2>
-        {p.watch.map(([key, title, desc]) => (
-          <div className="row" key={key}>
-            <small>
-              {key} / {t(p.date)}
-            </small>
-            <h3>{t(title)}</h3>
-            <p>{t(desc)}</p>
-          </div>
-        ))}
-      </section>
+      <Enterprise p={p} en={en} />
+      <Security p={p} en={en} />
+      <Journal p={p} en={en} />
     </Frame>
   );
 }

@@ -1,0 +1,282 @@
+#zit h2,
+#cyber h2 {
+  margin: 22px 0;
+}
+#zit h3,
+#watch h3,
+#cyber h3 {
+  font-size: clamp(23px, 2.1vw, 38px);
+  letter-spacing: -0.043em;
+  line-height: 1.12;
+}
+.company-intro,
+.ecosystem {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 6%;
+  align-items: center;
+}
+.company-intro {
+  margin-bottom: 52px;
+}
+.company-intro p,
+.ecosystem p {
+  font-size: clamp(16px, 1.22vw, 20px);
+  line-height: 1.58;
+}
+.visit {
+  display: inline-block;
+  color: var(--accent);
+  margin-top: 8px;
+  font-size: 17px;
+}
+.visit:hover,
+.reading a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.business-preview {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: 0 12px 40px #051d4221;
+}
+.business-preview div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 13px 15px;
+  font:
+    13px Consolas,
+    monospace;
+  color: var(--muted);
+}
+.business-preview i {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--line);
+}
+.business-preview i:last-child {
+  background: #ff7137;
+  margin-right: 8px;
+}
+.business-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.activities,
+.safety-topics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 30px;
+}
+.activities > div {
+  border-top: 1px solid var(--line);
+  padding: 24px 12px 0 0;
+}
+.activities small,
+.reading-list small {
+  display: block;
+  margin-bottom: 16px;
+  color: var(--accent);
+}
+.activities p {
+  font-size: 17px;
+}
+.ecosystem {
+  background: var(--card);
+  padding: clamp(23px, 3vw, 54px);
+  border-radius: 18px;
+  margin-top: 46px;
+}
+.ecosystem a {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  border-bottom: 1px solid var(--line);
+  padding: 20px 0;
+}
+.ecosystem a:last-child {
+  border-bottom: 0;
+}
+.ecosystem span {
+  color: var(--muted);
+  margin-left: auto;
+  text-align: right;
+  font-size: 14px;
+}
+.ecosystem address {
+  color: var(--muted);
+  font-size: 14px;
+  font-style: normal;
+}
+#cyber h2 {
+  max-width: 22ch;
+}
+#cyber > p,
+.journal-intro {
+  font-size: clamp(18px, 1.44vw, 24px);
+  max-width: 66ch;
+  line-height: 1.55;
+}
+.safety-topics a {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 26px;
+  padding: clamp(22px, 2.4vw, 36px);
+  background: #123ed5;
+  color: white;
+  border-radius: 18px;
+}
+.safety-topics a:nth-child(2) {
+  background: #ff783d;
+  color: #101522;
+}
+.safety-topics a:nth-child(3) {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.safety-topics a:hover span {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.safety-topics span {
+  margin-top: auto;
+}
+.reading-list a {
+  display: grid;
+  grid-template-columns: 1.1fr 1.9fr 2fr;
+  gap: 4%;
+  padding: 36px 0;
+  border-top: 1px solid var(--line);
+}
+.reading-list time {
+  color: var(--muted);
+  font-weight: 400;
+}
+.reading-list p {
+  font:
+    400 17px/1.5 "Segoe UI",
+    sans-serif;
+  margin: 0;
+}
+.reading {
+  max-width: 930px;
+  margin: auto;
+  padding-block: 64px;
+}
+.reading h1 {
+  font-size: clamp(41px, 5.25vw, 80px);
+  margin-top: 18px;
+  line-height: 1.05;
+  letter-spacing: -0.058em;
+  overflow-wrap: anywhere;
+}
+.reading .tag {
+  margin-top: 52px;
+  flex-wrap: wrap;
+}
+.reading .journal-intro {
+  margin-bottom: 36px;
+}
+.reading-content {
+  padding-top: 1px;
+  border-top: 1px solid var(--line);
+}
+.reading-content > div {
+  margin: 40px 0;
+}
+.reading h2 {
+  font-size: clamp(26px, 2.25vw, 38px);
+  line-height: 1.13;
+  letter-spacing: -0.045em;
+  margin-bottom: 10px;
+  text-wrap: pretty;
+}
+.reading-content p {
+  font-size: clamp(17px, 1.35vw, 22px);
+  line-height: 1.69;
+  max-width: 68ch;
+  margin: 0;
+}
+.reading blockquote {
+  margin: 48px 0;
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.33;
+  font-size: clamp(22px, 2.1vw, 32px);
+  border-left: 4px solid #ff7137;
+  padding: 8px 0 8px 24px;
+}
+.reading a {
+  color: var(--accent);
+  font-size: 17px;
+  line-height: 1.6;
+}
+.reading li {
+  margin: 10px 0;
+}
+.reading ul {
+  padding-left: 17px;
+}
+.read-next {
+  border-top: 1px solid var(--line);
+  padding-top: 28px;
+  display: grid;
+  gap: 10px;
+}
+@media (max-width: 900px) {
+  .company-intro,
+  .ecosystem,
+  .activities,
+  .safety-topics,
+  .reading-list a {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .reading-list a {
+    padding: 26px 0;
+    gap: 14px;
+  }
+  .reading-list small {
+    margin-bottom: 5px;
+  }
+  .company-intro {
+    margin-bottom: 24px;
+  }
+  .activities > div {
+    padding-top: 14px;
+  }
+  .activities small {
+    margin-bottom: 6px;
+  }
+  .ecosystem {
+    margin-top: 18px;
+  }
+  .ecosystem a {
+    font-size: 15px;
+  }
+  .ecosystem span {
+    font-size: 13px;
+  }
+  .reading {
+    padding-block: 30px;
+  }
+  .reading .tag {
+    margin-top: 30px;
+  }
+  .reading h1 {
+    font-size: clamp(36px, 7vw, 50px);
+  }
+  .reading a {
+    overflow-wrap: anywhere;
+  }
+}

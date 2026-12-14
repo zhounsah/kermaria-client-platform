@@ -7,6 +7,10 @@ const pages = [
   "en",
   "cv",
   "resume",
+  ...(src.articles || []).flatMap((a) => [
+    "fr/veille-" + a.id,
+    "en/veille-" + a.id,
+  ]),
   ...src.projects.flatMap((p) => ["fr/" + p.id, "en/" + p.id]),
 ];
 const html = pages.map((n) => file("out/" + n + ".html", "utf8"));

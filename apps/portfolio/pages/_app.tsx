@@ -5,6 +5,7 @@ import "../styles/site.css";
 import "../styles/intro.css";
 import "../styles/journey.css";
 import "../styles/portfolio.css";
+import "../styles/journal.css";
 import "../styles/portfolio.css";
 export default function App({ Component, pageProps }: AppProps) {
   return <Component {...pageProps} />;

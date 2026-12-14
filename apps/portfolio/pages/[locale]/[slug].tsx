@@ -1,5 +1,6 @@
 import type { GetStaticProps, GetStaticPaths } from "next";
 import { source } from "../../lib/source";
+import { Reading, type ReadingProps } from "../../components/Journal";
 import { Frame } from "../../components/Frame";
 import { Cover } from "../../components/Cover";
 import {
@@ -13,7 +14,10 @@ import {
   type PublicIdentity,
 } from "../../lib/model";
 export const getStaticPaths: GetStaticPaths = () => ({
-  paths: source().projects.flatMap(({ id }) =>
+  paths: [
+    ...source().projects,
+    ...(source().articles || []).map((a) => ({ id: "veille-" + a.id })),
+  ].flatMap(({ id }) =>
     ["fr", "en"].map((locale) => ({ params: { locale, slug: id } })),
   ),
   fallback: false,
@@ -25,14 +29,29 @@ type Props = {
   next: Pick<Project, "id" | "title">;
   index: number;
 };
-export const getStaticProps: GetStaticProps<Props> = ({ params }) => {
-  const { name, contact, projects, training } = source();
+export const getStaticProps: GetStaticProps<Props | ReadingProps> = ({
+  params,
+}) => {
+  const { name, contact, projects, training, articles, security } = source();
+  const article = articles?.find((a) => "veille-" + a.id === params?.slug);
+  if (article) {
+    const project = projects.find((p) => p.id === article.related);
+    if (!project) return { notFound: true };
+    return {
+      props: {
+        p: { name, contact, hasTraining: !!training, hasSecurity: !!security },
+        en: params?.locale === "en",
+        article,
+        related: { id: project.id, title: project.title },
+      },
+    };
+  }
   const index = projects.findIndex((x) => x.id === params?.slug);
   if (index < 0) return { notFound: true };
   const { id, title } = projects[(index + 1) % projects.length];
   return {
     props: {
-      p: { name, contact, hasTraining: !!training },
+      p: { name, contact, hasTraining: !!training, hasSecurity: !!security },
       en: params?.locale === "en",
       item: projects[index],
       next: { id, title },
@@ -40,7 +59,9 @@ export const getStaticProps: GetStaticProps<Props> = ({ params }) => {
     },
   };
 };
-export default function Detail({ p, en, item, next, index }: Props) {
+export default function Detail(props: Props | ReadingProps) {
+  if ("article" in props) return <Reading {...props} />;
+  const { p, en, item, next, index } = props;
   const t = tr(en),
     s = item.study,
     context = item.context;

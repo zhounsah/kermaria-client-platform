@@ -61,7 +61,31 @@ export type Portrait = {
   interests: [string, string][];
   direction: string;
 };
+export type Article = {
+  id: string;
+  track: string;
+  date: string;
+  title: string;
+  intro: string;
+  parts: [string, string][];
+  refs: [string, string][];
+  related: string;
+  test: string;
+};
+export type ArticlePreview = Pick<
+  Article,
+  "id" | "track" | "date" | "title" | "intro"
+>;
 export type Profile = {
+  articles?: ArticlePreview[];
+  enterprise?: {
+    title: string;
+    since: string;
+    image: boolean;
+    activities: [string, string][];
+    products: string[];
+  };
+  security?: { overview: string; topics: [string, string, string][] };
   skillGroups?: [string, string[]][];
   portrait?: Portrait;
   training?: Programme;
@@ -124,4 +148,5 @@ export const sheetPath = (en: boolean, id: string) =>
   base + "/bundle/" + (en ? "en-" : "fr-") + id + ".pdf";
 export type PublicIdentity = Pick<Profile, "name" | "contact"> & {
   hasTraining: boolean;
+  hasSecurity: boolean;
 };

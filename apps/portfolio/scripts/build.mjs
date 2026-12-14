@@ -67,6 +67,28 @@ for (const item of profile.projects) {
 }
 for (const e of profile.experiences || []) if (e.url) safeLink(e.url);
 for (const [, url] of profile.training?.sources || []) safeLink(url);
+const projectIds = new Set(profile.projects.map((p) => p.id));
+for (const [, , id] of profile.security?.topics || [])
+  if (!projectIds.has(id)) throw Error("Missing cybersecurity project");
+for (const id of profile.enterprise?.products || [])
+  if (!projectIds.has(id)) throw Error("Missing product");
+const routes = new Set(projectIds);
+for (const article of profile.articles || []) {
+  const key = "veille-" + article.id;
+  if (
+    !/^[a-z0-9-]+$/.test(article.id) ||
+    routes.has(key) ||
+    !projectIds.has(article.related)
+  )
+    throw Error("Invalid article");
+  if (
+    !/^\d{4}-\d{2}-\d{2}$/.test(article.date) ||
+    Number.isNaN(Date.parse(article.date))
+  )
+    throw Error("Invalid article date");
+  routes.add(key);
+  for (const [, url] of article.refs) safeLink(url);
+}
 const target = "public/bundle";
 mkdirSync(target, { recursive: true });
 mkdirSync("generated", { recursive: true });
@@ -85,6 +107,19 @@ for (let i = 0; i < 4; i++) {
   )
     throw Error("Unsafe metadata in photo " + i);
   write(path, bytes);
+}
+
+const business = join(target, "business.webp");
+if (profile.enterprise?.image) {
+  const capture = read(join(folder, "business.webp"));
+  if (
+    capture.toString("ascii", 8, 12) !== "WEBP" ||
+    ["EXIF", "XMP ", "IPTC"].some((k) => capture.includes(k))
+  )
+    throw Error("Unsafe business capture");
+  write(business, capture);
+} else if (require("node:fs").existsSync(business)) {
+  require("node:fs").unlinkSync(business);
 }
 copyFileSync(
   "node_modules/three/build/three.module.min.js",
@@ -131,8 +166,8 @@ if (task === "build") {
       "/en.html",
       "/cv.html",
       "/resume.html",
-      ...profile.projects.flatMap((p) =>
-        ["fr", "en"].map((l) => "/" + l + "/" + p.id + ".html"),
+      ...[...routes].flatMap((id) =>
+        ["fr", "en"].map((l) => "/" + l + "/" + id + ".html"),
       ),
     ];
     write(

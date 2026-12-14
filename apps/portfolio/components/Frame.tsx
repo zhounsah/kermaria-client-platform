@@ -47,6 +47,9 @@ export function Frame({
     ["story", "HOME.BZH"],
     ["tour", "3D"],
     ["zit", "Zachary IT"],
+    ...(("hasSecurity" in p ? p.hasSecurity : p.security)
+      ? [["cyber", "Cyber"]]
+      : []),
     ["watch", "Veille|Notes"],
     ["contact", "Contact"],
   ];

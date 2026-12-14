@@ -232,6 +232,20 @@ try {
       assert.equal(res.status(), 200);
       assert.equal((await res.body()).toString("ascii", 0, 4), "%PDF");
     }
+
+    if (p.articles?.length) {
+      await page.goto(url + "/index.html#watch");
+      await page.locator("#watch .filters button").nth(1).click();
+      await page.locator(".reading-list a").first().click();
+      await page.locator(".reading").waitFor();
+      assert.ok((await page.locator(".reading ul a").count()) >= 2);
+      await page.click("#lang");
+      await page.waitForURL(/\/en\/veille-/);
+      assert.equal(
+        await page.locator(".reading h1").innerText(),
+        p.articles[0].title.split("|")[1],
+      );
+    }
     assert.deepEqual([...errors], []);
     console.log(
       "PASS",
