@@ -54,23 +54,24 @@ try {
       const page = await browser.newPage();
       await page.goto(server.url + "/" + id + ".html");
       await page.locator(".cv").waitFor();
-      await page.pdf({
-        path: "out/bundle/" + id + ".pdf",
-        format: "A4",
-        printBackground: true,
-        preferCSSPageSize: true,
-        tagged: true,
-      });
-      await page.addStyleTag({
-        content:
-          "@media print{.cv .row{display:block;padding:4pt 0;break-inside:avoid}.cv .row h3,.cv small{display:inline;margin-right:8pt;letter-spacing:0;font:700 10pt Arial}.cv .row p{font-size:9.5pt;margin:1pt 0} .cv h2{color:black;margin:10pt 0 2pt}.cv .tag:before{display:none}}",
-      });
-      await page.pdf({
-        path: "out/bundle/" + id + "-ats.pdf",
-        format: "A4",
-        preferCSSPageSize: true,
-        tagged: true,
-      });
+      for (const variant of ["standard", "ats", "public", "skills"]) {
+        await page.evaluate(async (variant) => {
+          document.documentElement.dataset.print = variant;
+          await document.fonts.ready;
+          await Promise.all([...document.images].map((img) => img.decode()));
+        }, variant);
+        await page.pdf({
+          path:
+            "out/bundle/" +
+            id +
+            (variant === "standard" ? "" : "-" + variant) +
+            ".pdf",
+          format: "A4",
+          printBackground: true,
+          preferCSSPageSize: true,
+          tagged: true,
+        });
+      }
       await page.close();
     }
   } finally {

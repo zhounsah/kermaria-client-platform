@@ -44,6 +44,32 @@ export function cvSource() {
     hasTraining: !!p.training,
     hasSecurity: !!p.security,
     career: p.career,
+    date: p.date,
+    ...(p.resume && p.training && p.education && p.experiences && p.enterprise
+      ? {
+          resume: {
+            ...p.resume,
+            school: p.training.school,
+            campus: p.training.campus,
+            cohort: p.training.cohort,
+            education: p.education,
+            experiences: p.experiences,
+            brandName: p.enterprise.title,
+            brandDate: p.enterprise.since,
+            cases: p.resume.cases.map(([id, text]) => ({
+              id,
+              text,
+              title: p.projects.find((project) => project.id === id)!.title,
+            })),
+          },
+        }
+      : {}),
+    matrix: p.projects.map(({ id, title, context, skills }) => ({
+      id,
+      title,
+      skills,
+      ...(context ? { context } : {}),
+    })),
     description: p.bio[0],
     intro: p.cvIntro ?? String(p.chapters[0][4]),
     business: p.cvBusiness ?? p.business[0],

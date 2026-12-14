@@ -89,6 +89,9 @@ for (const article of profile.articles || []) {
   routes.add(key);
   for (const [, url] of article.refs) safeLink(url);
 }
+if (profile.resume)
+  for (const [id] of profile.resume.cases)
+    if (!projectIds.has(id)) throw Error("Missing CV project");
 const target = "public/bundle";
 mkdirSync(target, { recursive: true });
 mkdirSync("generated", { recursive: true });
@@ -146,6 +149,17 @@ write(
     example: !process.env.PORTFOLIO_CONTENT,
   }),
 );
+// Sur DEV, le QR code reste un lien public déjà actif. Aucun domaine de recette imprimé.
+const qr = require("qrcode");
+const qrUrl = prefix
+  ? profile.contact.linkedin || profile.contact.web
+  : "https://zacharyhounsa.ovh/";
+await qr.toFile(join(target, "profile-code.png"), qrUrl, {
+  width: 384,
+  margin: 4,
+  errorCorrectionLevel: "M",
+  color: { dark: "#08152bff", light: "#ffffffff" },
+});
 const task = process.argv.includes("--dev") ? "dev" : "build";
 const result = spawnSync(
   process.execPath,

@@ -46,6 +46,7 @@ export type Programme = {
   }[];
 };
 export type Experience = {
+  cv?: string;
   period: string;
   place: string;
   title: string;
@@ -76,7 +77,21 @@ export type ArticlePreview = Pick<
   Article,
   "id" | "track" | "date" | "title" | "intro"
 >;
+export type Resume = {
+  role: string;
+  about: string;
+  contact: string;
+  studies: string;
+  apprentice: string;
+  brand: string;
+  skills: [string, string][];
+  languages: string;
+  interests: string;
+  volunteering: string;
+  cases: [string, string][];
+};
 export type Profile = {
+  resume?: Resume;
   articles?: ArticlePreview[];
   enterprise?: {
     title: string;

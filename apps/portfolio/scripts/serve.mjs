@@ -9,6 +9,7 @@ export async function serve() {
     ".css": "text/css",
     ".js": "text/javascript",
     ".webp": "image/webp",
+    ".png": "image/png",
     ".mp3": "audio/mpeg",
     ".svg": "image/svg+xml",
     ".pdf": "application/pdf",

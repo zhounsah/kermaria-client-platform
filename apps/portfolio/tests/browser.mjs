@@ -227,7 +227,16 @@ try {
       await page.locator(".units i").count(),
       p.production.reduce((a, b) => a + b, 0),
     );
-    for (const file of ["cv", "resume", "cv-ats", "resume-ats"]) {
+    for (const file of [
+      "cv",
+      "resume",
+      "cv-ats",
+      "resume-ats",
+      "cv-public",
+      "resume-public",
+      "cv-skills",
+      "resume-skills",
+    ]) {
       const res = await page.request.get(url + "/bundle/" + file + ".pdf");
       assert.equal(res.status(), 200);
       assert.equal((await res.body()).toString("ascii", 0, 4), "%PDF");

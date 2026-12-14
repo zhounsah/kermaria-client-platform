@@ -3,6 +3,7 @@ import {
   tr,
   link,
   practice,
+  base,
   keyFor,
   fold,
   type Profile,
@@ -209,6 +210,15 @@ export function Projects({ list, en, groups }: Props) {
             "Choisis un outil ou un bloc du BTS pour voir où il intervient. Les mentions précisent mon rôle et le contexte de travail.|Select a tool or course unit to see where it fits. Each entry describes my role and the context.",
           )}
         </p>
+        <a
+          className="get-matrix"
+          download
+          href={base + "/bundle/" + (en ? "resume" : "cv") + "-skills.pdf"}
+        >
+          {t(
+            "Télécharger la fiche de compétences (PDF) ↓|Download skills sheet (PDF) ↓",
+          )}
+        </a>
         <div className="matrix-filters">
           <div
             role="group"
