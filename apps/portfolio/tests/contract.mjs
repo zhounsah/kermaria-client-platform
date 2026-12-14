@@ -1,6 +1,13 @@
 import assert from "node:assert/strict";
+import { inspectProfile } from "../scripts/profile.mjs";
 import { readFileSync as file, existsSync } from "node:fs";
 const src = JSON.parse(file("generated/profile.json"));
+const wrong = structuredClone(src);
+wrong.contact.privateNotes = "not a public field";
+assert.throws(() => inspectProfile(wrong), /Profile mismatch/);
+const missing = structuredClone(src);
+missing.projects[0].link = "missing-section";
+assert.throws(() => inspectProfile(missing), /Unknown case anchor/);
 const prefix = process.env.PORTFOLIO_BASE ?? "/portfolio-v2";
 const pages = [
   "index",

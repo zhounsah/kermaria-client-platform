@@ -235,7 +235,7 @@ export function CV({ p, en }: Props) {
       en={en}
       url={url(en)}
       alt={url(!en)}
-      title={p.name + " · CV"}
+      title={p.name + t(" · CV| · Résumé")}
       desc={t(p.description)}
     >
       <section className="cv resume">

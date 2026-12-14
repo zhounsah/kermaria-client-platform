@@ -1,3 +1,4 @@
+import { Walkthrough } from "../../components/Walkthrough";
 import type { GetStaticProps, GetStaticPaths } from "next";
 import { source } from "../../lib/source";
 import { Reading, type ReadingProps } from "../../components/Journal";
@@ -69,7 +70,9 @@ export default function Detail(props: Props | ReadingProps) {
     <Frame
       p={p}
       en={en}
-      title={t(item.title) + " · " + p.name}
+      title={
+        t(item.title) + " · " + t("Étude de cas|Case study") + " · " + p.name
+      }
       desc={t(item.lead)}
       url={link(en, item.id)}
       alt={link(!en, item.id)}
@@ -135,6 +138,9 @@ export default function Detail(props: Props | ReadingProps) {
             )}
           </div>
           <div className="case-text">
+            {item.walkthrough && (
+              <Walkthrough en={en} model={item.walkthrough} />
+            )}
             {s && (
               <div>
                 <h2>{t(s.heading)}</h2>

@@ -270,6 +270,24 @@ try {
         p.articles[0].title.split("|")[1],
       );
     }
+
+    for (const project of p.projects.filter((p) => p.walkthrough)) {
+      await page.goto(url + "/fr/" + project.id + ".html");
+      for (const [i, step] of project.walkthrough.steps.entries()) {
+        await page.locator(".demo-controls button").nth(i).click();
+        assert.equal(
+          await page
+            .locator(".signal-map [data-state=current] span")
+            .innerText(),
+          project.walkthrough.nodes[step[1]].split("|")[0],
+        );
+        assert.ok(
+          (await page.locator("#explanation").innerText()).includes(
+            step[2].split("|")[0],
+          ),
+        );
+      }
+    }
     assert.deepEqual([...errors], []);
     console.log(
       "PASS",

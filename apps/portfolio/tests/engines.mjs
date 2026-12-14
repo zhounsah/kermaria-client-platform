@@ -34,10 +34,37 @@ for (const [kind, engine] of Object.entries(engines)) {
       const url = local.url + "/" + (compact ? "index" : "en") + ".html";
       await page.goto(url);
       await page.locator("#identity").waitFor();
+      // Test what the document can actually observe; browser privacy policies
+      // can report a different preferred theme on HTTPS than on localhost.
+      const preference = await page.evaluate(
+        () => matchMedia("(prefers-color-scheme: dark)").matches,
+      );
       await page.waitForFunction(
         (desired) => document.body.classList.contains("dark") === desired,
-        compact,
+        preference,
       );
+      if (preference !== compact)
+        console.log(
+          kind,
+          lang,
+          "Browser reports",
+          preference ? "dark" : "light",
+          "instead of emulation",
+        );
+      const switchTheme = async () => {
+        await page.click("#theme");
+        return page.evaluate(() => document.body.classList.contains("dark"));
+      };
+      assert.equal(await switchTheme(), !preference);
+      await page.reload();
+      await page.waitForFunction(
+        (wasDark) =>
+          localStorage.getItem("zhh.theme") === (wasDark ? "light" : "dark") &&
+          document.querySelector("#theme").ariaPressed === String(wasDark) &&
+          document.body.classList.contains("dark") !== wasDark,
+        preference,
+      );
+      assert.equal(await switchTheme(), preference);
       assert.equal(await page.locator("h1").textContent(), profile.name);
       assert.equal(
         await page.evaluate(() => document.documentElement.scrollWidth),

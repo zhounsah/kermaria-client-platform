@@ -8,7 +8,15 @@ export type Study = {
   lesson: string;
   refs: [string, string][];
 };
+export type Walkthrough = {
+  type: "network" | "ai" | "portal" | "access" | "backup";
+  heading: string;
+  description: string;
+  nodes: [string, string, string, string];
+  steps: [string, 0 | 1 | 2 | 3, string][];
+};
 export type Project = {
+  walkthrough?: Walkthrough;
   context?: {
     visual: string;
     when: string;

@@ -1,3 +1,4 @@
+import { inspectProfile } from "./profile.mjs";
 import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
 import {
@@ -9,7 +10,10 @@ import {
 import { join, resolve } from "node:path";
 const require = createRequire(import.meta.url);
 const folder = resolve(process.env.PORTFOLIO_CONTENT || "example");
-const profile = JSON.parse(read(join(folder, "profile.json"), "utf8"));
+const profile = JSON.parse(
+  read(join(folder, "profile.json"), "utf8").replace(/^\uFEFF/, ""),
+);
+inspectProfile(profile);
 const prefix = process.env.PORTFOLIO_BASE ?? "/portfolio-v2";
 if (profile.photos.length !== 0 && profile.photos.length !== 4)
   throw Error("Use either zero or four photos");
