@@ -1,7 +1,13 @@
 import type { Project } from "../lib/model";
 
 const steps = Array.from({ length: 12 }, (_, i) => i);
-function SymbolArt({ visual, variant }: { visual: string; variant: number }) {
+export function SymbolArt({
+  visual,
+  variant,
+}: {
+  visual: string;
+  variant: number;
+}) {
   switch (visual) {
     case "radio-link":
       return (

@@ -33,6 +33,23 @@ for (const [i, s] of html.entries()) {
   }
 }
 assert.equal(src.chapters.length, 12);
+for (const key of ["presentation", "presentation-en"]) {
+  const fileText = file("out/" + key + ".html", "utf8");
+  assert.ok(fileText.includes("noindex,nofollow"));
+  assert.ok(!/<script[^>]+src=/.test(fileText));
+  const packet = JSON.parse(
+    fileText.match(
+      /<script type="application\/json" id="data">(.*?)<\/script>/s,
+    )[1],
+  );
+  assert.equal(packet.slides.filter((x) => x.visual === "model").length, 1);
+  assert.equal(
+    new Set(packet.slides.map((s) => s.id)).size,
+    packet.slides.length,
+  );
+  assert.deepEqual(packet.counts, src.production);
+  if (src.contact.tel) assert.equal(fileText.includes(src.contact.tel), false);
+}
 for (const project of src.projects) {
   for (const locale of ["fr", "en"]) {
     const b = file("out/bundle/" + locale + "-" + project.id + ".pdf");

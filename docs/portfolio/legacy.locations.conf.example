@@ -4,7 +4,7 @@ location = /index.html { return 302 https://zacharyhounsa.ovh/; }
 location = /skills.html { return 302 "https://zacharyhounsa.ovh/#skills"; }
 location = /contact.html { return 302 "https://zacharyhounsa.ovh/#contact"; }
 location = /experience.html { return 302 "https://zacharyhounsa.ovh/#path"; }
-location = /cyber.html { return 302 "https://zacharyhounsa.ovh/#watch"; }
+location = /cyber.html { return 302 "https://zacharyhounsa.ovh/#cyber"; }
 location ~ ^/projects(?:/index\.html|/)?$ { return 302 "https://zacharyhounsa.ovh/#projects"; }
 location = /projects/infrastructure-home-bzh.html { return 302 https://zacharyhounsa.ovh/fr/migration.html; }
 location = /projects/audit-saint-vincent.html { return 302 https://zacharyhounsa.ovh/fr/audit.html; }

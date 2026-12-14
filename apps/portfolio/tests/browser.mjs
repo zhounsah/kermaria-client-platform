@@ -129,9 +129,17 @@ try {
     await page.keyboard.press("Escape");
     await page.click("#g5");
     await page.click("#path .pill");
+    await page.waitForURL(/presentation.html$/);
+    await page.click("#launch");
+    await page.locator("#slide-title").waitFor();
     await page.keyboard.press("ArrowRight");
     await page.keyboard.press("Escape");
+    await page.locator("#launch").waitFor();
+    await page.click("#launch");
+    await page.click("#finish");
+    await page.locator("#return").click();
     await page.locator("#path .pill").waitFor();
+    await page.click("#g5");
 
     assert.equal(await page.getAttribute("#g5", "aria-pressed"), "true");
     if (p.photos.length) {

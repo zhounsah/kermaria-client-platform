@@ -197,4 +197,7 @@ if (task === "build") {
   }
 }
 
-if (task === "build") await import("./pdf.mjs");
+if (task === "build") {
+  await import("./pdf.mjs");
+  await import("./presentation.mjs");
+}

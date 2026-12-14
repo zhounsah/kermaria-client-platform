@@ -1,7 +1,7 @@
 import { Enterprise, Journal, Security } from "./Journal";
 import { Journey } from "./Journey";
 import { Introduction } from "./Introduction";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Frame } from "./Frame";
 import { Tour } from "./Tour";
 import { Gallery } from "./Gallery";
@@ -398,61 +398,17 @@ function Infra({ p, en }: { p: Profile; en: boolean }) {
   );
 }
 function Slides({ en }: { en: boolean }) {
-  const [active, set] = useState(false),
-    t = tr(en);
-  useEffect(() => {
-    if (!active) return;
-    const sections = [...document.querySelectorAll("main>section,footer")];
-    let i = 0;
-    const jump = () => sections[i]?.scrollIntoView({ block: "start" });
-    const sync = () => {
-      if (!document.fullscreenElement) set(false);
-    };
-    document.addEventListener("fullscreenchange", sync);
-    const onkey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        set(false);
-        if (document.fullscreenElement) void document.exitFullscreen();
-        return;
-      }
-      if ((e.target as HTMLElement)?.closest("dialog,input,#tour button"))
-        return;
-      const delta = ["ArrowRight", "PageDown"].includes(e.key)
-        ? 1
-        : ["ArrowLeft", "PageUp"].includes(e.key)
-          ? -1
-          : 0;
-      if (delta) {
-        e.preventDefault();
-        i = Math.max(0, Math.min(sections.length - 1, i + delta));
-        jump();
-      }
-    };
-    jump();
-    window.addEventListener("keydown", onkey);
-    return () => {
-      window.removeEventListener("keydown", onkey);
-      document.removeEventListener("fullscreenchange", sync);
-    };
-  }, [active]);
+  const t = tr(en);
+  const file = base + (en ? "/presentation-en.html" : "/presentation.html");
   return (
-    <button
-      className={active ? "presenting" : "pill"}
-      aria-pressed={active}
-      onClick={() => {
-        if (active && document.fullscreenElement)
-          void document.exitFullscreen();
-        if (!active && document.fullscreenEnabled)
-          void document.documentElement.requestFullscreen().catch(() => {});
-        set(!active);
-      }}
-    >
-      {t(
-        active
-          ? "← → · Quitter la présentation|← → · End presentation"
-          : "Mode présentation|Presentation mode",
-      )}
-    </button>
+    <>
+      <a className="pill start-show" href={file}>
+        {t("Mode présentation|Presentation mode")}
+      </a>
+      <a href={file} download>
+        {t("Diaporama hors ligne ↓|Offline slides ↓")}
+      </a>
+    </>
   );
 }
 export function Home({ p, en }: { p: Profile; en: boolean }) {
