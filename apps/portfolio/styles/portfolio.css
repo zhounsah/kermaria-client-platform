@@ -1,0 +1,486 @@
+.catalog-head,
+.case-bar,
+.matrix-filters {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+.catalog-head h2,
+.matrix-filters .filters,
+#projects .filters {
+  margin: 0;
+}
+.searchbox {
+  display: grid;
+  gap: 5px;
+  width: min(100%, 360px);
+  font-size: 14px;
+  font-weight: 600;
+}
+.searchbox input,
+.compact-skills select {
+  width: 100%;
+  border-radius: 12px;
+  padding: 12px 15px;
+  border: 1px solid var(--line);
+  font-size: 16px;
+  background: var(--card);
+  color: var(--ink);
+}
+.searchbox input::placeholder {
+  color: var(--muted);
+}
+.resultcount {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.load-more {
+  display: block;
+  margin: 34px auto 0;
+}
+.cover {
+  background: var(--cover);
+  color: var(--stroke, #e4f0ff);
+  overflow: hidden;
+}
+.tone-0 {
+  --cover: #1246d8;
+  --deep: #081f66;
+  --signal: #ff903e;
+}
+.tone-1 {
+  --cover: #ff7436;
+  --deep: #ff925e;
+  --stroke: #111e3c;
+  --signal: #11275d;
+}
+.tone-2 {
+  --cover: #101a31;
+  --deep: #163576;
+  --signal: #4deade;
+}
+.tone-3 {
+  --cover: #137368;
+  --deep: #074542;
+  --signal: #ffbb53;
+}
+.tone-4 {
+  --cover: #d7e2ff;
+  --deep: #3964c4;
+  --stroke: #071e52;
+  --signal: #fc6517;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .project:hover .art-motion {
+    transform: scale(1.05) rotate(-2deg);
+  }
+}
+.project {
+  position: relative;
+}
+.project small {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--accent);
+  font-size: 13px;
+}
+#skills h2 {
+  margin: 20px 0;
+}
+.matrix-intro {
+  max-width: 62ch;
+  font-size: clamp(17px, 1.3vw, 24px);
+}
+.matrix-filters {
+  padding-top: 16px;
+}
+.clear {
+  color: var(--accent);
+}
+.clear:hover {
+  text-decoration: underline;
+}
+.matrix-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 4%;
+}
+.family {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+}
+.family h3 {
+  margin-bottom: 7px;
+  letter-spacing: -0.03em;
+  font-size: 18px;
+}
+.family button {
+  color: var(--muted);
+  font-weight: 500;
+  min-height: 40px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  margin-right: 3px;
+}
+.family button:hover {
+  background: var(--card);
+  color: var(--ink);
+}
+.family button span {
+  font-size: 12px;
+  margin-left: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.family button[aria-pressed="true"] {
+  color: white;
+  background: #1546d9;
+}
+.practice-list {
+  padding: 0 6%;
+  border-radius: 20px;
+  background: var(--card);
+  position: sticky;
+  top: 20px;
+  max-height: calc(100svh - 48px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.practice-count {
+  font-size: clamp(22px, 1.6vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  padding: 24px 0;
+}
+.practice-item {
+  display: block;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+}
+.practice-item small {
+  color: var(--accent);
+  font-size: 13px;
+}
+.practice-item h3 {
+  font-size: clamp(20px, 1.7vw, 32px);
+  margin: 10px 0;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+}
+.practice-item p {
+  margin: 0;
+  font:
+    400 16px/1.5 "Segoe UI",
+    sans-serif;
+}
+.compact-skills,
+.print-sign {
+  display: none;
+}
+.case-bar a,
+.case-text a {
+  color: var(--accent);
+}
+.case-bar a:hover,
+.case-text a:hover {
+  text-decoration: underline;
+}
+.print-case {
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 60px;
+}
+.detail .storygrid {
+  margin: 32px 0 64px;
+  gap: 5%;
+  grid-template-columns: 1.15fr 1fr;
+}
+.detail h1 {
+  margin-top: 16px;
+  font-size: clamp(41px, 4.35vw, 84px);
+}
+.detail .storygrid p {
+  font-size: clamp(18px, 1.4vw, 25px);
+}
+.case-status,
+.case-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.case-status > * {
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+.case-status b {
+  color: var(--accent);
+}
+.case-body {
+  display: grid;
+  grid-template-columns: 1fr 2.5fr;
+  gap: 6%;
+  align-items: start;
+}
+.case-menu {
+  position: sticky;
+  top: 30px;
+}
+.case-menu h2 {
+  margin: 0 0 17px;
+  font-size: 19px;
+  letter-spacing: -0.025em;
+}
+.case-menu > div + div {
+  margin-top: 30px;
+}
+.case-labels a {
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 9px 13px;
+  font-size: 14px;
+}
+.case-labels a:hover {
+  color: white;
+  background: #1546d9;
+}
+.case-text h2 {
+  line-height: 1.16;
+  font-size: clamp(24px, 2.1vw, 38px);
+  letter-spacing: -0.045em;
+  margin: 0 0 15px;
+  text-wrap: pretty;
+}
+.case-text > div {
+  padding: 30px 0;
+  border-top: 1px solid var(--line);
+}
+.case-text > div:first-child {
+  padding-top: 0;
+  border: none;
+}
+.case-text p {
+  line-height: 1.68;
+  margin: 0;
+  font-size: clamp(17px, 1.3vw, 21px);
+  max-width: 65ch;
+}
+.case-text p + p {
+  margin-top: 14px;
+}
+.case-text .case-proof {
+  border: none;
+  background: var(--card);
+  padding: clamp(18px, 3vw, 42px);
+  border-radius: 24px;
+  margin-bottom: 32px;
+}
+.case-proof dl {
+  margin: 22px 0 0;
+}
+.case-proof dl > div {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  border-top: 1px solid var(--line);
+  gap: 18px;
+  padding: 16px 0;
+}
+.case-proof dt {
+  font-weight: 600;
+}
+.case-proof dd {
+  margin: 0;
+  color: var(--muted);
+}
+.case-text .references {
+  justify-content: flex-start;
+}
+@media (max-width: 850px) {
+  .matrix-layout,
+  .case-body,
+  .detail .storygrid,
+  .case-proof dl > div {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .compact-skills {
+    display: grid;
+    gap: 7px;
+  }
+  .families {
+    display: none;
+  }
+  .practice-list,
+  .case-menu {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+  .case-menu {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .case-menu > div + div {
+    margin-top: 0;
+  }
+  .case-proof dl > div {
+    gap: 5px;
+  }
+  .catalog-head {
+    gap: 20px;
+  }
+  .detail .storygrid {
+    margin: 25px 0;
+  }
+  .case-text {
+    margin-top: 22px;
+  }
+  .case-status > * {
+    font-size: 13px;
+  }
+  .matrix-filters .filters button {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+  .detail {
+    padding-top: 30px;
+  }
+}
+@media (min-width: 650px) and (max-width: 900px) {
+  #projects .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media print {
+  .detail .cover,
+  .case-bar,
+  .detail .actions {
+    display: none;
+  }
+  .detail {
+    padding: 0;
+  }
+  .print-sign {
+    display: block;
+    font: 10pt Arial;
+    color: #1247df;
+    border-bottom: 1pt solid #1247df;
+    padding-bottom: 7pt;
+    margin-bottom: 12pt;
+  }
+  .detail .storygrid,
+  .case-body,
+  .case-menu {
+    display: block;
+    margin: 0;
+    position: static;
+  }
+  .detail h1 {
+    font-size: 23pt;
+    margin: 5pt 0;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .detail .storygrid p {
+    font-size: 11pt;
+    margin: 4pt 0;
+    max-width: none;
+  }
+  .case-status {
+    margin: 5pt 0;
+  }
+  .case-status > * {
+    border: 0;
+    background: none;
+    color: black;
+    padding: 0 3pt 0 0;
+    font-size: 10pt;
+  }
+  .case-menu > div,
+  .case-labels,
+  .case-menu h2 {
+    display: inline;
+  }
+  .case-menu h2,
+  .case-labels a,
+  .case-text .references a {
+    border: none;
+    padding: 0;
+    margin-right: 7pt;
+    font-size: 9pt;
+    letter-spacing: 0;
+  }
+  .case-menu h2 {
+    color: #1643af;
+  }
+  .case-text,
+  .case-text p,
+  .case-text .case-proof,
+  .case-text > div,
+  .case-proof dl,
+  .case-proof dl > div,
+  .case-text .references {
+    background: none;
+    margin: 0;
+    max-width: none;
+    line-height: 1.3;
+    font-size: 10pt;
+    padding: 0;
+    border: none;
+  }
+  .case-text p + p {
+    margin-top: 3pt;
+  }
+  .case-text h2 {
+    font-size: 12pt;
+    margin: 10pt 0 4pt;
+    letter-spacing: -0.02em;
+    color: #1247df;
+  }
+  .case-proof dl > div {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: 6pt;
+    padding: 4pt 0;
+    border-top: 0.5pt solid var(--line);
+  }
+  .case-text .references {
+    gap: 1pt;
+  }
+}
+
+@media print {
+  .detail .case-status b,
+  .detail .case-text .references a {
+    color: #1247df;
+  }
+  .detail .case-labels a {
+    display: inline-block;
+    min-height: auto;
+  }
+  .case-text .references a {
+    font-size: 9pt;
+    line-height: 1.35;
+  }
+  .detail .case-menu h2 {
+    display: inline-block;
+  }
+  .detail .case-menu > div {
+    display: block;
+    margin-top: 3pt;
+  }
+  .detail .case-menu > div + div {
+    margin-top: 3pt;
+  }
+  .detail .case-text p {
+    font-size: 10.5pt;
+    line-height: 1.38;
+  }
+}

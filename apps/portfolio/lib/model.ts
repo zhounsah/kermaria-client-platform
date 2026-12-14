@@ -1,4 +1,22 @@
+export type Practice = "personnel" | "tp" | "binome" | "collectif" | "ia";
+export type Study = {
+  heading: string;
+  context: string;
+  decision: string;
+  trace: string;
+  rows: [string, string][];
+  lesson: string;
+  refs: [string, string][];
+};
 export type Project = {
+  context?: {
+    visual: string;
+    when: string;
+    mode: Practice;
+    units: string[];
+    status: string;
+  };
+  study?: Study;
   id: string;
   title: string;
   category: string;
@@ -44,6 +62,7 @@ export type Portrait = {
   direction: string;
 };
 export type Profile = {
+  skillGroups?: [string, string[]][];
   portrait?: Portrait;
   training?: Programme;
   experiences?: Experience[];
@@ -86,3 +105,23 @@ export function tr(en: boolean) {
     return en && english ? english : fr;
   };
 }
+
+export const practices: Record<Practice, string> = {
+  personnel: "Pratique personnelle|Personal practice",
+  tp: "Travaux pratiques|Coursework",
+  binome: "Travail en binôme|Pair project",
+  collectif: "Travail collectif|Teamwork",
+  ia: "Pilotage avec agents IA|AI-assisted delivery",
+};
+export const practice = (p: Project) => practices[p.context?.mode ?? "tp"];
+export const keyFor = (s: string) => s.split("|")[0];
+export const fold = (s: string) =>
+  s
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+export const sheetPath = (en: boolean, id: string) =>
+  base + "/bundle/" + (en ? "en-" : "fr-") + id + ".pdf";
+export type PublicIdentity = Pick<Profile, "name" | "contact"> & {
+  hasTraining: boolean;
+};

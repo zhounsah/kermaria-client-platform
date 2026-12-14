@@ -1,4 +1,5 @@
 import { chromium } from "@playwright/test";
+import { readFileSync } from "node:fs";
 import { serve } from "./serve.mjs";
 const server = await serve();
 try {
@@ -26,6 +27,29 @@ try {
       });
       await preview.close();
     }
+    const { projects } = JSON.parse(readFileSync("generated/profile.json"));
+    const writer = await browser.newPage();
+    for (const { id } of projects)
+      for (const locale of ["fr", "en"]) {
+        const response = await writer.goto(
+          server.url + "/" + locale + "/" + id + ".html",
+          { waitUntil: "domcontentloaded" },
+        );
+        if (!response?.ok()) throw Error("Cannot render " + id);
+        await writer.locator(".case-body").waitFor();
+        // A printed case should never point at the local, ephemeral PDF renderer.
+        await writer.locator(".case-menu a").evaluateAll((anchors) => {
+          for (const a of anchors) a.removeAttribute("href");
+        });
+        await writer.pdf({
+          path: "out/bundle/" + locale + "-" + id + ".pdf",
+          format: "A4",
+          printBackground: true,
+          preferCSSPageSize: true,
+          tagged: true,
+        });
+      }
+    await writer.close();
     for (const id of ["cv", "resume"]) {
       const page = await browser.newPage();
       await page.goto(server.url + "/" + id + ".html");

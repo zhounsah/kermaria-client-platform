@@ -1,6 +1,12 @@
 import Head from "next/head";
 import { useEffect, useState, type ReactNode } from "react";
-import { home, tr, base, type Profile } from "../lib/model";
+import {
+  home,
+  tr,
+  base,
+  type Profile,
+  type PublicIdentity,
+} from "../lib/model";
 export function Frame({
   p,
   en,
@@ -10,7 +16,7 @@ export function Frame({
   title,
   desc,
 }: {
-  p: Profile;
+  p: Profile | PublicIdentity;
   en: boolean;
   children: ReactNode;
   url: string;
@@ -33,7 +39,9 @@ export function Frame({
   const nav = [
     ["about", "À propos|About"],
     ["path", "Parcours|Journey"],
-    ...(p.training ? [["formation", "Formation|Studies"]] : []),
+    ...(("hasTraining" in p ? p.hasTraining : p.training)
+      ? [["formation", "Formation|Studies"]]
+      : []),
     ["projects", "Projets|Projects"],
     ["skills", "Compétences|Skills"],
     ["story", "HOME.BZH"],
@@ -93,6 +101,7 @@ export function Frame({
             href={alt}
             onClick={(e) => {
               e.currentTarget.hash = location.hash;
+              e.currentTarget.search = location.search;
             }}
             hrefLang={en ? "fr" : "en"}
           >

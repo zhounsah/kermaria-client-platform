@@ -1,32 +1,49 @@
 import type { GetStaticProps, GetStaticPaths } from "next";
 import { source } from "../../lib/source";
 import { Frame } from "../../components/Frame";
-import { Art } from "../../components/Projects";
-import { link, home, tr, type Profile } from "../../lib/model";
+import { Cover } from "../../components/Cover";
+import {
+  link,
+  home,
+  tr,
+  sheetPath,
+  practice,
+  keyFor,
+  type Project,
+  type PublicIdentity,
+} from "../../lib/model";
 export const getStaticPaths: GetStaticPaths = () => ({
   paths: source().projects.flatMap(({ id }) =>
     ["fr", "en"].map((locale) => ({ params: { locale, slug: id } })),
   ),
   fallback: false,
 });
-export const getStaticProps: GetStaticProps = ({ params }) => {
-  const p = source(),
-    index = p.projects.findIndex((x) => x.id === params?.slug);
-  if (index < 0) return { notFound: true };
-  return { props: { p, en: params?.locale === "en", index } };
-};
-export default function Detail({
-  p,
-  en,
-  index,
-}: {
-  p: Profile;
+type Props = {
+  p: PublicIdentity;
   en: boolean;
+  item: Project;
+  next: Pick<Project, "id" | "title">;
   index: number;
-}) {
+};
+export const getStaticProps: GetStaticProps<Props> = ({ params }) => {
+  const { name, contact, projects, training } = source();
+  const index = projects.findIndex((x) => x.id === params?.slug);
+  if (index < 0) return { notFound: true };
+  const { id, title } = projects[(index + 1) % projects.length];
+  return {
+    props: {
+      p: { name, contact, hasTraining: !!training },
+      en: params?.locale === "en",
+      item: projects[index],
+      next: { id, title },
+      index,
+    },
+  };
+};
+export default function Detail({ p, en, item, next, index }: Props) {
   const t = tr(en),
-    item = p.projects[index],
-    next = p.projects[(index + 1) % p.projects.length];
+    s = item.study,
+    context = item.context;
   return (
     <Frame
       p={p}
@@ -37,33 +54,125 @@ export default function Detail({
       alt={link(!en, item.id)}
     >
       <section className="detail">
-        <a href={home(en) + "#projects"}>{t("← Réalisations|← Projects")}</a>
+        <div className="case-bar">
+          <a href={home(en) + "#projects"}>← {t("Réalisations|Projects")}</a>
+          <a className="print-case" href={sheetPath(en, item.id)} download>
+            {t("Fiche PDF ↓|Download PDF ↓")}
+          </a>
+        </div>
+        <div className="print-sign">
+          {p.name} · {t("Fiche de réalisation|Project brief")}
+        </div>
         <div className="storygrid">
           <div>
-            <small>{t(item.category)}</small>
+            <small>
+              {t(item.category)}
+              {context ? " · " + t(context.when) : ""}
+            </small>
             <h1>{t(item.title)}</h1>
             <p>{t(item.lead)}</p>
+            {context && (
+              <div className="case-status">
+                <b>{t(practice(item))}</b>
+                <span>{t(context.status)}</span>
+              </div>
+            )}
           </div>
-          <Art index={index} />
+          <Cover item={item} index={index} />
         </div>
-        {[
-          [t("Mon rôle|My role"), item.role],
-          [t("Démarche|Approach"), item.work],
-          [t("Bilan|Outcome"), item.result],
-        ].map(([label, value]) => (
-          <div className="case" key={label}>
-            <h2>{label}</h2>
-            <p>{t(value)}</p>
+        <div className="case-body">
+          <div className="case-menu">
+            <div>
+              <h2>{t("Compétences|Skills")}</h2>
+              <div className="case-labels">
+                {item.skills.map((sk) => (
+                  <a
+                    key={sk}
+                    href={
+                      home(en) +
+                      "?skill=" +
+                      encodeURIComponent(keyFor(sk)) +
+                      "#skills"
+                    }
+                  >
+                    {t(sk)}
+                  </a>
+                ))}
+              </div>
+            </div>
+            {!!context?.units.length && (
+              <div>
+                <h2>{t("Liens avec le BTS|Course links")}</h2>
+                <div className="case-labels">
+                  {context.units.map((unit) => (
+                    <a key={unit} href={home(en) + "?unit=" + unit + "#skills"}>
+                      {unit} ↗
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
-        ))}
-        <p>{item.skills.map(t).join(" · ")}</p>
+          <div className="case-text">
+            {s && (
+              <div>
+                <h2>{t(s.heading)}</h2>
+                <p>{t(s.context)}</p>
+              </div>
+            )}
+            <div>
+              <h2>{t("Mon rôle|My role")}</h2>
+              <p>{t(item.role)}</p>
+            </div>
+            <div>
+              <h2>{t("Démarche|Approach")}</h2>
+              <p>{t(item.work)}</p>
+              {s && <p>{t(s.decision)}</p>}
+            </div>
+            {s && (
+              <div className="case-proof">
+                <h2>{t(s.trace)}</h2>
+                <dl>
+                  {s.rows.map(([label, detail]) => (
+                    <div key={label}>
+                      <dt>{t(label)}</dt>
+                      <dd>{t(detail)}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            )}
+            <div>
+              <h2>{t("Bilan|Outcome")}</h2>
+              <p>{t(item.result)}</p>
+              {s && <p>{t(s.lesson)}</p>}
+            </div>
+            {!!s?.refs.length && (
+              <div>
+                <h2>{t("Documents et démonstrations|Documents and demos")}</h2>
+                <div className="references">
+                  {s.refs.map(([label, href]) => (
+                    <a key={href} href={href} rel="noreferrer">
+                      {t(label)} ↗
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
         <div className="actions">
           {item.link && (
             <a href={home(en) + "#" + item.link}>
               {t("Explorer la rubrique|Explore section")}
             </a>
           )}
-          <a href={link(en, next.id)}>{t(next.title)} →</a>
+          {item.id !== next.id && (
+            <a href={link(en, next.id)}>{t(next.title)} →</a>
+          )}
+          <a href={home(en) + "#projects"}>
+            {t("Tous les projets|All projects")}
+          </a>
         </div>
       </section>
     </Frame>

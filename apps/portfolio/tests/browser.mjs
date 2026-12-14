@@ -143,8 +143,47 @@ try {
       );
       await page.keyboard.press("Escape");
     }
+
+    const input = page.locator("#projects input");
+    await input.fill("nomatch-479293");
+    assert.equal(await page.locator(".project").count(), 0);
+    await page.click("#projects button.pill");
+    if (p.projects.length > 6) {
+      await page.click(".load-more");
+      assert.equal(await page.locator(".project").count(), p.projects.length);
+      await page.click(".load-more");
+    }
+    await input.fill(p.projects[0].title.split("|")[0]);
+    assert.equal(
+      await page.locator(".project").first().getAttribute("href"),
+      new URL(url).pathname.replace(/\/$/, "") +
+        "/fr/" +
+        p.projects[0].id +
+        ".html",
+    );
+    await input.fill("");
     await page.locator("#projects .filters button").nth(1).click();
     await page.locator(".project").first().click();
+    await page.locator(".detail").waitFor();
+
+    const sheet = await page.locator(".print-case").getAttribute("href");
+    const report = await page.request.get(new URL(sheet, url + "/").href);
+    assert.equal((await report.body()).toString("ascii", 0, 4), "%PDF");
+    const skill = page.locator(".case-labels a").first();
+    const label = await skill.innerText();
+    await skill.click();
+    await page.waitForURL(/#skills$/);
+    await page.locator(".practice-count").filter({ hasText: label }).waitFor();
+    if (p.training) {
+      for (const unit of p.training.blocks) {
+        await page
+          .locator("#skills .matrix-filters button")
+          .filter({ hasText: unit.key })
+          .click();
+        assert.ok((await page.locator(".practice-item").count()) > 0);
+      }
+    }
+    await page.goBack();
     await page.locator(".detail").waitFor();
     await page.click("#lang");
     await page.waitForURL(/\/en\//);

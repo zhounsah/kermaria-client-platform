@@ -1,6 +1,7 @@
 import { Frame } from "./Frame";
-import { base, tr, type Profile } from "../lib/model";
-export function CV({ p, en }: { p: Profile; en: boolean }) {
+import type { cvSource } from "../lib/source";
+import { base, tr } from "../lib/model";
+export function CV({ p, en }: { p: ReturnType<typeof cvSource>; en: boolean }) {
   const t = tr(en),
     url = (e: boolean) => base + (e ? "/resume.html" : "/cv.html");
   return (
@@ -10,14 +11,14 @@ export function CV({ p, en }: { p: Profile; en: boolean }) {
       url={url(en)}
       alt={url(!en)}
       title={p.name + " · CV"}
-      desc={t(p.bio[0])}
+      desc={t(p.description)}
     >
       <section className="cv">
         <div className="tag">
           {t("Systèmes et réseaux · Bretagne|Systems and networks · Brittany")}
         </div>
         <h1>{p.name}</h1>
-        <p>{t(p.cvIntro ?? String(p.chapters[0][4]))}</p>
+        <p>{t(p.intro)}</p>
         <p>
           {p.contact.email} · {p.contact.tel}
           <br />
@@ -57,7 +58,7 @@ export function CV({ p, en }: { p: Profile; en: boolean }) {
           </div>
         ))}
         <h2>Zachary IT</h2>
-        <p>{t(p.cvBusiness ?? p.business[0])}</p>
+        <p>{t(p.business)}</p>
       </section>
     </Frame>
   );

@@ -29,6 +29,13 @@ for (const [i, s] of html.entries()) {
   }
 }
 assert.equal(src.chapters.length, 12);
+for (const project of src.projects) {
+  for (const locale of ["fr", "en"]) {
+    const b = file("out/bundle/" + locale + "-" + project.id + ".pdf");
+    assert.equal(b.toString("ascii", 0, 4), "%PDF");
+    assert.ok(!b.includes("127.0.0.1:"), "Local links in " + project.id);
+  }
+}
 for (let i = 0; i < 2; i++)
   assert.equal(
     (html[i].match(/<i style=/g) || []).length,

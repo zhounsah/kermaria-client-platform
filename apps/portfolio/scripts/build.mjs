@@ -34,6 +34,39 @@ if (profile.contact.web && !profile.contact.web.startsWith("https://"))
 for (const key of ["linkedin", "github"])
   if (profile.contact[key] && !profile.contact[key].startsWith("https://"))
     throw Error("Invalid social link");
+const skills = new Set(
+  profile.projects.flatMap((project) =>
+    project.skills.map((s) => s.split("|")[0]),
+  ),
+);
+if (profile.skillGroups) {
+  const defined = profile.skillGroups.flatMap(([, tags]) => tags);
+  if (
+    defined.length !== skills.size ||
+    [...skills].some((s) => !defined.includes(s))
+  )
+    throw Error("Missing or duplicated skill in skillGroups");
+}
+for (const block of profile.training?.blocks || []) {
+  for (const id of block.projects)
+    if (
+      !profile.projects.some(
+        (p) => p.id === id && p.context?.units.includes(block.key),
+      )
+    )
+      throw Error("Missing project or unit: " + id);
+}
+const safeLink = (url) => {
+  const parsed = new URL(url);
+  if (parsed.protocol !== "https:" || parsed.username || parsed.password)
+    throw Error("Expected public HTTPS link");
+};
+for (const item of profile.projects) {
+  if (!item.skills?.length) throw Error("No skills for " + item.id);
+  for (const [, url] of item.study?.refs || []) safeLink(url);
+}
+for (const e of profile.experiences || []) if (e.url) safeLink(e.url);
+for (const [, url] of profile.training?.sources || []) safeLink(url);
 const target = "public/bundle";
 mkdirSync(target, { recursive: true });
 mkdirSync("generated", { recursive: true });

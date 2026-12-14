@@ -1,4 +1,4 @@
 import { Home } from "../components/Home";
-import { source } from "../lib/source";
-export const getStaticProps = () => ({ props: { en: true, p: source() } });
+import { homeSource } from "../lib/source";
+export const getStaticProps = () => ({ props: { en: true, p: homeSource() } });
 export default Home;

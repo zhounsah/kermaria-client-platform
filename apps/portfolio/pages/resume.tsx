@@ -1,4 +1,4 @@
 import { CV } from "../components/CV";
-import { source } from "../lib/source";
-export const getStaticProps = () => ({ props: { en: true, p: source() } });
+import { cvSource } from "../lib/source";
+export const getStaticProps = () => ({ props: { en: true, p: cvSource() } });
 export default CV;

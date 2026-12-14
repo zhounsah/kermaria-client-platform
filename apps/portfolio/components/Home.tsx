@@ -474,7 +474,7 @@ export function Home({ p, en }: { p: Profile; en: boolean }) {
           <Slides en={en} />
         </div>
       </Journey>
-      <Projects list={p.projects} en={en} />
+      <Projects list={p.projects} en={en} groups={p.skillGroups} />
       <Story p={p} en={en} />
       <Tour en={en} production={p.production} chapters={p.chapters} />
       <Infra p={p} en={en} />

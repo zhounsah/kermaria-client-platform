@@ -1,121 +1,293 @@
-import { useState } from "react";
-import { tr, link, type Project } from "../lib/model";
-export function Art({ index }: { index: number }) {
-  return (
-    <svg
-      aria-hidden="true"
-      className="graphic"
-      viewBox="0 0 400 244"
-      style={{
-        background: ["#1546eb", "#ff5e19", "#151926", "#00675f"][index % 4],
-      }}
-    >
-      <g
-        fill="none"
-        stroke={index % 4 === 1 ? "#151926" : "#d5faff"}
-        strokeWidth="1.5"
-      >
-        {Array.from({ length: 26 }, (_, j) => {
-          switch (index % 3) {
-            case 0:
-              return (
-                <path
-                  key={j}
-                  d={
-                    "M-20 " +
-                    (j * 7 + 40) +
-                    " C120 " +
-                    (j * 7 + 40) +
-                    " 150 " +
-                    (300 - j * 13 + index * 6) +
-                    " 420 " +
-                    j * 8
-                  }
-                />
-              );
-            case 1:
-              return (
-                <ellipse
-                  key={j}
-                  cx="200"
-                  cy="122"
-                  rx="98"
-                  ry={28 + index * 2}
-                  transform={"rotate(" + j * 7 + " 200 122)"}
-                />
-              );
-            default:
-              return (
-                <rect
-                  key={j}
-                  x={85 + j * 2}
-                  y={8 + j * 4}
-                  width="155"
-                  height="120"
-                  rx={8 + index}
-                  transform="skewX(-18) translate(50)"
-                />
-              );
-          }
-        })}
-      </g>
-    </svg>
+import { useState, useEffect } from "react";
+import {
+  tr,
+  link,
+  practice,
+  keyFor,
+  fold,
+  type Profile,
+  type Project,
+} from "../lib/model";
+import { Cover } from "./Cover";
+
+type Props = { list: Project[]; en: boolean; groups: Profile["skillGroups"] };
+type Filters = {
+  category: string;
+  query: string;
+  selected: string;
+  unit: string;
+};
+const initial: Filters = { category: "", query: "", selected: "", unit: "" };
+
+export function Projects({ list, en, groups }: Props) {
+  const t = tr(en);
+  const allSkills = [...new Set(list.flatMap((p) => p.skills))];
+  const categories = [...new Set(list.map((p) => p.category))];
+  const units = [
+    ...new Set(list.flatMap((p) => p.context?.units || [])),
+  ].sort();
+  const [filters, set] = useState(initial);
+  const [more, expand] = useState(false);
+  const { category, query, selected, unit } = filters;
+  useEffect(() => {
+    function sync() {
+      const q = new URLSearchParams(location.search);
+      function known(k: string, options: string[]) {
+        return options.find((s) => keyFor(s) === q.get(k)) || "";
+      }
+      set({
+        category: known(
+          "category",
+          list.map((p) => p.category),
+        ),
+        selected: known(
+          "skill",
+          list.flatMap((p) => p.skills),
+        ),
+        query: (q.get("q") || "").slice(0, 64),
+        unit: known(
+          "unit",
+          list.flatMap((p) => p.context?.units || []),
+        ),
+      });
+      expand(q.get("all") === "1");
+      const hash = location.hash;
+      if (q.size && ["#projects", "#skills"].includes(hash))
+        requestAnimationFrame(() =>
+          document.querySelector(hash)?.scrollIntoView({ behavior: "instant" }),
+        );
+    }
+    sync();
+    window.addEventListener("popstate", sync);
+    return () => window.removeEventListener("popstate", sync);
+  }, [list]);
+  function apply(change: Partial<Filters>, hash: string, showAll = more) {
+    const next = { ...filters, ...change };
+    set(next);
+    expand(showAll);
+    const params = new URLSearchParams();
+    for (const [k, v] of [
+      ["category", next.category],
+      ["q", next.query],
+      ["skill", next.selected],
+      ["unit", next.unit],
+      ["all", showAll ? "1" : ""],
+    ])
+      if (v) params.set(k, k === "q" ? v : keyFor(v));
+    history.replaceState(
+      history.state,
+      "",
+      location.pathname + (params.size ? "?" + params : "") + hash,
+    );
+  }
+  const results = list.filter(
+    (p) =>
+      (!category || p.category === category) &&
+      fold(
+        [
+          p.title,
+          p.lead,
+          p.category,
+          p.context?.when,
+          ...p.skills,
+          ...(p.context?.units || []),
+        ].join(" "),
+      ).includes(fold(query.trim())),
   );
-}
-export function Projects({ list, en }: { list: Project[]; en: boolean }) {
-  const t = tr(en),
-    [tag, select] = useState(""),
-    [skill, choose] = useState(list[0].skills[0]);
-  const tags = [...new Set(list.map((x) => x.category))],
-    skills = [...new Set(list.flatMap((p) => p.skills))];
+  const visible = results.slice(0, more ? results.length : 6);
+  const sets = groups || [
+    [t("Technologies|Technologies"), allSkills.map(keyFor)] as [
+      string,
+      string[],
+    ],
+  ];
+  const forSkill = (s: string) =>
+    list.filter(
+      (p) => p.skills.includes(s) && (!unit || p.context?.units.includes(unit)),
+    ).length;
+  const families = sets
+    .map(([family, names]) => ({
+      family,
+      skills: names
+        .map((n) => allSkills.find((s) => keyFor(s) === n))
+        .filter((s): s is string => !!s && forSkill(s) > 0),
+    }))
+    .filter((a) => a.skills.length > 0);
+  const focus = families.flatMap((a) => a.skills).includes(selected)
+    ? selected
+    : families[0]?.skills[0];
+  const hits = list.filter(
+    (p) =>
+      p.skills.includes(focus) && (!unit || p.context?.units.includes(unit)),
+  );
   return (
     <>
       <section id="projects">
-        <h2>{t("Réalisations|Projects")}</h2>
-        <div className="filters">
-          {["", ...tags].map((c) => (
-            <button key={c} aria-pressed={tag === c} onClick={() => select(c)}>
+        <div className="catalog-head">
+          <h2>{t("Réalisations|Projects")}</h2>
+          <label className="searchbox">
+            <span>{t("Rechercher un projet|Find a project")}</span>
+            <input
+              type="search"
+              autoComplete="off"
+              name="project"
+              maxLength={64}
+              placeholder={t("Un sujet, un outil…|Topic or tool…")}
+              value={query}
+              onChange={(e) =>
+                apply({ query: e.target.value }, "#projects", false)
+              }
+            />
+          </label>
+        </div>
+        <div
+          role="group"
+          aria-label={t("Catégories|Categories")}
+          className="filters"
+        >
+          {["", ...categories].map((c) => (
+            <button
+              type="button"
+              key={c}
+              aria-pressed={category === c}
+              onClick={() => apply({ category: c }, "#projects", false)}
+            >
               {c ? t(c) : t("Tout|All")}
             </button>
           ))}
         </div>
-        <div className="grid">
-          {list.map(
-            (p, i) =>
-              (!tag || tag === p.category) && (
-                <a key={p.id} href={link(en, p.id)} className="project">
-                  <Art index={i} />
-                  <small>{t(p.category)} ↗</small>
-                  <h3>{t(p.title)}</h3>
-                  <p>{t(p.lead)}</p>
-                </a>
-              ),
-          )}
-        </div>
-      </section>
-      <section id="skills">
-        <h2>{t("Compétences en pratique|Skills in practice")}</h2>
-        <div className="filters">
-          {skills.map((s) => (
-            <button
-              key={s}
-              onClick={() => choose(s)}
-              aria-pressed={s === skill}
-            >
-              {t(s)}
-            </button>
-          ))}
-        </div>
-        <div aria-live="polite">
-          {list
-            .filter((p) => p.skills.includes(skill))
-            .map((p) => (
-              <a key={p.id} href={link(en, p.id)} className="row">
-                <small>{t(skill)}</small>
-                <h3>{t(p.title)} ↗</h3>
-                <p>{t(p.work)}</p>
+        <p className="resultcount" role="status">
+          {t("Projets affichés|Projects shown")} · {visible.length} /{" "}
+          {results.length}
+        </p>
+        {visible.length ? (
+          <div className="grid">
+            {visible.map((p) => (
+              <a key={p.id} href={link(en, p.id)} className="project">
+                <Cover item={p} index={list.indexOf(p)} />
+                <small>{t(p.category)} ↗</small>
+                <h3>{t(p.title)}</h3>
+                <p>{t(p.lead)}</p>
               </a>
             ))}
+          </div>
+        ) : (
+          <button
+            className="pill"
+            onClick={() =>
+              apply({ category: "", query: "" }, "#projects", false)
+            }
+          >
+            {t("Effacer les filtres|Clear filters")}
+          </button>
+        )}
+        {results.length > 6 && (
+          <button
+            type="button"
+            className="pill load-more"
+            aria-expanded={more}
+            onClick={() => {
+              apply({}, "#projects", !more);
+              if (more) document.getElementById("projects")?.scrollIntoView();
+            }}
+          >
+            {more
+              ? t("Réduire la sélection|Show fewer")
+              : t("Afficher les autres projets|Show more projects") +
+                " · " +
+                (results.length - 6)}
+          </button>
+        )}
+      </section>
+      <section id="skills">
+        <div className="tag">
+          {t("Des outils aux réalisations|Tools in context")}
+        </div>
+        <h2>{t("Compétences en pratique|Skills in practice")}</h2>
+        <p className="matrix-intro">
+          {t(
+            "Choisis un outil ou un bloc du BTS pour voir où il intervient. Les mentions précisent mon rôle et le contexte de travail.|Select a tool or course unit to see where it fits. Each entry describes my role and the context.",
+          )}
+        </p>
+        <div className="matrix-filters">
+          <div
+            role="group"
+            aria-label={t("Filtrer par bloc|Filter by unit")}
+            className="filters"
+          >
+            {["", ...units].map((u) => (
+              <button
+                type="button"
+                key={u}
+                onClick={() => apply({ unit: u, selected: "" }, "#skills")}
+                aria-pressed={u === unit}
+              >
+                {u || t("Tous les contextes|All contexts")}
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            className="clear"
+            onClick={() => apply({ unit: "", selected: "" }, "#skills")}
+          >
+            {t("Réinitialiser|Reset")}
+          </button>
+        </div>
+        <div className="matrix-layout">
+          <div className="families">
+            {families.map(({ family, skills }) => (
+              <div
+                role="group"
+                aria-label={t(family)}
+                className="family"
+                key={family}
+              >
+                <h3>{t(family)}</h3>
+                {skills.map((s) => (
+                  <button
+                    type="button"
+                    key={s}
+                    onClick={() => apply({ selected: s }, "#skills")}
+                    aria-pressed={s === focus}
+                  >
+                    {t(s)} <span>{forSkill(s)}</span>
+                  </button>
+                ))}
+              </div>
+            ))}
+          </div>
+          <label className="compact-skills">
+            {t("Choisir une compétence|Select a skill")}
+            <select
+              value={focus}
+              onChange={(e) => apply({ selected: e.target.value }, "#skills")}
+            >
+              {families.map(({ family, skills }) => (
+                <optgroup key={family} label={t(family)}>
+                  {skills.map((s) => (
+                    <option key={s} value={s}>
+                      {t(s)} · {forSkill(s)}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+          </label>
+          <div className="practice-list">
+            <div role="status" className="practice-count">
+              {t(focus || "Compétences|Skills")} · {hits.length}
+            </div>
+            {hits.map((p) => (
+              <a key={p.id} href={link(en, p.id)} className="practice-item">
+                <small>
+                  {[t(practice(p)), ...(p.context?.units || [])].join(" · ")}
+                </small>
+                <h3>{t(p.title)} ↗</h3>
+                <p>{t(p.role)}</p>
+              </a>
+            ))}
+          </div>
         </div>
       </section>
     </>
