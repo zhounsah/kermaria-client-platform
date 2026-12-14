@@ -1,5 +1,5 @@
 import Head from "next/head";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, useRef, type ReactNode } from "react";
 import {
   home,
   tr,
@@ -26,15 +26,87 @@ export function Frame({
 }) {
   const t = tr(en),
     [day, setDay] = useState(false);
+
+  const [pinned, pin] = useState(false);
+  const [current, active] = useState(url === home(en) ? "about" : "");
+  const header = useRef<HTMLElement>(null);
+  const isHome = url === home(en);
   useEffect(() => {
-    const light = localStorage.getItem("zhh.theme") === "light";
-    document.body.classList.toggle("dark", !light);
-    if (light) requestAnimationFrame(() => setDay(true));
+    const light = matchMedia("(prefers-color-scheme: light)");
+    function applyTheme() {
+      let manual = null;
+      try {
+        manual = localStorage.getItem("zhh.theme");
+      } catch {
+        /* Preferences are optional. */
+      }
+      const value = manual === null ? light.matches : manual === "light";
+      document.body.classList.toggle("dark", !value);
+      setDay(value);
+    }
+    const init = requestAnimationFrame(applyTheme);
+    light.addEventListener("change", applyTheme);
+    return () => {
+      cancelAnimationFrame(init);
+      light.removeEventListener("change", applyTheme);
+    };
   }, []);
+  useEffect(() => {
+    const sections = Array.from(
+      document.querySelectorAll("main>section[id],footer#contact"),
+    );
+    let scheduled = 0;
+    function update() {
+      scheduled = 0;
+      pin(scrollY > 16);
+      if (!isHome) return;
+      const seen = sections.filter(
+        (s) =>
+          s.getBoundingClientRect().top <= Math.min(innerHeight * 0.35, 260),
+      );
+      const here = seen.at(-1)?.id || "about";
+      const end =
+        Math.ceil(scrollY + innerHeight) >=
+        document.documentElement.scrollHeight - 4;
+      active(
+        end
+          ? "contact"
+          : here === "future"
+            ? "path"
+            : here === "infra"
+              ? "story"
+              : here,
+      );
+    }
+    const onScroll = () => {
+      if (!scheduled) scheduled = requestAnimationFrame(update);
+    };
+    onScroll();
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+    return () => {
+      removeEventListener("scroll", onScroll);
+      removeEventListener("resize", onScroll);
+      cancelAnimationFrame(scheduled);
+    };
+  }, [isHome]);
   const canonical = (s: string) =>
     "https://zacharyhounsa.ovh" +
     s.slice(base.length).replace("/index.html", "/");
   const [expanded, expand] = useState(false);
+  useEffect(() => {
+    if (!expanded) return;
+    function outside(e: Event) {
+      if (e.target instanceof Node && !header.current?.contains(e.target))
+        expand(false);
+    }
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+    };
+  }, [expanded]);
   const section = (id: string) => (url === home(en) ? "" : home(en)) + "#" + id;
   const nav = [
     ["about", "À propos|About"],
@@ -68,6 +140,29 @@ export function Frame({
         <link rel="alternate" hrefLang="en" href={canonical(en ? url : alt)} />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={desc} />
+        <meta property="og:locale" content={en ? "en_GB" : "fr_FR"} />
+        <meta property="og:type" content={isHome ? "website" : "article"} />
+        <meta name="theme-color" content={day ? "#f6f7fa" : "#080d18"} />
+        <link
+          rel="alternate"
+          hrefLang="x-default"
+          href={canonical(en ? alt : url)}
+        />
+        {isHome && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "Person",
+                name: p.name,
+                description: desc,
+                url: canonical(url),
+                sameAs: [p.contact.linkedin, p.contact.github].filter(Boolean),
+              }).replaceAll("<", "\\u003c"),
+            }}
+          />
+        )}
         <meta property="og:url" content={canonical(url)} />
         <meta
           property="og:image"
@@ -80,6 +175,9 @@ export function Frame({
         {t("Aller au contenu|Skip to content")}
       </a>
       <header
+        ref={header}
+        className="topline"
+        data-pinned={pinned}
         onKeyDown={(e) => {
           if (e.key === "Escape") {
             expand(false);
@@ -90,9 +188,18 @@ export function Frame({
         <a className="logo" href={home(en)} translate="no">
           ZHH
         </a>
-        <nav id="nav" data-open={expanded}>
+        <nav
+          aria-label={t("Navigation principale|Main navigation")}
+          id="nav"
+          data-open={expanded}
+        >
           {nav.map(([id, text]) => (
-            <a key={id} href={section(id)} onClick={() => expand(false)}>
+            <a
+              key={id}
+              aria-current={current === id ? "location" : undefined}
+              href={section(id)}
+              onClick={() => expand(false)}
+            >
               {t(text)}
             </a>
           ))}
@@ -116,7 +223,11 @@ export function Frame({
             aria-label={t("Thème clair|Light theme")}
             onClick={() => {
               document.body.classList.toggle("dark", day);
-              localStorage.setItem("zhh.theme", day ? "dark" : "light");
+              try {
+                localStorage.setItem("zhh.theme", day ? "dark" : "light");
+              } catch {
+                /* Private browsing. */
+              }
               setDay(!day);
             }}
           >
@@ -126,7 +237,15 @@ export function Frame({
             id="menuTrigger"
             aria-controls="nav"
             aria-expanded={expanded}
-            onClick={() => expand(!expanded)}
+            onClick={() => {
+              expand(!expanded);
+              if (!expanded)
+                requestAnimationFrame(() =>
+                  header.current
+                    ?.querySelector<HTMLAnchorElement>("#nav a")
+                    ?.focus({ preventScroll: true }),
+                );
+            }}
           >
             {expanded ? t("Fermer|Close") : "Menu"}
           </button>
@@ -134,6 +253,15 @@ export function Frame({
       </header>
       <main id="home">{children}</main>
       <footer id="contact">
+        <div className="contact-intro">
+          <div className="tag">{t("Contact|Contact")}</div>
+          <h2>{t("Parlons de vos projets|Let’s talk about your projects")}</h2>
+          <p>
+            {t(
+              "Une question sur mon parcours, une collaboration ou un besoin informatique ? Le plus simple est de m’écrire.|A question about my background, a collaboration or an IT project? Email is the easiest way to reach me.",
+            )}
+          </p>
+        </div>
         <a href={"mailto:" + p.contact.email}>{p.contact.email}</a>
         {p.contact.tel && (
           <a href={"tel:" + p.contact.tel.replaceAll(" ", "")}>

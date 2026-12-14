@@ -71,7 +71,7 @@ export function Model({ data }: { data: Data }) {
     <div className="model">
       <div>
         <small>{current[1]}</small>
-        <h2 id="slide-title">{current[2]}</h2>
+        <h1 id="slide-title">{current[2]}</h1>
         <p>{current[3]}</p>
         {!unavailable && (
           <div className="model-commands">

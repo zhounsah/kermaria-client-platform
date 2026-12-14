@@ -1,0 +1,236 @@
+@media screen {
+  html {
+    scroll-padding-top: 76px;
+  }
+  .skip:focus {
+    position: fixed;
+    left: 1rem;
+    top: 0.5rem;
+    padding: 1rem;
+    z-index: 51;
+  }
+  .topline {
+    height: 72px;
+    margin: 8px 0 0;
+    padding: 0 12px;
+    position: sticky;
+    top: 6px;
+    z-index: 30;
+    border: 1px solid transparent;
+    isolation: isolate;
+  }
+  .topline:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: color-mix(in srgb, var(--paper) 85%, transparent);
+    backdrop-filter: blur(22px) saturate(1.48);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    box-shadow:
+      0 8px 32px #05113214,
+      inset 0 1px 0 #ffffff17;
+    opacity: 0;
+  }
+  .topline:is([data-pinned="true"], :has([data-open="true"])):before {
+    opacity: 1;
+  }
+  .topline #nav {
+    gap: clamp(12px, 1.3vw, 26px);
+  }
+  .topline #nav a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: clamp(13px, 1.03vw, 16px);
+    color: var(--muted);
+    white-space: nowrap;
+    padding-inline: 0;
+  }
+  .topline #nav a:hover,
+  .topline #nav a[aria-current] {
+    color: var(--ink);
+  }
+  .topline #nav a:after {
+    content: "";
+    position: absolute;
+    bottom: 2px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    border-radius: 4px;
+    transform: scaleX(0);
+    transform-origin: left center;
+    background: #ff7136;
+  }
+  .topline #nav a[aria-current]:after {
+    transform: scaleX(1);
+  }
+  .topline aside {
+    gap: 10px;
+  }
+  .topline #theme {
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    min-height: 39px;
+    min-width: 39px;
+  }
+  #lang {
+    white-space: nowrap;
+  }
+  .practice-list,
+  .case-menu {
+    top: 100px;
+    max-height: calc(100svh - 120px);
+  }
+  #contact {
+    padding-top: 75px;
+    gap: 14px;
+  }
+  .contact-intro {
+    width: 100%;
+    margin-bottom: 20px;
+  }
+  .contact-intro h2 {
+    margin: 18px 0;
+    max-width: 22ch;
+  }
+  .contact-intro p {
+    font-size: clamp(17px, 1.4vw, 25px);
+  }
+  #contact a[href^="mailto"] {
+    background: #ff7436;
+    color: #10141a;
+  }
+  #contact a[href^="mailto"]:hover {
+    background: #ff985b;
+  }
+  #contact a:last-child {
+    margin-left: auto;
+  }
+  .case-labels a,
+  .references a,
+  .evidence-links a {
+    min-height: 36px;
+  }
+}
+@media (min-width: 1061px) and (max-width: 1320px) {
+  .topline #nav {
+    gap: clamp(8px, 1vw, 12px);
+  }
+  .topline #nav a {
+    font-size: clamp(12px, 1.08vw, 14px);
+  }
+  .topline .logo {
+    font-size: 27px;
+  }
+  .topline aside {
+    gap: 4px;
+  }
+}
+@media screen and (max-width: 1060px) {
+  .topline {
+    height: 60px;
+    margin-top: 4px;
+    padding-inline: 10px;
+    top: 4px;
+  }
+  .topline #menuTrigger {
+    display: inline-flex;
+    align-items: center;
+    font-size: 14px;
+  }
+  .topline #nav {
+    display: none;
+  }
+  .topline #nav[data-open="true"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 6px);
+    max-height: calc(100svh - 82px);
+    padding: 10px;
+    gap: 5px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--paper);
+    box-shadow: 0 16px 40px #0208183a;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .topline #nav a {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.15;
+    padding: 6px 12px;
+    min-height: 45px;
+    font-size: 15px;
+    border-radius: 13px;
+    background: var(--card);
+  }
+  .topline #nav a[aria-current] {
+    color: #fff;
+    background: #1546d9;
+  }
+  .topline #nav a:after {
+    display: none;
+  }
+  #contact a:last-child {
+    margin-left: 0;
+  }
+}
+@media screen and (max-width: 850px) {
+  .practice-list,
+  .case-menu {
+    max-height: none;
+  }
+  #contact a {
+    padding: 10px 14px;
+  }
+  #contact {
+    gap: 9px;
+  }
+}
+@media screen and (max-width: 480px) {
+  .topline aside {
+    gap: 6px;
+  }
+  .topline .logo {
+    font-size: 25px;
+  }
+  .topline .logo:before {
+    width: 18px;
+    height: 18px;
+    background: repeating-linear-gradient(
+      90deg,
+      #ff5512 0 4px,
+      transparent 4px 6px
+    );
+    margin-right: 7px;
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .topline:before {
+    transition: opacity 0.24s;
+  }
+  .topline #nav a:after {
+    transition: transform 0.23s;
+  }
+  .topline #nav[data-open="true"] {
+    animation: open-nav 0.18s ease-out;
+  }
+  @keyframes open-nav {
+    from {
+      transform: translateY(-5px);
+      opacity: 0;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+}

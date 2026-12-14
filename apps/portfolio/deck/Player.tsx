@@ -114,15 +114,19 @@ function Timer({ minutes }: { minutes: number }) {
     <button
       id="timer"
       className={seconds >= minutes * 60 ? "late" : ""}
-      aria-label={l(
-        "Chronomètre, activer ou mettre en pause",
-        "Timer, toggle pause",
-      )}
       aria-pressed={running}
       onClick={() => run(!running)}
     >
-      <span aria-hidden="true">{running ? "Ⅱ" : "▶"}</span> {clock(seconds)} /{" "}
-      {clock(minutes * 60)}
+      <span className="visually-hidden">
+        {l("Chronomètre, activer ou mettre en pause", "Timer, toggle pause")}
+      </span>
+      <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12">
+        <path
+          d={running ? "M2 1h3v10H2z M7 1h3v10H7z" : "M2 1l9 5-9 5z"}
+          fill="currentColor"
+        />
+      </svg>{" "}
+      {clock(seconds)} / {clock(minutes * 60)}
     </button>
   );
 }
@@ -132,7 +136,7 @@ function Page({ slide }: { slide: Slide }) {
     <div className={"page " + slide.visual}>
       <div className="copy">
         <small>{slide.group}</small>
-        <h2 id="slide-title">{slide.title}</h2>
+        <h1 id="slide-title">{slide.title}</h1>
         <p>{slide.body}</p>
         <div className="notes">
           {slide.notes.map((n) => (
