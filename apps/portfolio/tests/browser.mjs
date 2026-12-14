@@ -127,7 +127,14 @@ try {
     assert.equal(await page.getAttribute("#overhead", "aria-pressed"), "true");
     await page.click("#learn");
     await page.keyboard.press("Escape");
+
     await page.click("#g5");
+    await page.locator(".lab-view canvas.ready").waitFor();
+    for (const id of ["g6", "lab-net", "lab-copy", "g5"]) {
+      await page.click("#" + id);
+      assert.equal(await page.getAttribute("#" + id, "aria-pressed"), "true");
+      await page.locator(".lab-controls button").first().click();
+    }
     await page.click("#path .pill");
     await page.waitForURL(/presentation.html$/);
     await page.click("#launch");

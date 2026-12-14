@@ -1,0 +1,175 @@
+.lab-view {
+  align-self: center;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 50% 24%,
+    #204c87,
+    #102244 64%,
+    #101934
+  );
+  color: #fff;
+  border-radius: 26px;
+  box-shadow: inset 0 0 0 1px #bcd6ff26;
+  position: relative;
+}
+.lab-modes,
+.lab-controls,
+.lab-keys {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.lab-modes {
+  padding: 18px 14px 0;
+  gap: 6px;
+}
+.lab-modes button,
+.lab-controls button {
+  border-radius: 24px;
+  padding-inline: 16px;
+  min-height: 42px;
+}
+.lab-modes button:hover,
+.lab-controls button:hover {
+  background: #fff2;
+  color: white;
+}
+.lab-modes button[aria-pressed="true"] {
+  background: #fff;
+  color: #0c1e39;
+}
+.lab-stage {
+  width: 100%;
+  aspect-ratio: 1.88;
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(
+    ellipse 40% 14% at 50% 71%,
+    #041433cc,
+    transparent
+  );
+}
+.lab-stage:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(#bed9ff38 1px, transparent 1px) center/20px 20px;
+  mask-image: linear-gradient(transparent, black 30%, black 70%, transparent);
+}
+.lab-stage canvas,
+.lab-stage > svg,
+.lab-poster,
+.lab-poster img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  touch-action: pan-y;
+}
+.lab-stage canvas {
+  opacity: 0;
+}
+.lab-stage canvas.ready {
+  opacity: 1;
+}
+.lab-view:has(#g5[aria-pressed="true"]) .six {
+  opacity: 0;
+}
+.lab-caption {
+  padding-inline: 6%;
+  min-height: 114px;
+  display: grid;
+  align-content: center;
+  gap: 14px;
+}
+.lab-keys {
+  gap: 12px 19px;
+  font:
+    600 14px Consolas,
+    monospace;
+}
+.lab-keys span:before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: #ff7429;
+  margin-right: 6px;
+}
+.lab-keys span:nth-child(2):before {
+  background: #4987ff;
+}
+.lab-keys span:nth-child(3):before {
+  background: #5cffc5;
+}
+.lab-caption p {
+  text-align: center;
+  margin: 0 auto;
+  color: #edf4ff;
+  font-size: 16px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.lab-controls {
+  border-top: 1px solid #fff3;
+  justify-content: space-between;
+  padding: 8px 5%;
+  min-height: 63px;
+}
+.lab-controls button {
+  padding-inline: 9px;
+  font-size: 21px;
+}
+.lab-controls small {
+  font-size: 11px;
+  color: #c0d8ff;
+}
+@media (min-width: 851px) and (max-width: 1080px), (max-width: 540px) {
+  .lab-modes {
+    gap: 4px;
+    padding-top: 16px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .lab-modes button {
+    padding-inline: 6px;
+    min-height: 38px;
+    font-size: 14px;
+  }
+  .lab-caption {
+    min-height: 146px;
+  }
+  .lab-keys {
+    gap: 8px;
+    font-size: 12px;
+  }
+  .lab-caption p {
+    font-size: 15px;
+  }
+  .lab-controls small {
+    font-size: 10px;
+  }
+}
+@media (max-width: 355px) {
+  .lab-controls {
+    justify-content: center;
+  }
+  .lab-keys span:before {
+    width: 7px;
+    height: 7px;
+    margin-right: 3px;
+  }
+}
+
+.lab-poster {
+  --deep: #0f2867;
+  --signal: #ff7935;
+}
+.lab-poster svg {
+  width: 100%;
+  height: 100%;
+}

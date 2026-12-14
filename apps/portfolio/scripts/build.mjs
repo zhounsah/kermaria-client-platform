@@ -136,7 +136,7 @@ for (const i of [10, 11])
       : "public/render/poster0.webp",
     join(target, "poster" + i + ".webp"),
   );
-for (const n of ["hardware", "director", "labels", "player"])
+for (const n of ["hardware", "director", "labels", "player", "lab"])
   copyFileSync(
     "scene/" + n + ".js",
     join(target, n === "player" ? "tour.js" : n + ".js"),
