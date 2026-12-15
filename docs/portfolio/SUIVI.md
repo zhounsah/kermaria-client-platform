@@ -1,0 +1,33 @@
+# Suivi du portfolio personnel
+
+État du 15 décembre 2026 après livraison de `2.0.0-rc.13` sur DEV. La [recette](RECETTE.md) identifie le code, l’archive et le point de retour. Le code se trouve sur la branche `codex/portfolio-v2-rc`. Les données réelles restent dans un lot privé hors Git.
+
+Le périmètre de la campagne est la refonte du portfolio personnel, la recette sur DEV et la préparation de la migration. Toute modification du site commercial, de son numéro de version, des données client et des services métier reste hors périmètre.
+
+## État par sujet
+
+| Sujet | État | Où le vérifier |
+|---|---|---|
+| Accueil personnel | Livré sur DEV | Les deux accueils présentent la personne, sa formation, son alternance et ses liens. La visite du serveur arrive après les réalisations. |
+| Identité visuelle | Livré sur DEV | Monogramme, thèmes clair et sombre, préférence système et choix manuel persistant. Illustrations vectorielles, photographies du propriétaire et modèles 3D. |
+| Navigation | Livré sur DEV | La recherche locale s’ouvre avec la loupe ou la touche /. Le menu mobile isole ses commandes et se ferme avec Échap ou au passage en vue large. |
+| Parcours et expériences | Livré, à enrichir | Sections `#path` et `#experience`. Les missions précises chez l’employeur attendent des exemples dont la diffusion est autorisée. |
+| BTS et poursuite d’études | Livré, à relire | Section `#formation`. Les liens pédagogiques E5, E6 et E7 renvoient à des travaux. Aucune certification ni évaluation du jury n’est déduite. |
+| Fiches de projets | Livré sur DEV | Section `#projects`, 21 réalisations déclinées dans les deux langues. Le rôle personnel, le collectif et le recours aux agents sont distingués. Cinq fiches proposent une simulation. |
+| Compétences | Livré sur DEV | Section `#skills`, 35 compétences réparties en 7 familles. Les exemples ouvrent les fiches correspondantes. |
+| Laboratoire et visite technique | Livré sur DEV | Sections `#story`, `#tour` et `#infra`. Évolution G5 et G6, réseau, sauvegardes, galerie et 12 chapitres sur le serveur. Seuls les serveurs virtuels de production retenus par le propriétaire sont comptés. |
+| Entrepreneuriat | Livré sur DEV | Section `#zit`. Les contenus de présentation et la capture utilisée sont indépendants du site vitrine. |
+| Cyber et veille | À confirmer sur le fond | Sections `#cyber` et `#watch`. Trois propositions d’articles sourcés en deux langues. La publication du thème de veille et des profils d’entraînement reste à arbitrer. |
+| CV et contact | Livré, diffusion à arbitrer | Deux CV interactifs et quatre PDF par langue. Le téléphone figure sur certains supports uniquement. Vérifier la diffusion de chacun avant la mise en ligne. |
+| Présentation | Livré sur DEV et en local | Deux diaporamas autonomes et trois parcours modifiables. Les six versions PDF panoramiques, les notes et les éléments de relecture restent hors de l’export. |
+| Mise à jour par un agent | Documenté | [Maintenance du contenu](MAINTENANCE.md), profil bilingue validé à la compilation et exemple public. Aucune interface d’administration supplémentaire. |
+| Livraison réversible | Testé sur DEV et en simulation | [Recette](RECETTE.md). La bascule DEV a eu lieu. Les scénarios de panne ont été simulés dans des répertoires isolés. |
+| Domaine personnel | Préparé, en attente | Export à la racine, sitemap et exemples Nginx vérifiés localement. [Procédure de migration](MIGRATION.md). La production est inchangée. |
+
+## Relecture avant diffusion
+
+1. Vérifier les dates, les responsabilités et la formulation à la première personne dans les deux langues. Les pièces originales et les informations internes de l’employeur restent hors publication.
+2. Relire le périmètre des données techniques, le rôle des agents IA, les illustrations pédagogiques et les textes de veille. Les totaux proviennent d’un relevé daté. Un taux annuel de disponibilité exige des mesures représentatives.
+3. Vérifier la sélection des photos et les droits des tiers. Décider quels contacts et quelles variantes PDF rendre accessibles. Contrôler également les liens, le QR et les métadonnées des documents générés.
+4. Essayer la navigation sur un téléphone physique, une projection et les technologies d’assistance disponibles. Refaire la recette à chaque changement de contenu.
+5. Le propriétaire décide séparément de la fusion et de la mise en production. La présence d’un export local et le succès de la recette DEV ne valent pas accord de publication.

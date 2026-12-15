@@ -11,6 +11,7 @@ Le dépôt public contient une application et des exemples. Le jeu éditorial pr
 | Demande | Données | Code concerné si la structure évolue |
 |---|---|---|
 | Corriger le premier écran | `name`, `introduction` | `Introduction.tsx`, `intro.css` |
+| Actualiser les résultats de recherche | Rubriques, études, articles ou chapitres du profil | `components/Search.tsx` et `scripts/search.mjs` |
 | Modifier le récit et les centres d’intérêt | `portrait` | `Journey.tsx`, `PortraitArt.tsx` |
 | Ajouter un diplôme | `education`, `career` de secours | `Journey.tsx`, `CV.tsx` |
 | Ajouter une mission | `experiences`, `resume` | `Journey.tsx`, `CV.tsx`, `scripts/presentation.mjs` |

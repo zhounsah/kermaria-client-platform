@@ -4,7 +4,7 @@
 
 Le portfolio vit dans `apps/portfolio` dans le même dépôt que WEBPORTAL. Il utilise sa propre version, son verrou npm et une génération statique Next.js Pages Router. L’application hôte ne récupère que le dossier exporté. Les versions, les dépendances et les parcours métier du portail commercial restent indépendants. Aucun nouvel hôte, service, compte, chemin d’API ou accès aux systèmes internes. Le navigateur lit uniquement les ressources statiques du WebPortal. Les chiffres sont des observations datées.
 
-La branche Git garde le rendu, la visite Three.js, ses mouvements et sa musique, les modèles TypeScript, les procédures, les tests et un exemple fictif. Le dépôt étant public, le contenu nominatif reste un lot externe. Pour éditer le profil, lire [la fiche de maintenance](MAINTENANCE.md). Pour l’instantané et la procédure de retour arrière, lire [la recette](RECETTE.md). Pour le changement de domaine, lire [la préparation](MIGRATION.md).
+La branche Git garde le rendu, la visite Three.js, ses mouvements et sa musique, les modèles TypeScript, les procédures, les tests et un exemple fictif. Le dépôt étant public, le contenu nominatif reste un lot externe. Pour distinguer les fonctionnalités livrées des décisions restantes, consulter le [suivi](SUIVI.md). Pour éditer le profil, lire [la fiche de maintenance](MAINTENANCE.md). Pour l’instantané et la procédure de retour arrière, lire [la recette](RECETTE.md). Pour le changement de domaine, lire [la préparation](MIGRATION.md).
 
 ## Construction
 
@@ -18,6 +18,7 @@ npm.cmd run lint
 npm.cmd test
 npm.cmd run routes
 npm.cmd run browser
+npm.cmd run fallback
 npm.cmd run accessibility
 npm.cmd run slides
 npm.cmd run handouts
@@ -36,6 +37,10 @@ npm.cmd run browser
 ```
 
 Le préfixe par défaut est réservé à DEV. L’entrée est `/portfolio-v2/index.html`. Les pages anglaises commencent à `/portfolio-v2/en.html`. Les liens de navigation sont des liens de documents complets pour fonctionner sous un préfixe statique et éviter un second routeur sur le portail existant. Les CV et les études de cas restent lisibles sans WebGL.
+
+## Navigation et recherche
+
+Le raccourci / et la loupe ouvrent la recherche. Les mots sont recherchés sans tenir compte de la casse ni des accents. Les flèches permettent de parcourir les résultats et Échap ferme la fenêtre. La requête reste dans le navigateur. Les deux fichiers JSON de recherche sont générés avec les pages et téléchargés à la première ouverture. Les liens de chapitre utilisent les ancres de la visite. Sur un petit écran, le menu utilise une boîte de dialogue native qui empêche une activation du contenu situé derrière elle.
 
 ## Mise à jour éditoriale
 
@@ -59,6 +64,6 @@ Le lien depuis Parcours ouvre `presentation.html` ou `presentation-en.html`. Ces
 ## Recette étendue
 
 - Pour les essais croisés, prévoir Chrome et Edge installés. Utiliser les versions de Firefox et WebKit de Playwright. Exécuter `node node_modules/playwright/cli.js install firefox webkit` si nécessaire, puis `npm.cmd run engines`. Si un répertoire de navigateurs est configuré, garder le même `PLAYWRIGHT_BROWSERS_PATH` pour l’installation et la recette.
-- Les scripts navigateur, routes, moteurs et accessibilité utilisent l’export local par défaut. Pour vérifier la livraison, définir `TEST_URL=https://dev.zachary-it.fr/portfolio-v2` pendant ces contrôles puis exécuter `node tests/delivery.mjs`. Ce dernier vérifie la destination, les empreintes des fichiers, le noindex et les routes témoins.
+- Les scripts navigateur, routes, moteurs, repli sans WebGL et accessibilité utilisent l’export local par défaut. Pour vérifier la livraison, définir `TEST_URL=https://dev.zachary-it.fr/portfolio-v2` pendant ces contrôles puis exécuter `node tests/delivery.mjs`. Ce dernier vérifie la destination, les empreintes des fichiers, le noindex et les routes témoins.
 - Le test d’accessibilité produit `artifacts/accessibility.json`. Examiner les points indéterminés et vérifier le comportement au clavier, le zoom et la lisibilité à la main. Aucun score automatique ne constitue une certification.
 - Pour chaque version qui modifie les textes, vérifier la pagination des CV et des fiches ainsi que les liens dans les PDF. Le lecteur de QR de DEV n’a pas à connaître une URL privée. Vérifier également l’absence de numéros de téléphone dans les variantes allégées.

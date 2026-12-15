@@ -1,4 +1,51 @@
-# Recette du portfolio 2.0.0-rc.2 · 13 décembre 2026
+# Recette du portfolio 2.0.0-rc.13 · 15 décembre 2026
+
+Révision applicative `f2d7ab3` de la branche `codex/portfolio-v2-rc`. [État des rubriques et décisions restantes](SUIVI.md). L’export DEV est disponible sous [le chemin de recette](https://dev.zachary-it.fr/portfolio-v2/index.html). Cette livraison est indépendante de la version de Zachary IT.
+
+## État vérifié
+
+| Élément | Valeur |
+|---|---|
+| Livraison DEV active lors du contrôle | `portfolio-f2d7ab3-20261215004543` |
+| Point de retour immédiat, RC12 | `portfolio-00b1819-20261215002821` |
+| Point de départ de cette session, RC2 | `portfolio-9791d72-20261213141706` |
+| SHA-256 du tar.gz DEV | `954cca1c990b7efb3657c28e1e729ab67142ce56495823787cdd55de8368d201` |
+| SHA-256 de l’export racine, uniquement local | `3fce27ca343ffac18ba3cc524b29168c86c2140402e5cbdcd64e0ddff0e2aab3` |
+| Vitrine DEV | BUILD_ID `C75LLDckHue030YYI2v75` conservé |
+| Vitrine de production observée | `v2.2.1-hotfix.2`, même cible, même build et même processus avant et après intervention |
+
+La comparaison par contenu avec la base RC2 n’a montré aucun écart hors `public/portfolio-v2`, cache Next.js et archive technique de livraison. Les fichiers de WEBPORTAL, de l’API, des contrats partagés et des deux paquets racine n’ont pas changé par rapport au point de départ de la branche. Aucune migration de données, modification DNS ou modification de configuration active du frontal.
+
+## Résultats de la campagne
+
+- Le profil exemple et le profil privé ont été vérifiés. Les 78 fichiers versionnés de l’application utilisés pour la construction isolée concordent avec la révision applicative après normalisation des fins de ligne. L’export privé a été testé sous préfixe et à la racine.
+- Construction, TypeScript, ESLint et contrats réussis. L’audit npm a renvoyé zéro avis pour les dépendances d’exécution et pour le lot avec développement au moment du test. npm signale la fin de prise en charge d’ESLint 9.39.4, à traiter dans la maintenance de l’outillage du portfolio.
+- 52 pages de contenu, 1 448 liens et ancres internes contrôlés à 360 pixels, plus 2 présentations autonomes. Vérification des titres, variantes de langue, canoniques, dimensions des contrôles visibles et politiques d’indexation. Sitemap de 52 entrées uniquement à la racine.
+- Parcours Edge sur 8 largeurs simulées de 320 à 1 920 pixels. Chrome, Firefox et WebKit ont aussi exécuté les parcours FR et EN. Pendant un essai Firefox sur DEV, le navigateur a renvoyé un thème clair malgré une demande d’émulation sombre. La préférence réellement renvoyée et le choix manuel persistant ont été vérifiés.
+- Repli sans WebGL vérifié dans les deux langues pour le schéma du laboratoire, les 12 images de chapitres et l’illustration du diaporama. Les commandes de la vue du dessus et l’alignement des disques restent couverts par les tests du lecteur et des trajectoires.
+- axe a analysé 21 écrans et états du profil personnalisé, sans violation automatique relevée. Un second passage a couvert les 52 pages en thème sombre à 360 pixels et clair à 1 280 pixels, sans violation automatique. Les vérifications indéterminées de contraste et de nom accessible restent à examiner manuellement. Parmi les boutons de visite, plusieurs noms sont annoncés dans les deux langues. Le compteur modifie un statut à chaque image. Aucun essai sur téléphone physique ni avec un lecteur d’écran.
+- 42 fiches de projets et 8 variantes de CV et compétences, toutes sur une page A4. Contrôle du texte et des liens des versions sans numéro, des liens locaux accidentels et des QR des CV de recette et de l’export local. Le premier renvoie au profil LinkedIn, le second au domaine personnel. Aucun logiciel de candidature tiers n’a été utilisé.
+- Trois parcours hors ligne par langue, vérifiés avec le réseau désactivé et sans requêtes HTTP. Les six supports complémentaires 16:9 ont 11, 8 et 7 pages pour chaque langue. Ces six PDF restent dans le lot privé.
+- Les 209 ressources de l’export DEV correspondent par empreinte aux réponses HTTPS. En-tête noindex des pages vérifié. Les cinq routes témoins répondent en HTTP 200. Les deux archives techniques et la sauvegarde du profil concordent avec leurs fichiers sources.
+
+## Mesures ponctuelles de l’accueil
+
+| Contexte | Performance | Accessibilité | Bonnes pratiques | SEO |
+|---|---:|---:|---:|---:|
+| DEV, mobile simulé | 99 | 100 | 100 | 69 |
+| DEV, ordinateur | 100 | 100 | 100 | 69 |
+| Racine locale, mobile simulé | 94 | 100 | 100 | 100 |
+| Racine locale, ordinateur | 100 | 100 | 100 | 100 |
+
+Lighthouse a observé un affichage du plus grand élément à 1,2 s en mobile simulé dans les deux contextes. DEV bloque volontairement l’indexation. Le serveur local de l’export racine et DEV ne distribuent pas les fichiers de la même façon. Ces mesures ne préjugent pas de celles du domaine public.
+
+## Migration et retour arrière
+
+Dans Nginx 1.28.3 isolé, le contrôle a couvert 210 ressources de l’export racine, 14 redirections, les 2 démos, le PDF et les exclusions. Les 9 tests isolés de livraison et d’échec ont réussi. L’amont et les services ont été simulés pour les tests de panne. La vérification du certificat et du routage extérieur reste à faire lors de la [migration](MIGRATION.md).
+
+Pour annuler uniquement cette livraison, relire la cible DEV active et vérifier qu’elle correspond encore à la RC13 ci-dessus. Vérifier le point de retour RC12, son cache et son BUILD_ID. Si une autre livraison est intervenue, arrêter et réévaluer la cible. Sinon, préparer un lien temporaire vers la RC12, remplacer atomiquement le lien DEV et redémarrer uniquement le service DEV. Vérifier ensuite les cinq routes témoins et comparer les fichiers à l’archive RC12. Ce retour réel n’a pas été déclenché. Les références antérieures ci-dessous restent historiques. Le domaine personnel et son alias www redirigeaient tous deux vers le domaine commercial en HTTP 301 au moment du contrôle.
+
+# Historique du portfolio 2.0.0-rc.2 · 13 décembre 2026
 
 Révision applicative `9791d72`, release DEV `portfolio-9791d72-20261213141706`. Lot précédent pour revenir à la RC1 uniquement : `portfolio-f944a8e-20261213132033`. Archive DEV SHA-256 `8075e21e5e0230685f98729644e35049aa425a84959a8b4c23010e709c301d38`.
 
@@ -6,7 +53,7 @@ Le champ bilingue `introduction` du profil est requis. Il comprend `school`, `re
 
 Contrôles réussis sur le profil personnalisé, 32 pages, 8 largeurs simulées, deux langues, menu mobile, présentation, galerie, PDF et chapitres. Chargement 3D différé sur la page principale. Navigation directe vérifiée sur les arrêts techniques. Deux nouveaux visuels sociaux générés par rendu du premier écran. 116 fichiers DEV identiques à l’export local via HTTPS, noindex vérifié. Identifiants de build commerciaux DEV et PROD inchangés. Aucun changement de routage public. Refaire la recette à la racine avant la bascule.
 
-# Recette du portfolio 2.0.0-rc.1 · 13 décembre 2026
+# Historique du portfolio 2.0.0-rc.1 · 13 décembre 2026
 
 Branche `codex/portfolio-v2-rc` issue de `origin/main` à `8f00f8e`. Révision applicative livrée `f944a8e`. Le lot est une RC sur DEV. Aucune mise en production ni fusion. La version de la vitrine n'a pas changé.
 
@@ -46,7 +93,7 @@ node tests/delivery.mjs
 
 Une future livraison complète du WebPortal DEV pourrait ne pas inclure ce dossier. Réappliquer l’export revérifié sur la nouvelle base DEV pour conserver l’accès.
 
-## Références et retour arrière
+## Références et retour arrière propres à la RC1
 
 - Base DEV avant la campagne : `webportal-dev-v2.2.0-rc-a8f290d`.
 - Premier lot DEV : `portfolio-13d8d73-20261213131350`.
@@ -54,4 +101,4 @@ Une future livraison complète du WebPortal DEV pourrait ne pas inclure ce dossi
 - Archive DEV finale, SHA-256 `4e06eda399ea3ad0ef3a97d244d126b7a566783568d1abcd3ee0d0c3b1093fa4`.
 - BUILD_ID DEV inchangé `C75LLDckHue030YYI2v75`. WebPortal de production observé `v2.2.1-hotfix.1`, BUILD_ID `W4G439NziSqjGMdCAKfVB`, lien et processus inchangés.
 
-Pour annuler cette seule campagne, vérifier que le lien actif pointe encore vers le dernier lot ci-dessus. En cas de divergence, interrompre le retour arrière et identifier les changements concurrents. Vérifier l'intégrité, le cache et le BUILD_ID de la base DEV antérieure. Préparer un nouveau lien temporaire vers cette base sous `/opt/kermaria`, le substituer atomiquement à `webportal-dev` puis redémarrer uniquement `kermaria-webportal-dev.service`. Recontrôler les cinq URL de référence et le retour 404 de l’URL ajoutée. Aucune restauration SQL, aucun changement de service de production. Cette procédure n’a pas été déclenchée.
+Pour annuler cette seule campagne historique, vérifier que le lien actif pointe encore vers le dernier lot ci-dessus. En cas de divergence, interrompre le retour arrière et identifier les changements concurrents. Vérifier l'intégrité, le cache et le BUILD_ID de la base DEV antérieure. Préparer un nouveau lien temporaire vers cette base sous `/opt/kermaria`, le substituer atomiquement à `webportal-dev` puis redémarrer uniquement `kermaria-webportal-dev.service`. Recontrôler les cinq URL de référence et le retour 404 de l’URL ajoutée. Aucune restauration SQL, aucun changement de service de production. Cette procédure n’a pas été déclenchée.
