@@ -22,3 +22,15 @@ Le domaine personnel et son alias www redirigent en 301 vers la vitrine commerci
 ## Retour arrière
 
 Rétablir les règles Nginx sauvegardées des seuls hôtes concernés, vérifier la syntaxe et recharger. Restaurer le lien WebPortal précédent si la livraison en a changé la cible, puis vérifier sa santé et le BUILD_ID avant de rouvrir le trafic. Conserver les preuves, ne modifier ni base, ni API, ni compte utilisateur. Aucun de ces gestes de production n’a été exécuté pendant la recette DEV.
+
+## Vérifier les exemples sans toucher au frontal
+
+Sur un Linux jetable ou en développement, avec Python 3, Nginx et un compte non privilégié, créer une liste UTF-8 des fichiers relatifs de l’export à la racine, un chemin par ligne avec des séparateurs /. Le script ouvre brièvement deux ports de boucle locale choisis par le système. Un amont factice renvoie les chemins reçus, sans exposer de fichier. Il vérifie les correspondances, les hôtes transmis, les exclusions et les anciens liens. Il ne valide ni le certificat, ni le nom de domaine public, ni le routage d’un navigateur extérieur.
+
+```sh
+(cd apps/portfolio/out && find . -type f -printf '%P\n') > /tmp/portfolio-files.txt
+python3 scripts/portfolio/check-routes.py --nginx /usr/sbin/nginx --templates docs/portfolio --manifest /tmp/portfolio-files.txt
+python3 scripts/portfolio/test-install.py -v
+```
+
+Le test du script de livraison emploie des répertoires isolés et des doublures de service et de requêtes HTTP. Il exige également Bash, rsync et flock. Le script de livraison réel utilise Python 3 avec le filtre d’extraction de données de tarfile. Il refuse un profil exemple, un export indexable, une archive non conforme ou une cible DEV qui a changé entre-temps. En cas d’échec il ne doit pas remplacer une nouvelle livraison concurrente.

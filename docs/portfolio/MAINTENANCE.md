@@ -1,0 +1,45 @@
+# Mettre à jour le portfolio
+
+## Point d’entrée pour un agent
+
+La branche de campagne est `codex/portfolio-v2-rc`. Commencer par vérifier la branche, les changements existants, le dernier commit et la révision livrée. Les commandes npm de ce guide s’exécutent dans `apps/portfolio`. Le site commercial possède son propre cycle de version. Ne jamais en déduire une version de portfolio à partir du paquet racine, ni l’inverse.
+
+Le dépôt public contient une application et des exemples. Le jeu éditorial privé se trouve hors Git. Pour le retrouver, partir du répertoire parent du **clone principal** et chercher `kermaria-portfolio-private`. Dans un worktree, le chemin du parent est différent. Vérifier la révision et l’empreinte du profil avant de l’écraser. Les notes de relecture et les documents originaux restent séparés de tout lot de publication.
+
+## Choisir les fichiers
+
+| Demande | Données | Code concerné si la structure évolue |
+|---|---|---|
+| Corriger le premier écran | `name`, `introduction` | `Introduction.tsx`, `intro.css` |
+| Modifier le récit et les centres d’intérêt | `portrait` | `Journey.tsx`, `PortraitArt.tsx` |
+| Ajouter un diplôme | `education`, `career` de secours | `Journey.tsx`, `CV.tsx` |
+| Ajouter une mission | `experiences`, `resume` | `Journey.tsx`, `CV.tsx`, `scripts/presentation.mjs` |
+| Corriger une liaison pédagogique | `training.blocks`, `projects[].context.units` | `Journey.tsx`, `Projects.tsx` |
+| Créer une étude de cas | `projects`, `skillGroups` | `[locale]/[slug].tsx`, `Cover.tsx`, `Walkthrough.tsx` |
+| Actualiser les VM | `production`, `date`, `ops`, `chapters`, études de cas, articles et CV datés | `Lab.tsx`, `scene/`, aperçus 10 et 11 |
+| Modifier une activité | `enterprise`, `business`, `contact` | `Journal.tsx` |
+| Ajouter un article | `articles` | `Journal.tsx`, `[locale]/[slug].tsx` |
+| Mettre à jour la scène | `chapters`, 12 aperçus | `scene/`, `Tour.tsx`, `deck/Model.tsx` |
+| Modifier un oral | `resume`, `training`, `articles`, `projects` | `deck/`, `scripts/presentation.mjs`, `scripts/handouts.mjs` |
+
+Les chemins des composants sont relatifs à `apps/portfolio/components`. Les styles sont sous `styles/`. Le modèle de contenu est dans `lib/model.ts`. Le générateur contrôle la structure avec le compilateur TypeScript avant de produire le site. Les champs non prévus doivent être explicitement définis et revus au préalable. Éviter les sauts de ligne dans les titres, sauf le séparateur des titres de la visite. La barre verticale sépare français et anglais. Un nom propre peut être commun.
+
+## Créer une fiche
+
+1. Choisir un identifiant ASCII court en minuscules avec des tirets. Une URL existante doit rester stable. Les articles occupent les identifiants commençant par `veille-`.
+2. Documenter `lead`, `role`, `work` et `result`, en précisant qui a contribué. Utiliser un statut vérifiable. Les valeurs de `context.mode` distinguent la pratique personnelle, le TP, le binôme, le collectif et le pilotage assisté.
+3. Décrire dans `study` le point de départ, la décision, les observations reformulées, les limites et les sources publiables. Les lignes `rows` sont des couples libellé et détail. Les liens `refs` doivent être en HTTPS. Les animations `walkthrough` ont quatre nœuds et chaque étape en désigne un, numéroté de 0 à 3.
+4. Associer les compétences déjà présentes et ranger chaque nouvelle étiquette dans une seule famille. Les blocs E5, E6 et E7 représentent des rapprochements pédagogiques, sans attestation du jury. Les exemples liés dans la rubrique Formation doivent renvoyer à des projets qui citent le même bloc.
+5. Contrôler le rendu écran et la fiche imprimée dans chaque langue. Ne pas utiliser des mots de passe réels pour les démos. Ne pas reproduire de données d’entreprise, de tiers ou de documents administratifs.
+
+## Fichiers et versions
+
+Les fichiers photo sont contrôlés, jamais chargés depuis un chemin utilisateur par le navigateur. Lorsque la capture de la vitrine est activée, le jeu externe comporte également `business.webp`. Le nom et le numéro de version proviennent du paquet dédié. Un changement de version doit rester limité à ce paquet et à son verrou.
+
+Une sauvegarde de livraison doit inclure les octets du profil, ses photos et rendus, les captures de contrôle, le paquet DEV et les empreintes. Dans le répertoire privé, conserver une arborescence `releases/<version>-<commit>/`. Pour reprendre un lot, extraire l’archive dans un dossier de travail vide et repartir de sa version Git. Les PDF peuvent porter une date de production différente à chaque compilation. La comparaison HTTPS se fait avec l’export exact utilisé pour la livraison.
+
+## Particularités des documents
+
+Le QR code DEV est destiné à un profil public déjà accessible. Le QR de l’export sans préfixe pointe vers le domaine personnel et ne doit être diffusé qu’après la bascule. Les versions sans téléphone et les fiches de compétences retirent le numéro du PDF. Le HTML de contact et les variantes complètes continuent à l’inclure. Une décision différente doit être traitée sur tous les supports concernés.
+
+Les données réelles ne doivent jamais être copiées dans `example/`. Les fichiers PDF et les supports de présentation personnalisés sont des sorties privées. Ne pas conserver les rapports de tests avec les sources publiées.
