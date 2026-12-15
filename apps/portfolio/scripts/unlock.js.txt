@@ -1,0 +1,30 @@
+const $=s=>document.querySelector(s),docs=$('#docs'),input=$('#key')
+let timer,epoch=0
+function lock(){
+ epoch++;clearTimeout(timer);docs.replaceChildren();$('#open').hidden=true;$('#login').hidden=false;input.value='';$('#error').textContent=''
+}
+function reset(){clearTimeout(timer);if(!$('#open').hidden)timer=setTimeout(lock,300000)}
+$('#lock').onclick=()=>{lock();input.focus()}
+addEventListener('pagehide',lock)
+addEventListener('pageshow',lock)
+for(const name of ['scroll','keydown','pointerdown'])addEventListener(name,reset,{passive:true})
+function add(parent,tag,text){const node=document.createElement(tag);node.textContent=text;parent.append(node);return node}
+function bytes(s){return Uint8Array.from(atob(s),x=>x.charCodeAt(0))}
+$('form').onsubmit=async e=>{
+ e.preventDefault();const count=++epoch
+ const value=input.value.trim();input.value=''
+ if(!window.crypto?.subtle){$('#error').textContent='Ouvre ce dossier en HTTPS ou en local dans un navigateur compatible.';return}
+ try{
+ const key=await crypto.subtle.importKey('raw',bytes(value.replaceAll('-','+').replaceAll('_','/')),'AES-GCM',false,['decrypt'])
+ const payload=bytes('__ENCRYPTED__')
+ const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:payload.slice(0,12)},key,payload.slice(12))
+ if(count!==epoch)return
+ const fragment=document.createDocumentFragment()
+ for(const d of JSON.parse(new TextDecoder().decode(data))){
+ const article=add(fragment,'article','')
+ add(article,'h2',d.title);add(article,'p',d.source)
+ for(const line of d.rows){const group=add(article,'div','');line.forEach((v,i)=>add(group,i===0?'strong':'span',v))}
+ }
+ docs.replaceChildren(fragment);$('#open').hidden=false;$('#login').hidden=true;$('#lock').focus();reset()
+ }catch{if(count===epoch)$('#error').textContent='Clé incorrecte ou fichier incomplet. Vérifie la clé et réessaie.'}
+}

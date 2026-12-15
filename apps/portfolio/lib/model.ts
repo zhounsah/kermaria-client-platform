@@ -112,6 +112,19 @@ export type Profile = {
     groups: [string, string[]][];
     cases: {
       id: string;
+      start: string;
+      end: string;
+      basis: string;
+      setting: string;
+      org: string;
+      mode: string;
+      proofs: string[];
+      subject?: {
+        title: string;
+        context: string;
+        action: string;
+        anchor: string;
+      };
       tools: string;
       validation: string;
       productions: string[];

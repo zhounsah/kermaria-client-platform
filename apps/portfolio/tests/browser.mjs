@@ -102,7 +102,7 @@ try {
       for (const lang of ["fr", "en"]) {
         await page.goto(url + "/bundle/e5-" + lang + ".html");
         assert.equal(await page.locator("article").count(), p.e5.cases.length);
-        assert.equal(await page.locator("details li").count(), 22);
+        assert.equal(await page.locator("#summary details li").count(), 22);
         for (const c of p.e5.cases) {
           await page.locator('th a[href="#' + c.id + '"]').click();
           assert.equal(await page.locator("article:target h3").count(), 7);
@@ -111,6 +111,17 @@ try {
             c.matches.length,
           );
         }
+        const proofLinks = page.locator(".proof-link");
+        for (const a of await proofLinks.all()) {
+          const selector = await a.getAttribute("href");
+          await a.click();
+          await page.locator(selector + "[open] p").waitFor();
+        }
+        await page.locator("#summary summary").click();
+        assert.equal(
+          await page.locator("#summary details li:visible").count(),
+          22,
+        );
         for (const width of [320, 390, 1280]) {
           await page.setViewportSize({ width, height: 820 });
           assert.equal(

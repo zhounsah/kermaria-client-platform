@@ -205,7 +205,7 @@ if (task === "build") {
 }
 
 if (task === "build") {
-  generateDossier(profile, "out/bundle");
+  generateDossier(profile, "out/bundle", folder);
   await import("./pdf.mjs");
   await import("./presentation.mjs");
 }

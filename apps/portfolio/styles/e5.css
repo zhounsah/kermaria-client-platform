@@ -392,3 +392,134 @@ article:target h2 {
     width: 54%;
   }
 }
+
+.progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 25px 0 16px;
+}
+.progress b {
+  font-size: 30px;
+  letter-spacing: -0.04em;
+  color: var(--blue);
+  margin-right: 8px;
+}
+.jury {
+  padding: 10px 20px;
+  background: var(--tint);
+  border-radius: 24px;
+}
+.dates,
+.basis {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 14px;
+  display: block;
+}
+.basis {
+  margin-top: 12px;
+}
+#summary details section h2 {
+  font-size: 22px;
+}
+#summary details section {
+  margin-top: 20px;
+  padding: 18px;
+  background: var(--card);
+  border-radius: 16px;
+}
+#summary details li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+#summary details li div {
+  font-size: 0.92em;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  color: var(--blue);
+}
+.proof details {
+  margin: 0;
+}
+.proof details[open] {
+  margin-bottom: 10px;
+}
+.proof details:target {
+  background: var(--tint);
+  padding: 0 12px 12px;
+  border-radius: 12px;
+}
+.proof li > span {
+  display: none;
+}
+.proof-link {
+  display: inline;
+  line-height: 1.75;
+}
+@media (max-width: 600px) {
+  .dates {
+    font-size: 12px;
+  }
+  th:first-child {
+    width: 48%;
+  }
+  #summary details section {
+    padding: 12px;
+  }
+  .proof-link {
+    display: inline-flex;
+  }
+}
+@media print {
+  #summary h1 {
+    font-size: 23pt;
+    margin: 6px 0;
+  }
+  #summary .tag,
+  .dates,
+  .basis {
+    font-size: 8.8pt;
+  }
+  .progress {
+    margin: 5px 0;
+  }
+  .progress b {
+    font-size: 13pt;
+  }
+  .jury {
+    display: none;
+  }
+  .legend {
+    margin: 8px 0;
+    gap: 4px 12px;
+    font-size: 9pt;
+  }
+  table {
+    margin: 9px 0;
+  }
+  th,
+  td {
+    padding: 4px 3px;
+  }
+  .proof li > span {
+    display: inline;
+  }
+  .proof-link {
+    line-height: inherit;
+    color: inherit;
+    font-weight: 400;
+  }
+  .match {
+    padding: 5px 10px;
+  }
+  .basis {
+    margin-top: 6px;
+  }
+  .block {
+    padding-top: 10px;
+  }
+}
