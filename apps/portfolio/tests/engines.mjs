@@ -97,6 +97,15 @@ for (const [kind, engine] of Object.entries(engines)) {
       await page.goto(url + "#baies");
       await page.locator("#chapters button").first().waitFor();
       assert.equal(await page.locator("#chapters button").count(), 12);
+      assert.equal(await page.locator('#tour [aria-label*=" / "]').count(), 0);
+      assert.equal(
+        await page.getAttribute("#clock", "aria-label"),
+        lang === "fr" ? "Temps écoulé" : "Elapsed time",
+      );
+      assert.equal(
+        await page.getAttribute("#zoomIn", "aria-label"),
+        lang === "fr" ? "Zoomer" : "Zoom in",
+      );
       const fallback = await page.locator("#still").isVisible();
       if (fallback)
         await page.locator("#still").evaluate((img) => img.decode());

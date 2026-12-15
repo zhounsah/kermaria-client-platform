@@ -115,6 +115,33 @@ try {
     await page.locator("#chapters button").first().waitFor();
     assert.equal(await page.locator("#chapters button").count(), 12);
     await page.screenshot({ path: "artifacts/tour.jpg", quality: 90 });
+    const clock = page.locator("#clock");
+    assert.equal(await clock.getAttribute("role"), "timer");
+    assert.equal(await clock.getAttribute("aria-live"), "off");
+    assert.equal(
+      await page.locator("#zoomIn").getAttribute("aria-label"),
+      "Zoomer",
+    );
+    // Multiple redraws within one second must not generate repeated timer updates.
+    const writes = await page.evaluate(() => {
+      const timer = document.getElementById("clock");
+      const seek = document.getElementById("seek");
+      const mutations = new MutationObserver(() => {});
+      mutations.observe(timer, { childList: true });
+      for (const t of ["0.1", "0.25", "0.75", "1", "1.05", "1.5", "2"]) {
+        seek.value = t;
+        seek.dispatchEvent(new Event("input"));
+      }
+      const n = mutations.takeRecords().length;
+      mutations.disconnect();
+      return [n, timer.textContent, seek.getAttribute("aria-valuetext")];
+    });
+    assert.deepEqual(writes, [
+      2,
+      "00:02",
+      "00:02 · " + p.chapters[0][1].split("|")[0],
+    ]);
+    await page.locator("#chapters button").first().click();
     const maxError = await page.evaluate(async (root) => {
       const { drivePose } = await import(root + "/bundle/director.js");
       const { bayX } = await import(root + "/bundle/hardware.js");

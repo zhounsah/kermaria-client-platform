@@ -11,6 +11,7 @@ const tour = $("#tour"),
   viewport = $("#space"),
   screen3 = $("#model"),
   seek = $("#seek"),
+  clock = $("#clock"),
   rm = matchMedia("(prefers-reduced-motion: reduce)"),
   soundtrack = $("#music");
 const paths = {
@@ -34,6 +35,7 @@ let rig = null,
   then = 0,
   raf = 0,
   index = -1,
+  second = -1,
   sound = false,
   drag = null,
   stills = [],
@@ -131,10 +133,12 @@ function copy(i) {
   }
   toolbar();
 }
-function draw() {
+function draw(playback = false) {
   const i = chapterOf(time);
-  if (index !== i) copy(i);
-  if (rig) {
+  const changed = index !== i;
+  if (changed) copy(i);
+  // Reduced motion holds a still pose until the next chapter or a manual change.
+  if (rig && (!playback || !rm.matches || changed)) {
     const at = rm.matches ? stops[i] : time;
     rig.frame(at);
     $("#overhead").setAttribute("aria-pressed", String(rig.overhead));
@@ -159,11 +163,15 @@ function draw() {
   }
   seek.value = time;
   seek.style.setProperty("--pct", (100 * time) / duration + "%");
-  $("#clock").textContent = format(time);
-  seek.setAttribute(
-    "aria-valuetext",
-    format(time) + " · " + langText(chapters[i][1]),
-  );
+  if (changed || second !== Math.floor(time)) {
+    const elapsed = format(time);
+    second = Math.floor(time);
+    if (clock.textContent !== elapsed) clock.textContent = elapsed;
+    seek.setAttribute(
+      "aria-valuetext",
+      elapsed + " · " + langText(chapters[i][1]),
+    );
+  }
 }
 function size() {
   compact = innerWidth <= 900;
@@ -206,7 +214,7 @@ function tick(t) {
     Math.abs(soundtrack.currentTime - time) > 0.08
   )
     time = soundtrack.currentTime;
-  draw();
+  draw(true);
   if (time >= duration) pause();
   else raf = requestAnimationFrame(tick);
 }
@@ -287,9 +295,24 @@ $("#sound").onclick = () => {
   toolbar();
 };
 $("#full").hidden = !document.fullscreenEnabled;
+function reportFullscreen() {
+  $("#full").setAttribute(
+    "aria-pressed",
+    String(document.fullscreenElement === tour),
+  );
+}
+reportFullscreen();
+document.addEventListener("fullscreenchange", reportFullscreen);
+rm.addEventListener("change", () => draw());
 $("#full").onclick = async () => {
-  if (document.fullscreenElement) await document.exitFullscreen();
-  else await tour.requestFullscreen();
+  try {
+    if (document.fullscreenElement === tour) await document.exitFullscreen();
+    else await tour.requestFullscreen();
+  } catch {
+    // Embedded browsers can advertise fullscreen while denying the request.
+    reportFullscreen();
+    $("#full").hidden = !document.fullscreenElement;
+  }
 };
 seek.oninput = () => {
   pause();
@@ -332,9 +355,20 @@ new IntersectionObserver(
   { threshold: 0.2 },
 ).observe(tour);
 tour.addEventListener("keydown", (e) => {
-  if ($("#more").open || e.target === seek) return;
-  if (e.key === "ArrowRight") go(index + 1);
-  if (e.key === "ArrowLeft") go(index - 1);
+  if (
+    $("#more").open ||
+    e.target === seek ||
+    e.defaultPrevented ||
+    e.ctrlKey ||
+    e.metaKey ||
+    e.altKey ||
+    e.shiftKey
+  )
+    return;
+  if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+    e.preventDefault();
+    go(index + (e.key === "ArrowRight" ? 1 : -1));
+  }
 });
 new ResizeObserver(size).observe(viewport);
 screen3.addEventListener("webglcontextlost", (e) => {

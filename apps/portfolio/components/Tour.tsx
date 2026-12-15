@@ -59,19 +59,25 @@ export function Tour({
             {t("Vue du dessus|Top view")}
           </button>
           <div className="gear">
-            <button id="prevAngle" aria-label="Tourner à gauche / Rotate left">
+            <button
+              id="prevAngle"
+              aria-label={t("Tourner à gauche|Rotate left")}
+            >
               ↶
             </button>
-            <button id="nextAngle" aria-label="Tourner à droite / Rotate right">
+            <button
+              id="nextAngle"
+              aria-label={t("Tourner à droite|Rotate right")}
+            >
               ↷
             </button>
-            <button id="zoomOut" aria-label="Dézoomer / Zoom out">
+            <button id="zoomOut" aria-label={t("Dézoomer|Zoom out")}>
               −
             </button>
-            <button id="zoomIn" aria-label="Zoomer / Zoom in">
+            <button id="zoomIn" aria-label={t("Zoomer|Zoom in")}>
               +
             </button>
-            <button id="recenter" aria-label="Recentrer / Reset view">
+            <button id="recenter" aria-label={t("Recentrer|Reset view")}>
               ◎
             </button>
           </div>
@@ -97,15 +103,22 @@ export function Tour({
           <div className="bar">
             <button
               id="before"
-              aria-label="Étape précédente / Previous chapter"
+              aria-label={t("Étape précédente|Previous chapter")}
             >
               ‹
             </button>
-            <button id="play" aria-label="Lecture / Play"></button>
-            <button id="after" aria-label="Étape suivante / Next chapter">
+            <button id="play" aria-label={t("Lecture|Play")}></button>
+            <button id="after" aria-label={t("Étape suivante|Next chapter")}>
               ›
             </button>
-            <output id="clock">00:00</output>
+            <span
+              id="clock"
+              role="timer"
+              aria-live="off"
+              aria-label={t("Temps écoulé|Elapsed time")}
+            >
+              00:00
+            </span>
             <input
               type="range"
               min="0"
@@ -113,22 +126,22 @@ export function Tour({
               step="0.05"
               id="seek"
               defaultValue="0"
-              aria-label="Position dans la visite / Tour position"
+              aria-label={t("Position dans la visite|Tour position")}
             />
             <span className="len">01:57</span>
-            <button id="sound" aria-label="Son / Sound"></button>
-            <button id="full" aria-label="Plein écran / Full screen">
+            <button id="sound" aria-label={t("Son|Sound")}></button>
+            <button id="full" aria-label={t("Plein écran|Full screen")}>
               ⛶
             </button>
           </div>
           <div
             id="chapters"
             role="group"
-            aria-label="Chapitres / Chapters"
+            aria-label={t("Chapitres|Chapters")}
           ></div>
         </div>
         <dialog id="more" aria-labelledby="modalName">
-          <button id="shut" aria-label="Fermer / Close">
+          <button id="shut" aria-label={t("Fermer|Close")}>
             ×
           </button>
           <small id="modalIndex"></small>
