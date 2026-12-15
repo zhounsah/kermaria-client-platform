@@ -3,6 +3,7 @@ import {
   link,
   tr,
   type Profile,
+  base,
   type Programme,
   type Portrait,
 } from "../lib/model";
@@ -75,6 +76,19 @@ function ProgrammePanel({
           <p>{t(info.alternance)}</p>
         </div>
       </div>
+      {p.e5 && (
+        <div className="actions evidence-links">
+          <a
+            className="pill"
+            href={base + "/bundle/e5-" + (en ? "en" : "fr") + ".html"}
+          >
+            {t("Tableau E5 et fiches|E5 overview and records")} ↗
+          </a>
+          <a href={base + "/bundle/e5-" + (en ? "en" : "fr") + ".pdf"}>
+            {t("Dossier E5 en PDF|E5 portfolio PDF")} ↓
+          </a>
+        </div>
+      )}
       <div className="course-blocks">
         <div role="group" aria-label={t("Enseignements|Course units")}>
           {info.blocks.map((b, i) => (

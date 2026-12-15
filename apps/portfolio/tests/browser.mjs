@@ -98,6 +98,33 @@ try {
         );
       }
     }
+    if (p.e5) {
+      for (const lang of ["fr", "en"]) {
+        await page.goto(url + "/bundle/e5-" + lang + ".html");
+        assert.equal(await page.locator("article").count(), p.e5.cases.length);
+        assert.equal(await page.locator("details li").count(), 22);
+        for (const c of p.e5.cases) {
+          await page.locator('th a[href="#' + c.id + '"]').click();
+          assert.equal(await page.locator("article:target h3").count(), 7);
+          assert.equal(
+            await page.locator("article:target .match").count(),
+            c.matches.length,
+          );
+        }
+        for (const width of [320, 390, 1280]) {
+          await page.setViewportSize({ width, height: 820 });
+          assert.equal(
+            await page.evaluate(() => document.documentElement.scrollWidth),
+            width,
+          );
+        }
+      }
+      await page.setViewportSize({ width: 1440, height: 910 });
+      await page.goto(url + "/index.html#formation");
+      await page.locator('a[href$="e5-fr.html"]').click();
+      await page.locator("#summary").waitFor();
+      await page.goto(url + "/index.html#formation");
+    }
     if (p.training) {
       for (const [i, block] of p.training.blocks.entries()) {
         await page.locator("#formation button").nth(i).click();

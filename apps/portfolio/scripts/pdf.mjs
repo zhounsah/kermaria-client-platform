@@ -7,10 +7,26 @@ try {
     channel: process.env.BROWSER_CHANNEL || "msedge",
   });
   try {
+    const { projects, e5 } = JSON.parse(readFileSync("generated/profile.json"));
     for (const [lang, route] of [
       ["fr", "index"],
       ["en", "en"],
     ]) {
+      if (e5) {
+        const dossier = await browser.newPage();
+        const response = await dossier.goto(
+          server.url + "/bundle/e5-" + lang + ".html",
+        );
+        if (!response?.ok()) throw Error("Cannot render E5");
+        await dossier.evaluate(() => document.fonts.ready.then(() => true));
+        await dossier.pdf({
+          path: "out/bundle/e5-" + lang + ".pdf",
+          printBackground: true,
+          preferCSSPageSize: true,
+          tagged: true,
+        });
+        await dossier.close();
+      }
       const preview = await browser.newPage({
         viewport: { width: 1200, height: 710 },
         reducedMotion: "reduce",
@@ -27,7 +43,6 @@ try {
       });
       await preview.close();
     }
-    const { projects } = JSON.parse(readFileSync("generated/profile.json"));
     const writer = await browser.newPage();
     for (const { id } of projects)
       for (const locale of ["fr", "en"]) {

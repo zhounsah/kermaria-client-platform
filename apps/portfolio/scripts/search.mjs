@@ -33,6 +33,17 @@ export function makeIndex(profile, target) {
     section("Contact", "contact", ["LinkedIn", "GitHub", "mail"]);
     section("Réalisations|Projects", "projects");
     section("Compétences en pratique|Skills in practice", "skills");
+    if (profile.e5)
+      add(
+        "BTS SIO",
+        "Tableau E5 et fiches|E5 overview and records",
+        [
+          "annexe 6",
+          "synthèse|summary",
+          ...profile.e5.groups.map(([name]) => name),
+        ],
+        "bundle/e5-" + lang + ".html",
+      );
     if (profile.training) {
       const { school, course, campus, blocks } = profile.training;
       section(school + " · " + course, "formation", [

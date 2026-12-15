@@ -108,6 +108,17 @@ export type Profile = {
     activities: [string, string][];
     products: string[];
   };
+  e5?: {
+    groups: [string, string[]][];
+    cases: {
+      id: string;
+      tools: string;
+      validation: string;
+      productions: string[];
+      matches: [string, string, number][];
+      review: string;
+    }[];
+  };
   watchFocus?: string;
   watchIntro?: string;
   security?: {

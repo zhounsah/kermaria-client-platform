@@ -1,0 +1,109 @@
+import { readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+function renderDossier(p, en, css) {
+  const { groups, cases } = p.e5;
+  const letters = "CDEFGH";
+  const tr = (v) => v.split("|")[+en] || v.split("|")[0];
+  const escape = (s) =>
+    s
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+  const t = (v) => escape(tr(v));
+  const period = t(
+    "1re année, 2026 · dates à préciser|Year 1, 2026 · exact dates pending",
+  );
+  if (
+    groups.length !== 6 ||
+    groups.some(([, items], i) => items.length !== [6, 3, 3, 3, 3, 4][i]) ||
+    !cases.length ||
+    new Set(cases.map((c) => c.id)).size !== cases.length
+  )
+    throw Error("E5 structure");
+  const entries = cases.map((c) => {
+    const item = p.projects.find((pr) => pr.id === c.id);
+    if (
+      !item?.study ||
+      !item.context?.units.includes("E5") ||
+      !c.matches.length ||
+      !c.productions.length
+    )
+      throw Error("E5 case");
+    for (const [code, description, proof] of c.matches) {
+      if (
+        !/^[C-H][1-6]$/.test(code) ||
+        !groups[letters.indexOf(code[0])][1][+code[1] - 1] ||
+        !Number.isInteger(proof) ||
+        !c.productions[proof - 1] ||
+        !description.trim()
+      )
+        throw Error("E5 evidence");
+    }
+    return { ...c, item };
+  });
+  const heading = t("Mes réalisations en formation|My training projects");
+  const list = groups
+    .map(
+      ([group], i) => `<div><b>${letters[i]}</b><span>${t(group)}</span></div>`,
+    )
+    .join("");
+  const reference = groups
+    .map(
+      ([group, skills], i) =>
+        `<h3>${letters[i]} · ${t(group)}</h3><ol>${skills.map((s) => `<li>${t(s)}</li>`).join("")}</ol>`,
+    )
+    .join("");
+  const nav = `<header><nav><a href="#summary">ZHH / E5</a><a href="../${en ? "en" : "index"}.html#formation">${t("Portfolio")}</a><a href="e5-${en ? "fr" : "en"}.html" hreflang="${en ? "fr" : "en"}">${en ? "FR" : "EN"}</a><a href="e5-${en ? "en" : "fr"}.pdf" download>PDF ↓</a></nav></header>`;
+  const summary = `<section class="page" id="summary"><div class="tag">${t(p.name)} · ${t(p.training.school)} · ${t(p.training.course)} · ${t(p.training.cohort)}</div><h1>${heading}</h1>
+ <p>${t("Je prépare l’épreuve E5 à partir des travaux réalisés à l’ESNA. Chaque fiche relie une action à une production et précise ce que j’ai pu vérifier.|I am preparing for E5 using coursework from ESNA. Each record links an action to supporting material and explains what I checked.")}</p>
+ <div class="legend">${list}</div>
+ <table aria-label="${t("Synthèse des compétences|Competency overview")}"><thead><tr><th scope="col">${t("Réalisation et productions|Project and supporting material")}</th>${groups.map(([name], i) => `<th scope="col" aria-label="${letters[i]} · ${t(name)}">${letters[i]}</th>`).join("")}</tr></thead><tbody>${entries.map((c) => `<tr><th scope="row"><a href="#${c.id}">${t(c.item.title)} ↓</a><small>${c.productions.map(t).join(" · ")}</small></th>${[...letters].map((k) => (c.matches.some(([code]) => code.startsWith(k)) ? `<td class="marked" aria-label="${t("Proposée|Proposed")}">✓</td>` : "<td>–</td>")).join("")}</tr>`).join("")}</tbody></table>
+ <p>${t("Période commune provisoire · première année, 2026. Les dates de début et de fin restent à confirmer.|Provisional period for all entries · year one, 2026. Start and end dates are still to be confirmed.")}</p><p>${t("Les lettres reprennent les colonnes de l’annexe 6. Une coche indique une correspondance proposée, à faire valider. Un tiret signifie que cette fiche ne documente pas la compétence.|Letters follow the columns in Annex 6. A check mark is a proposed match, subject to review. A dash means the record does not document that competency.")}</p>
+ <div class="note"><p><b>${t("Entreprise · première année|Workplace · year one")}</b> — ${t("Je documente mes missions en alternance. Je retiendrai une intervention dès que je disposerai de dates et d’une pièce que je peux communiquer.|I keep a record of my apprenticeship. I will include an assignment once I have dates and evidence I can share.")}</p>
+ <p><b>${t("Entreprise · deuxième année|Workplace · year two")}</b> — ${t("2027–2028, à venir.|2027–2028, upcoming.")}</p>
+ <p>${t("Document de travail fondé sur le modèle de la session 2026. La version applicable à ma promotion reste à confirmer. Les projets personnels figurent séparément dans le portfolio.|Working draft based on the 2026 template. My cohort’s version is yet to be confirmed. Personal projects are presented separately in the portfolio.")}</p></div>
+ <details><summary>${t("Consulter les 22 sous-compétences de l’annexe|View all 22 subskills")}</summary>${reference}</details></section>`;
+  const sections = [
+    "Contexte et objectifs|Context and objectives",
+    "Environnement technique|Technical environment",
+    "Réalisation|Implementation",
+    "Tests et validation|Testing and validation",
+    "Productions associées|Supporting material",
+    "Compétences mobilisées|Competencies used",
+    "Bilan personnel|Personal reflection",
+  ];
+  const records = entries
+    .map((c, i) => {
+      let { item } = c;
+      const parts = [
+        `<p>${t(item.study.context)}</p>`,
+        `<p>${t(c.tools)}</p>`,
+        `<p>${t(item.role)} ${t(item.work)}</p><p>${t(item.study.decision)}</p>`,
+        `<p>${t(c.validation)}</p>`,
+        `<ol>${c.productions.map((x) => `<li>${t(x)}</li>`).join("")}</ol>`,
+        c.matches
+          .map(([code, explanation, proof]) => {
+            const [main, subs] = groups[letters.indexOf(code[0])];
+            return `<div class="match"><small>${code[0]} · ${t(main)}</small><strong>${t(subs[+code[1] - 1])}</strong><p>${t(explanation)}</p><p><b>${t("Preuve|Evidence")} ${proof}</b> · ${t(c.productions[proof - 1])}</p></div>`;
+          })
+          .join(""),
+        `<p>${t(c.review)}</p>`,
+      ];
+      return `<article class="page" id="${c.id}"><div class="tag">E5 / 0${i + 1} · ${t(p.name)}</div><h2>${t(item.title)}</h2>
+ <div class="meta"><div><b>${t("Cadre|Setting")}</b>${t("Formation|Coursework")}</div><div><b>${t("Organisation")}</b>${t(p.training.school)}</div><div><b>${t("Période|Period")}</b>${period}</div><div><b>${t("Modalité|Format")}</b>${t(item.context.mode === "binome" ? "Binôme|Pair project" : "TP · à confirmer|Lab · to confirm")}</div></div>
+ ${parts.map((part, n) => `<div class="block"><h3><span>0${n + 1}</span>${t(sections[n])}</h3>${part}</div>`).join("")}
+ <div class="actions"><a href="#summary">↑ ${t("Tableau de synthèse|Overview")}</a><a href="../${en ? "en" : "fr"}/${c.id}.html">${t("Étude de cas|Case study")} ↗</a></div></article>`;
+    })
+    .join("");
+  return `<!DOCTYPE html><html lang="${en ? "en" : "fr"}"><head><meta charset="utf-8"><link rel="icon" href="../zhh.svg"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>E5 · ${heading} · ${t(p.name)}</title><style>${css}</style></head><body>${nav}<main>${summary}${records}</main></body></html>`;
+}
+export function generateDossier(profile, folder) {
+  if (!profile.e5) return;
+  const css = readFileSync("styles/e5.css", "utf8");
+  for (const en of [false, true])
+    writeFileSync(
+      join(folder, en ? "e5-en.html" : "e5-fr.html"),
+      renderDossier(profile, en, css),
+    );
+}

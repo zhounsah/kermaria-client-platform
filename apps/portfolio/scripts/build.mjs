@@ -1,3 +1,4 @@
+import { generateDossier } from "./e5.mjs";
 import { makeIndex } from "./search.mjs";
 import { inspectProfile } from "./profile.mjs";
 import { spawnSync } from "node:child_process";
@@ -204,6 +205,7 @@ if (task === "build") {
 }
 
 if (task === "build") {
+  generateDossier(profile, "out/bundle");
   await import("./pdf.mjs");
   await import("./presentation.mjs");
 }
