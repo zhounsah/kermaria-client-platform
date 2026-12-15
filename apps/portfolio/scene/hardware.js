@@ -258,7 +258,7 @@ export function makeHardware(T, renderer, world, counts) {
     c.font = "bold 0.087px Arial";
     c.fillStyle = "#eef2f8";
     c.fillText(
-      "PowerEdge R740xd     /    2U                                   HOME.BZH     •     G6",
+      "PowerEdge R740xd     /    2U                                   HOME.BZH     •     G6.1",
       0.085,
       0.134,
     );

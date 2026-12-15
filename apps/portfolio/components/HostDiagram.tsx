@@ -1,4 +1,4 @@
-export function HostDiagram() {
+export function HostDiagram({ stage }: { stage: number }) {
   return (
     <svg viewBox="0 0 540 286" aria-hidden="true">
       <defs>
@@ -11,14 +11,25 @@ export function HostDiagram() {
         <rect x="106" y="33" width="54" height="106" rx="5" />
         <path d="M114 47h38m-38 7h38m-38 7h38" />
         <circle cx="146" cy="124" r="4" fill="#ff611c" />
-        <rect x="323" y="44" width="135" height="84" rx="5" />
-        <path d="M323 128h135l16 11H307Z" />
-        <path
-          d="M350 75l10 10-10 10m18 0h19"
-          fill="none"
-          stroke="#ff7738"
-          strokeWidth="4"
-        />
+        <g opacity={stage === 0 ? 0 : 1}>
+          <rect x="323" y="44" width="135" height="84" rx="5" />
+          <path d="M323 128h135l16 11H307Z" />
+          <path
+            d="M350 75l10 10-10 10m18 0h19"
+            fill="none"
+            stroke="#ff7738"
+            strokeWidth="4"
+          />
+        </g>
+        <g
+          transform={
+            stage === 0 ? "translate(356 53)" : "translate(237 56) scale(.8)"
+          }
+        >
+          <rect width="72" height="84" fill="#dbe9fe" rx="4" />
+          <path d="M56 3V80" stroke="#14274a" />
+          <circle cx="64" cy="12" r="3" fill="#00ac78" />
+        </g>
       </g>
       <g
         fill="#fff"
@@ -29,11 +40,16 @@ export function HostDiagram() {
         <text x="133" y="164">
           OptiPlex 5070
         </text>
-        <text x="390" y="164">
-          ASUS
+        {stage > 0 && (
+          <text x="390" y="164">
+            ASUS
+          </text>
+        )}
+        <text x={stage === 0 ? 390 : 266} y="164">
+          NAS
         </text>
       </g>
-      <g className="six">
+      <g opacity={stage === 2 ? 1 : 0}>
         <path
           d="M133 175v12h257v-12m-128 12v18"
           stroke="#ff9151"

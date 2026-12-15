@@ -183,7 +183,7 @@ try {
 
     await page.click("#g5");
     await page.locator(".lab-view canvas.ready").waitFor();
-    for (const id of ["g6", "lab-net", "lab-copy", "g5"]) {
+    for (const id of ["g60", "g61", "lab-net", "lab-copy", "g5"]) {
       await page.click("#" + id);
       assert.equal(await page.getAttribute("#" + id, "aria-pressed"), "true");
       await page.locator(".lab-controls button").first().click();
@@ -362,6 +362,40 @@ try {
             step[2].split("|")[0],
           ),
         );
+      }
+    }
+    if (p.security?.achievement) {
+      await page.goto(url + "/index.html#cyber");
+      assert.ok(
+        (await page.locator(".achievement").innerText()).includes(
+          p.security.achievement.event,
+        ),
+      );
+    }
+    const radio = p.projects
+      .find((item) => item.id === "radio")
+      ?.study?.refs.filter(([, href]) =>
+        href.startsWith("https://www.youtube.com/watch?v="),
+      );
+    if (radio?.length) {
+      const loads = [];
+      await page.route("https://www.youtube-nocookie.com/**", async (route) => {
+        loads.push(route.request().url());
+        await route.fulfill({ contentType: "text/html", body: "<p>Test</p>" });
+      });
+      await page.goto(url + "/fr/radio.html");
+      assert.equal(await page.locator(".broadcasts iframe").count(), 0);
+      assert.equal(loads.length, 0);
+      for (const [i, [, href]] of radio.entries()) {
+        await page.locator(".broadcasts > button").nth(i).click();
+        await page.frameLocator(".broadcasts iframe").locator("p").waitFor();
+        assert.equal(
+          loads.at(-1),
+          "https://www.youtube-nocookie.com/embed/" +
+            new URL(href).searchParams.get("v"),
+        );
+        await page.click(".episode button");
+        await page.locator(".broadcasts iframe").waitFor({ state: "detached" });
       }
     }
     assert.deepEqual([...errors], []);

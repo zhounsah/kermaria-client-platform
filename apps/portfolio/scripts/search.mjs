@@ -58,7 +58,8 @@ export function makeIndex(profile, target) {
         profile.portrait.interests.map((row) => row[0]),
       );
     }
-    section("HOME.BZH · G5 / G6", "story", [
+    section("HOME.BZH · G1 → G6.1", "story", [
+      ...profile.milestones.flat(),
       "OptiPlex",
       "ASUS",
       "Hyper-V",
@@ -73,16 +74,15 @@ export function makeIndex(profile, target) {
     if (profile.photos.length)
       section("Photos du laboratoire|Lab photos", "photos");
     if (profile.security)
-      section(
-        "Cybersécurité|Cybersecurity",
-        "cyber",
-        profile.security.topics.map((topic) => topic[0]),
-      );
+      section("Cybersécurité|Cybersecurity", "cyber", [
+        profile.security.achievement?.event || "",
+        ...profile.security.topics.map((topic) => topic[0]),
+      ]);
     section("Zachary IT", "zit", [
       "Kermaria",
       "entrepreneuriat|entrepreneurship",
     ]);
-    section("Journal de laboratoire|Lab notes", "watch", [
+    section(profile.watchFocus || "Journal de laboratoire|Lab notes", "watch", [
       "veille technologique|technology watch",
     ]);
     for (const item of profile.projects)

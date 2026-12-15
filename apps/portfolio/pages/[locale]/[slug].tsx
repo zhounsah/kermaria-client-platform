@@ -1,3 +1,4 @@
+import { Broadcasts } from "../../components/Broadcasts";
 import { Walkthrough } from "../../components/Walkthrough";
 import type { GetStaticProps, GetStaticPaths } from "next";
 import { source } from "../../lib/source";
@@ -174,6 +175,7 @@ export default function Detail(props: Props | ReadingProps) {
               <p>{t(item.result)}</p>
               {s && <p>{t(s.lesson)}</p>}
             </div>
+            {item.id === "radio" && s && <Broadcasts refs={s.refs} en={en} />}
             {!!s?.refs.length && (
               <div>
                 <h2>{t("Documents et démonstrations|Documents and demos")}</h2>

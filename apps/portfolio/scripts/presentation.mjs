@@ -73,7 +73,14 @@ for (const en of [false, true]) {
     );
   if (src.experiences?.length) {
     const e = src.experiences[0];
-    add("work", e.period, e.title, e.summary, [e.position, e.place], "portal");
+    add(
+      "work",
+      e.period,
+      e.title,
+      e.summary,
+      [e.position, e.place, e.note].filter(Boolean),
+      "portal",
+    );
   }
   const item = (id) => src.projects.find((p) => p.id === id);
   for (const id of src.training?.blocks || []) {
@@ -91,7 +98,7 @@ for (const en of [false, true]) {
     add(
       "lab",
       "HOME.BZH",
-      "De la G5 à la G6|From G5 to G6",
+      "De la G6.0 à la G6.1|From G6.0 to G6.1",
       src.story.at(-1),
       src.production.map(
         (n, i) => ["PowerEdge", "OptiPlex", "ASUS"][i] + " × " + n,
@@ -112,11 +119,22 @@ for (const en of [false, true]) {
     add(
       "watch",
       "Veille technologique|Technology watch",
-      src.articles[0].title,
-      src.articles[0].intro,
+      src.watchFocus || src.articles[0].title,
+      src.watchIntro || src.articles[0].intro,
       [src.articles[0].test],
       "ai",
     );
+  if (src.security?.achievement) {
+    const a = src.security.achievement;
+    add(
+      "contest",
+      "Cybersécurité|Cybersecurity",
+      a.event,
+      t(a.rank) + " " + t(a.label),
+      [a.detail],
+      "terminal",
+    );
+  }
   if (src.portrait)
     add(
       "future",

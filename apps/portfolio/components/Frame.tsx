@@ -272,7 +272,7 @@ export function Frame({
         <a href={"mailto:" + p.contact.email}>{p.contact.email}</a>
         {p.contact.tel && (
           <a href={"tel:" + p.contact.tel.replaceAll(" ", "")}>
-            {p.contact.tel}
+            {t("Tél. pro|Work phone")} · {p.contact.tel}
           </a>
         )}
         {p.contact.linkedin && <a href={p.contact.linkedin}>LinkedIn ↗</a>}

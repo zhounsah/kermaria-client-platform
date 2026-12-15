@@ -9,7 +9,7 @@ export type Study = {
   refs: [string, string][];
 };
 export type Walkthrough = {
-  type: "network" | "ai" | "portal" | "access" | "backup";
+  type: "migration" | "network" | "ai" | "portal" | "access" | "backup";
   heading: string;
   description: string;
   nodes: [string, string, string, string];
@@ -108,7 +108,18 @@ export type Profile = {
     activities: [string, string][];
     products: string[];
   };
-  security?: { overview: string; topics: [string, string, string][] };
+  watchFocus?: string;
+  watchIntro?: string;
+  security?: {
+    achievement?: {
+      event: string;
+      rank: string;
+      label: string;
+      detail: string;
+    };
+    overview: string;
+    topics: [string, string, string][];
+  };
   skillGroups?: [string, string[]][];
   portrait?: Portrait;
   training?: Programme;
@@ -122,6 +133,7 @@ export type Profile = {
   bio: string[];
   career: string[][];
   story: string[];
+  labCaptions?: [string, string, string, string, string];
   milestones: string[][];
   business: string[];
   contact: {

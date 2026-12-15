@@ -21,6 +21,7 @@ const shapes = {
   check: "M4 16a12 12 0 1 1 24 0a12 12 0 1 1 -24 0 M10 16l4 4 8-9",
 };
 const flow: Record<Model["type"], (keyof typeof shapes)[]> = {
+  migration: ["file", "server", "database", "check"],
   network: ["computer", "switch", "server", "globe"],
   ai: ["chat", "brain", "database", "chat"],
   access: ["terminal", "directory", "lock", "computer"],

@@ -21,15 +21,23 @@ function Story({ p, en }: { p: Profile; en: boolean }) {
       </h2>
       <div className="storygrid">
         <div>
-          <h3>{t("Le passage de la G5 à la G6|From G5 to G6")}</h3>
+          <h3>{t("De la G5 à la G6.1|From G5 to G6.1")}</h3>
           {p.story.map((x) => (
             <p key={x}>{t(x)}</p>
           ))}
+          {p.projects.some((x) => x.id === "migration") && (
+            <a
+              className="discover migration-guide"
+              href={base + (en ? "/en" : "/fr") + "/migration.html"}
+            >
+              {t("Explorer le plan de bascule|Explore the migration plan")} ↗
+            </a>
+          )}
           <a className="discover" href="#tour">
             {t("Visiter le PowerEdge en 3D ↓|Explore the PowerEdge in 3D ↓")}
           </a>
         </div>
-        <Lab en={en} counts={p.production} />
+        <Lab en={en} counts={p.production} captions={p.labCaptions} />
       </div>
       <ol className="chrono">
         {p.milestones.map(([time, text]) => (

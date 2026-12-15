@@ -303,7 +303,11 @@ export function createLab(canvas, counts) {
     ],
     green,
   );
-  let index = 1,
+  const storage = nas.clone();
+  scene.add(storage);
+  let index = 2,
+    laptop = 1,
+    laptopOrigin = 1,
     frame = 0,
     settled = 1,
     origin = 1,
@@ -324,16 +328,43 @@ export function createLab(canvas, counts) {
     const elapsed = Math.max(0, now - at),
       u = reduced.matches ? 1 : Math.min(1, elapsed / 930);
     const k = u * u * (3 - 2 * u),
-      showLab = index < 2;
-    settled = origin + ((index === 0 ? 0 : 1) - origin) * k;
+      showLab = index < 3;
+    settled = origin + ((index === 2 ? 1 : 0) - origin) * k;
+    laptop = laptopOrigin + ((index === 0 ? 0 : 1) - laptopOrigin) * k;
     const s = settled;
     const zoom = width < 450 ? 0.96 : 1;
-    place(pc, -1.69 - 1.42 * s, 0.1 - 0.59 * s, showLab ? 1 : 0, 0.28);
-    place(notebook, 1.55 + 1.65 * s, 0.07 - 0.5 * s, showLab ? 1 : 0, -0.39);
+    place(
+      pc,
+      -1.7 - 0.96 * laptop - 0.54 * s,
+      0.1 - 0.92 * s,
+      showLab ? 1 : 0,
+      0.28,
+    );
+    place(
+      notebook,
+      2.48 + 0.67 * s,
+      0.07 - 0.5 * s,
+      showLab ? Math.max(0, (laptop - 0.28) / 0.72) : 0,
+      -0.39,
+    );
+    place(
+      storage,
+      1.53 * (1 - laptop) - 2.65 * s,
+      0.12 + 2.68 * s + 0.88 * Math.sin(s * Math.PI),
+      showLab ? 1 - 0.3 * s : 0,
+      -0.17,
+    );
     lid.rotation.x = -0.19 - (1 - s) * 0.16;
-    place(server, 0.04, 0.36, showLab ? s : 0, -0.12);
-    place(net, 0, 0, index === 2 ? 0.86 + 0.14 * k : 0, 0.04);
-    place(backups, 0, 0, index === 3 ? 0.86 + 0.14 * k : 0, 0.08);
+    // Let the NAS clear the centre before bringing the rack into view.
+    place(
+      server,
+      0.04,
+      0.36,
+      showLab ? Math.max(0, (s - 0.42) / 0.58) : 0,
+      -0.12,
+    );
+    place(net, 0, 0, index === 3 ? 0.86 + 0.14 * k : 0, 0.04);
+    place(backups, 0, 0, index === 4 ? 0.86 + 0.14 * k : 0, 0.08);
     for (let j = 0; j < markers.length; j++) {
       const g = markers[j],
         shift = Math.max(0.001, Math.min(1, (s - 0.42 - j * 0.08) * 3));
@@ -378,6 +409,7 @@ export function createLab(canvas, counts) {
   obs.observe(canvas);
   return {
     go(i) {
+      laptopOrigin = laptop;
       origin = settled;
       index = i;
       az = 0;

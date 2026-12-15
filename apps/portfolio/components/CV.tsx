@@ -66,7 +66,7 @@ function Mast({ p, en }: Props) {
           <a href={"mailto:" + p.contact.email}>{p.contact.email}</a>
           {p.contact.tel && (
             <a data-phone href={"tel:" + p.contact.tel.replaceAll(" ", "")}>
-              {p.contact.tel}
+              {t("Pro|Work")} · {p.contact.tel}
             </a>
           )}
           {p.contact.github && (

@@ -7,19 +7,28 @@ type View = {
   rotate: (d: number) => void;
   destroy: () => void;
 };
-const scenes = ["G5 · 2025", "G6 · 2026", "Réseau|Network", "Copies|Backups"];
-export function Lab({ counts, en }: { counts: number[]; en: boolean }) {
+const scenes = ["G5", "G6.0", "G6.1", "Réseau|Network", "Copies|Backups"];
+export function Lab({
+  counts,
+  en,
+  captions,
+}: {
+  counts: number[];
+  en: boolean;
+  captions?: string[];
+}) {
   const t = tr(en);
-  const [index, show] = useState(1),
+  const [index, show] = useState(2),
     [available, ready] = useState(false),
     [error, fail] = useState(false);
   const surface = useRef<HTMLCanvasElement>(null),
     view = useRef<View | null>(null);
-  const descriptions = [
-    "En 2025, mon OptiPlex et mon ancien portable ASUS hébergent mes services.|In 2025, my OptiPlex and old ASUS laptop run my services.",
-    "Le PowerEdge rejoint les deux hôtes. Un bloc représente une VM de production.|The PowerEdge joins my original two hosts. Each tile represents a production VM.",
-    "Deux points d’accès, deux commutateurs, une passerelle, le NAS et une liaison de secours 5G.|Two access points, two switches, one gateway, a NAS and a backup 5G connection.",
-    "Un volume RAID 6 local et deux destinations externes. Le périmètre des copies varie selon les données.|A local RAID 6 volume and two off-site destinations. What gets copied varies by workload.",
+  const descriptions = captions ?? [
+    "Un hôte et un NAS.|One host and a NAS.",
+    "Le portable devient le deuxième hôte.|The laptop becomes the second host.",
+    "Le serveur rejoint les deux hôtes. Un bloc représente une VM de production.|The server joins both hosts. Each tile represents a production VM.",
+    "Réseau et accès de secours.|Network and backup connection.",
+    "Sauvegardes locales et copies externes.|Local backups and off-site copies.",
   ];
   useEffect(() => {
     let stopped = false;
@@ -79,7 +88,7 @@ export function Lab({ counts, en }: { counts: number[]; en: boolean }) {
           <button
             type="button"
             key={label}
-            id={["g5", "g6", "lab-net", "lab-copy"][i]}
+            id={["g5", "g60", "g61", "lab-net", "lab-copy"][i]}
             aria-pressed={i === index}
             onClick={() => show(i)}
           >
@@ -94,8 +103,8 @@ export function Lab({ counts, en }: { counts: number[]; en: boolean }) {
           className={available ? "ready" : ""}
         />
         {!available &&
-          (index < 2 ? (
-            <HostDiagram />
+          (index < 3 ? (
+            <HostDiagram stage={index} />
           ) : (
             <div className="lab-poster">
               <svg
@@ -106,7 +115,7 @@ export function Lab({ counts, en }: { counts: number[]; en: boolean }) {
                 aria-hidden="true"
               >
                 <SymbolArt
-                  visual={index === 2 ? "network" : "storage"}
+                  visual={index === 3 ? "network" : "storage"}
                   variant={1}
                 />
               </svg>
@@ -114,7 +123,7 @@ export function Lab({ counts, en }: { counts: number[]; en: boolean }) {
           ))}
       </div>
       <div className="lab-caption" aria-live="polite">
-        {index === 1 && (
+        {index === 2 && (
           <div className="lab-keys">
             <span>OptiPlex · {counts[1]}</span>
             <span>R740xd · {counts[0]}</span>

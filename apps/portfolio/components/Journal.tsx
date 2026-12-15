@@ -100,6 +100,36 @@ export function Security({ p, en }: Props) {
     <section id="cyber">
       <div className="tag">{t("Sécurité des systèmes|Systems security")}</div>
       <h2>{t("Mes apprentissages en cybersécurité|Learning cybersecurity")}</h2>
+      {info.achievement && (
+        <div className="achievement">
+          <strong>{t(info.achievement.rank)}</strong>
+          <div>
+            <h3>{info.achievement.event}</h3>
+            <span>
+              {t(info.achievement.label)} · {t(info.achievement.detail)}
+            </span>
+          </div>
+          <svg viewBox="0 0 170 100" fill="none" aria-hidden="true">
+            <path d="M4 86h60V54h47V20h55" stroke="#77a6ff" strokeWidth="3" />
+            <path
+              d="M111 20v66H4m60-32v32m47-66h55v66h-55"
+              stroke="#77a6ff"
+              opacity=".48"
+            />
+            {[0, 1, 2].map((n) => (
+              <g
+                key={n}
+                transform={
+                  "translate(" + (20 + 47 * n) + " " + (70 - 27 * n) + ")"
+                }
+              >
+                <circle r="12" fill="#192d51" />
+                <circle r="7" stroke="#ff8d52" strokeWidth="4" />
+              </g>
+            ))}
+          </svg>
+        </div>
+      )}
       <p>{t(info.overview)}</p>
       <div className="safety-topics">
         {info.topics.map(([title, text, id], i) => (
@@ -143,10 +173,11 @@ export function Journal({ p, en }: Props) {
   return (
     <section id="watch">
       <div className="tag">{t("Veille technologique|Technology watch")}</div>
-      <h2>{t("Journal de laboratoire|Lab notes")}</h2>
+      <h2>{t(p.watchFocus || "Journal de laboratoire|Lab notes")}</h2>
       <p className="journal-intro">
         {t(
-          "Je pars d’une question rencontrée dans mon laboratoire, je consulte les documents de référence puis je compare ce qu’ils décrivent à ce que je peux vérifier. Chaque note précise les sources et la question qui reste ouverte.|I start with a question from my lab, consult the original documentation and compare it with what I can verify. Each entry lists its sources and an open question.",
+          p.watchIntro ||
+            "Je pars d’une question rencontrée dans mon laboratoire, je consulte les documents de référence puis je compare ce qu’ils décrivent à ce que je peux vérifier. Chaque note précise les sources et la question qui reste ouverte.|I start with a question from my lab, consult the original documentation and compare it with what I can verify. Each entry lists its sources and an open question.",
         )}
       </p>
       <div
