@@ -145,22 +145,57 @@
   .topline #nav {
     display: none;
   }
-  .topline #nav[data-open="true"] {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: calc(100% + 6px);
-    max-height: calc(100svh - 82px);
-    padding: 10px;
-    gap: 5px;
+  #menuPanel {
+    width: min(calc(100vw - 24px), 520px);
+    max-width: none;
+    max-height: calc(100dvh - 28px);
+    inset: 12px 0 auto;
+    margin: 0 auto;
+    padding: 0;
     border: 1px solid var(--line);
-    border-radius: 20px;
+    border-radius: 22px;
     background: var(--paper);
+    color: var(--ink);
     box-shadow: 0 16px 40px #0208183a;
     overflow: auto;
     overscroll-behavior: contain;
+  }
+  #menuPanel::backdrop {
+    background: #040919a8;
+    backdrop-filter: blur(8px);
+  }
+  html:has(#menuPanel[open]) {
+    overflow: hidden;
+  }
+  .menuBody {
+    padding: 8px 12px 14px;
+  }
+  .menuTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6px 6px;
+  }
+  .menuTop strong {
+    font-size: 19px;
+    letter-spacing: -0.03em;
+  }
+  .menuTop button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-size: 15px;
+  }
+  .menuTop span {
+    font: 400 24px/1 Arial;
+  }
+  .topline #nav[data-open="true"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    position: static;
+    padding: 0;
+    gap: 6px;
   }
   .topline #nav a {
     white-space: normal;
@@ -211,6 +246,15 @@
       transparent 4px 6px
     );
     margin-right: 7px;
+  }
+}
+@media screen and (max-width: 365px) {
+  .topline .logo:before {
+    display: none;
+  }
+  .topline {
+    padding-inline: 7px;
+    flex-wrap: nowrap;
   }
 }
 @media screen and (prefers-reduced-motion: no-preference) {

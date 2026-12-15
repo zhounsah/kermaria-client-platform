@@ -30,7 +30,7 @@ export function Frame({
 
   const [pinned, pin] = useState(false);
   const [current, active] = useState(url === home(en) ? "about" : "");
-  const header = useRef<HTMLElement>(null);
+  const menu = useRef<HTMLDialogElement>(null);
   const isHome = url === home(en);
   useEffect(() => {
     const light = matchMedia("(prefers-color-scheme: light)");
@@ -96,17 +96,17 @@ export function Frame({
     s.slice(base.length).replace("/index.html", "/");
   const [expanded, expand] = useState(false);
   useEffect(() => {
-    if (!expanded) return;
-    function outside(e: Event) {
-      if (e.target instanceof Node && !header.current?.contains(e.target))
-        expand(false);
-    }
-    document.addEventListener("pointerdown", outside);
-    document.addEventListener("focusin", outside);
-    return () => {
-      document.removeEventListener("pointerdown", outside);
-      document.removeEventListener("focusin", outside);
-    };
+    const panel = menu.current;
+    if (!expanded || !panel) return;
+    if (!panel.open) panel.showModal();
+    panel
+      .querySelector<HTMLAnchorElement>("#nav a")
+      ?.focus({ preventScroll: true });
+    const mobile = matchMedia("(max-width: 1060px)");
+    const collapse = () => panel.close();
+    if (!mobile.matches) collapse();
+    mobile.addEventListener("change", collapse);
+    return () => mobile.removeEventListener("change", collapse);
   }, [expanded]);
   const section = (id: string) => (url === home(en) ? "" : home(en)) + "#" + id;
   const nav = [
@@ -126,6 +126,25 @@ export function Frame({
     ["watch", "Veille|Notes"],
     ["contact", "Contact"],
   ];
+  const links = (
+    <nav
+      aria-label={t("Navigation principale|Main navigation")}
+      id="nav"
+      data-open={expanded}
+    >
+      {nav.map(([id, text]) => (
+        <a
+          key={id}
+          aria-current={current === id ? "location" : undefined}
+          href={section(id)}
+          onClick={() => menu.current?.close()}
+        >
+          {t(text)}
+        </a>
+      ))}
+      <a href={base + (en ? "/resume.html" : "/cv.html")}>CV</a>
+    </nav>
+  );
   return (
     <>
       <Head>
@@ -175,37 +194,30 @@ export function Frame({
       <a href="#home" className="skip">
         {t("Aller au contenu|Skip to content")}
       </a>
-      <header
-        ref={header}
-        className="topline"
-        data-pinned={pinned}
-        onKeyDown={(e) => {
-          if (e.key === "Escape" && expanded) {
-            expand(false);
-            document.getElementById("menuTrigger")?.focus();
-          }
-        }}
-      >
+      <header className="topline" data-pinned={pinned}>
         <a className="logo" href={home(en)} translate="no">
           ZHH
         </a>
-        <nav
-          aria-label={t("Navigation principale|Main navigation")}
-          id="nav"
-          data-open={expanded}
+        {!expanded && links}
+        <dialog
+          ref={menu}
+          id="menuPanel"
+          aria-labelledby="menuHeading"
+          onClose={() => expand(false)}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) e.currentTarget.close();
+          }}
         >
-          {nav.map(([id, text]) => (
-            <a
-              key={id}
-              aria-current={current === id ? "location" : undefined}
-              href={section(id)}
-              onClick={() => expand(false)}
-            >
-              {t(text)}
-            </a>
-          ))}
-          <a href={base + (en ? "/resume.html" : "/cv.html")}>CV</a>
-        </nav>
+          <div className="menuBody">
+            <div className="menuTop">
+              <strong id="menuHeading">Navigation</strong>
+              <button type="button" onClick={() => menu.current?.close()}>
+                {t("Fermer|Close")} <span aria-hidden="true">×</span>
+              </button>
+            </div>
+            {expanded && links}
+          </div>
+        </dialog>
         <aside>
           <Search en={en} />
           <a
@@ -237,19 +249,12 @@ export function Frame({
           </button>
           <button
             id="menuTrigger"
-            aria-controls="nav"
+            aria-controls="menuPanel"
+            aria-haspopup="dialog"
             aria-expanded={expanded}
-            onClick={() => {
-              expand(!expanded);
-              if (!expanded)
-                requestAnimationFrame(() =>
-                  header.current
-                    ?.querySelector<HTMLAnchorElement>("#nav a")
-                    ?.focus({ preventScroll: true }),
-                );
-            }}
+            onClick={() => expand(true)}
           >
-            {expanded ? t("Fermer|Close") : "Menu"}
+            Menu
           </button>
         </aside>
       </header>

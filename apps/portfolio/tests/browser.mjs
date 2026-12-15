@@ -259,7 +259,30 @@ try {
     assert.equal(await page.locator("#nav").isVisible(), false);
     await page.click("#menuTrigger");
     assert.equal(await page.locator("#nav").isVisible(), true);
+    await page.locator("#menuPanel:modal").waitFor();
+    await page.keyboard.press("/");
+    assert.equal(await page.locator("#finder").isVisible(), false);
+    await page.keyboard.press("Escape");
+    await page.locator("#menuTrigger:focus").waitFor();
+    await page.locator('#menuTrigger[aria-expanded="false"]').waitFor();
+    await page.click("#menuTrigger");
+    await page.locator("#menuPanel:modal").waitFor();
+    await page.setViewportSize({ width: 1150, height: 840 });
+    await page
+      .locator('#menuTrigger[aria-expanded="false"]')
+      .waitFor({ state: "attached" });
+    await page.setViewportSize({ width: 320, height: 844 });
+    assert.equal(await page.locator("#nav").isVisible(), false);
+    await page.click("#menuTrigger");
+    await page.click("#menuPanel .menuTop button");
+    await page.click("#find");
+    await page.locator("#finder[open]").waitFor();
+    assert.equal(await page.locator("#nav").isVisible(), false);
+    await page.keyboard.press("Escape");
+    await page.click("#menuTrigger");
     await page.click('#nav a[href="#story"]');
+    await page.waitForURL(/#story$/);
+    await page.locator('#menuTrigger[aria-expanded="false"]').waitFor();
     assert.equal(
       await page.getAttribute("#menuTrigger", "aria-expanded"),
       "false",
