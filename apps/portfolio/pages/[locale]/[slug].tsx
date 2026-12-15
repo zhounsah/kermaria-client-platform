@@ -1,3 +1,4 @@
+import { Studio } from "../../components/Studio";
 import { Broadcasts } from "../../components/Broadcasts";
 import { Walkthrough } from "../../components/Walkthrough";
 import type { GetStaticProps, GetStaticPaths } from "next";
@@ -105,8 +106,24 @@ export default function Detail(props: Props | ReadingProps) {
           </div>
           <Cover item={item} index={index} />
         </div>
+        {item.studio && <Studio en={en} estimate={item.studio} />}
         <div className="case-body">
           <div className="case-menu">
+            {item.relatedCase && (
+              <div className="case-related">
+                <h2>{t("À découvrir aussi|Related project")}</h2>
+                <div className="case-labels">
+                  <a href={link(en, item.relatedCase)}>
+                    {t(
+                      item.studio
+                        ? "Les émissions de la radio|Radio shows"
+                        : "Le nouveau studio|The new studio",
+                    )}{" "}
+                    ↗
+                  </a>
+                </div>
+              </div>
+            )}
             <div>
               <h2>{t("Compétences|Skills")}</h2>
               <div className="case-labels">

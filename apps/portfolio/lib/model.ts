@@ -1,4 +1,10 @@
-export type Practice = "personnel" | "tp" | "binome" | "collectif" | "ia";
+export type Practice =
+  | "association"
+  | "personnel"
+  | "tp"
+  | "binome"
+  | "collectif"
+  | "ia";
 export type Study = {
   heading: string;
   context: string;
@@ -16,6 +22,13 @@ export type Walkthrough = {
   steps: [string, 0 | 1 | 2 | 3, string][];
 };
 export type Project = {
+  relatedCase?: string;
+  studio?: {
+    intel: number;
+    amd: number;
+    network: number;
+    selected: "intel" | "amd";
+  };
   walkthrough?: Walkthrough;
   context?: {
     visual: string;
@@ -190,6 +203,7 @@ export function tr(en: boolean) {
 }
 
 export const practices: Record<Practice, string> = {
+  association: "Projet associatif|Community project",
   personnel: "Pratique personnelle|Personal practice",
   tp: "Travaux pratiques|Coursework",
   binome: "Travail en binôme|Pair project",

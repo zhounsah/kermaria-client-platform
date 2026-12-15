@@ -105,6 +105,10 @@ export function makeIndex(profile, target) {
           item.lead,
           item.work,
           item.study?.heading,
+          item.result,
+          ...(item.studio
+            ? ["PC RSV AMD Intel Ryzen 5700X i5-14400 Wi-Fi"]
+            : []),
           ...item.skills,
           ...(item.context?.units || []),
         ],

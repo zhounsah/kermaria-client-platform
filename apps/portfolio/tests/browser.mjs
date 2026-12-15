@@ -402,6 +402,30 @@ try {
         );
       }
     }
+    for (const entry of p.projects.filter((p) => p.studio)) {
+      for (const lang of ["fr", "en"]) {
+        await page.goto(url + "/" + lang + "/" + entry.id + ".html");
+        const modes = page.locator(".air-options button");
+        for (const [i, count] of [0, 1, 1, 2].entries()) {
+          await modes.nth(i).click();
+          assert.equal(
+            await page.locator(".air-branch[data-lost=true]").count(),
+            count,
+          );
+          assert.equal(await modes.nth(i).getAttribute("aria-pressed"), "true");
+        }
+        assert.equal(
+          await page.locator(".studio-prices [data-chosen=true]").count(),
+          1,
+        );
+        await page.locator(".case-related a").click();
+        await page.waitForURL(
+          url + "/" + lang + "/" + entry.relatedCase + ".html",
+        );
+        await page.locator(".case-related a").click();
+        await page.waitForURL(url + "/" + lang + "/" + entry.id + ".html");
+      }
+    }
     if (p.security?.achievement) {
       await page.goto(url + "/index.html#cyber");
       assert.ok(

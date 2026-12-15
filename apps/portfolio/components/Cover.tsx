@@ -9,6 +9,54 @@ export function SymbolArt({
   variant: number;
 }) {
   switch (visual) {
+    case "studio":
+      return (
+        <g>
+          <rect
+            x="58"
+            y="46"
+            width="207"
+            height="128"
+            rx="10"
+            fill="var(--deep)"
+          />
+          <rect
+            x="67"
+            y="55"
+            width="189"
+            height="106"
+            rx="4"
+            fill="var(--cover)"
+          />
+          <path d="M75 69H247M155 175V193H120M167 175V193H202M119 194H204" />
+          <g stroke="var(--signal)" strokeWidth="3" strokeLinecap="round">
+            {Array.from({ length: 34 }, (_, i) => {
+              const a =
+                5 +
+                23 *
+                  Math.pow(Math.sin(i * 0.47), 2) *
+                  (0.35 + 0.65 * Math.pow(Math.cos(i * 0.8), 2));
+              return (
+                <path
+                  key={i}
+                  d={"M" + (79 + 5 * i) + " " + (108 - a) + "v" + 2 * a}
+                />
+              );
+            })}
+          </g>
+          <path d="M76 147H246M85 62h2m5 0h2m5 0h2" opacity=".8" />
+          <rect
+            x="280"
+            y="63"
+            width="46"
+            height="90"
+            rx="23"
+            fill="var(--deep)"
+          />
+          <path d="M270 114v17a33 33 0 0 0 66 0v-17m-33 50v29m-23 1h46M281 95h13m-13 9h13m-13 9h13m31-18h-14m14 9h-14m14 9h-14" />
+          <circle cx="303" cy="134" r="5" fill="var(--signal)" stroke="none" />
+        </g>
+      );
     case "radio-link":
       return (
         <g className="art-motion">

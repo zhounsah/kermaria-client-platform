@@ -105,6 +105,19 @@ export function inspectProfile(profile) {
   if (profile.photos.length) chapters.push("photos");
   if (profile.experiences?.length) chapters.push("experience");
   for (const project of profile.projects) {
+    if (
+      project.relatedCase &&
+      (!pages.includes(project.relatedCase) ||
+        project.id === project.relatedCase)
+    )
+      throw Error("Invalid related case");
+    if (
+      project.studio &&
+      ![project.studio.amd, project.studio.intel, project.studio.network].every(
+        (cost) => Number.isSafeInteger(cost) && cost > 0,
+      )
+    )
+      throw Error("Studio estimates must be positive whole cents");
     if (project.link && !chapters.includes(project.link))
       throw Error("Unknown case anchor");
     if (project.walkthrough && !project.walkthrough.steps.length)

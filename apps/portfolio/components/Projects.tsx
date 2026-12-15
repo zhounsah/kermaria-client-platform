@@ -88,6 +88,8 @@ export function Projects({ list, en, groups }: Props) {
         [
           p.title,
           p.lead,
+          p.result,
+          p.studio ? "PC RSV AMD Intel Ryzen 5700X i5-14400 Wi-Fi" : "",
           p.category,
           p.context?.when,
           ...p.skills,
