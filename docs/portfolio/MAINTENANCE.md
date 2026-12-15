@@ -51,3 +51,13 @@ Une sauvegarde de livraison doit inclure les octets du profil, ses photos et ren
 Le QR code DEV est destiné à un profil public déjà accessible. Le QR de l’export sans préfixe pointe vers le domaine personnel et ne doit être diffusé qu’après la bascule. Les versions sans téléphone et les fiches de compétences retirent le numéro du PDF. Le HTML de contact et les variantes complètes continuent à l’inclure. Une décision différente doit être traitée sur tous les supports concernés.
 
 Les données réelles ne doivent jamais être copiées dans `example/`. Les fichiers PDF et les supports de présentation personnalisés sont des sorties privées. Ne pas conserver les rapports de tests avec les sources publiées.
+
+## Fiches E5 et synthèse
+
+Le profil privé peut fournir `e5.groups` dans l’ordre C à H de l’annexe 6, avec les intitulés français et leur traduction. Les six groupes du modèle 2026 comportent 6, 3, 3, 3, 3 et 4 sous-compétences. Les codes internes reprennent la colonne et la position du libellé à partir de 1. Ils ne constituent pas une numérotation officielle.
+
+Chaque entrée de `e5.cases` renvoie à une fiche du catalogue liée à E5. Le triplet de chaque élément de `matches` associe une sous-compétence, une explication et le numéro d’une production de la même fiche. Conserver les pièces originales hors du dépôt et de l’export. Une correspondance pédagogique reste une proposition. La validation relève de l’établissement.
+
+La première version du générateur `scripts/e5.mjs` traite les réalisations en formation de première année et affiche une période provisoire. Avant d’ajouter une mission en entreprise, adapter le modèle pour séparer explicitement les deux années d’alternance, saisir les dates réelles et faire valider les éléments diffusables. Vérifier la version applicable de l’annexe avant toute remise officielle.
+
+Après compilation, contrôler les deux liens depuis Formation, la recherche « annexe 6 », les ancres de chaque fiche, les deux PDF et les renvois vers les productions. Le tableau, les versions HTML et les PDF du portfolio ne remplacent pas le classeur de l’établissement.

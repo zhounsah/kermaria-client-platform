@@ -1,4 +1,14 @@
-# Recette du portfolio 2.0.0-rc.15 · 15 décembre 2026
+# Recette du portfolio 2.0.0-rc.16 · 15 décembre 2026
+
+Révision applicative `671a075` sur la branche `codex/portfolio-v2-rc`. Les fichiers de la synthèse E5 sont produits depuis le profil privé et ne sont pas inclus dans le dépôt. Le modèle Excel d’origine a été consulté en lecture seule. La version de travail se fonde sur la session 2026.
+
+- Livraison DEV `portfolio-671a075-20261215090308`. SHA-256 du paquet `82e607a367fd2fe9392504202c45571fe4b2e774fb8cdc93659cf0c8b663cc0d`.
+- Synthèse bilingue et quatre fiches de formation en sept rubriques. Deux PDF de cinq pages, 22 sous-compétences consultables dans la version interactive. Liens de Formation, recherche, navigation interne et renvois vers les études de cas testés dans les deux langues.
+- Compilation, contrats, typage, ESLint, parcours Edge, routes et analyse axe réussis. 1 464 liens ou ancres du parcours existant et de son index, plus 16 liens sur chacune des deux pages E5. Aucun échec axe automatique sur les pages E5 à 320, 360 et 1 280 pixels. Les 213 ressources récupérées en HTTPS correspondent aux fichiers locaux. Les cinq routes témoins de DEV répondent.
+- Les périodes sont provisoires. Les productions sont référencées dans les fiches et ne sont pas publiées en pièces jointes. Les missions en entreprise attendent des preuves datées et diffusables. Le dossier pédagogique ne vaut pas validation scolaire.
+- Pour revenir à la RC15, vérifier avant toute action la cible active RC16 et la présence du lot `portfolio-26ec4b2-20261215083945`, son cache et son BUILD_ID. Si une livraison a eu lieu entre-temps, réévaluer la cible. Sinon remplacer atomiquement le lien DEV par un lien préparé vers le lot RC15 et redémarrer uniquement le service DEV. Vérifier les routes témoins et comparer les fichiers à l’archive précédente. Aucun retour arrière effectué.
+
+# Historique du portfolio 2.0.0-rc.15 · 15 décembre 2026
 
 Révision applicative `26ec4b2`, branche `codex/portfolio-v2-rc`. [Version DEV](https://dev.zachary-it.fr/portfolio-v2/index.html) et [suivi des rubriques](SUIVI.md).
 

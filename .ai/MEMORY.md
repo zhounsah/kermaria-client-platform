@@ -14,7 +14,7 @@
 
 ### Portfolio personnel — 15 décembre 2026
 
-- [Portfolio V2](topics/portfolio-v2.md) livré en DEV en 2.0.0-rc.15, version indépendante de la vitrine. Domaine public inchangé. Voir le [suivi](../docs/portfolio/SUIVI.md) et la recette avant une nouvelle livraison.
+- [Portfolio V2](topics/portfolio-v2.md) livré en DEV en 2.0.0-rc.16, version indépendante de la vitrine. Domaine public inchangé. Voir le [suivi](../docs/portfolio/SUIVI.md) et la recette avant une nouvelle livraison.
 
 ### Zachary IT v2.2 en production — 31/10/2026
 
