@@ -1,3 +1,4 @@
+import { makeTours } from "./immersions.mjs";
 import { generateDossier } from "./e5.mjs";
 import { makeIndex } from "./search.mjs";
 import { inspectProfile } from "./profile.mjs";
@@ -167,6 +168,22 @@ await qr.toFile(join(target, "profile-code.png"), qrUrl, {
   errorCorrectionLevel: "M",
   color: { dark: "#08152bff", light: "#ffffffff" },
 });
+
+if (profile.projects.some((item) => item.studio)) {
+  await makeTours(profile, target);
+  await import("./tour-posters.mjs");
+} else {
+  // Clean only generated tour assets when switching to the example profile.
+  const fs = require("node:fs");
+  for (const name of fs.readdirSync(target)) {
+    if (
+      /^(?:immersion(?:-(?:fr|en)\.html|\.js)|frame-(?:studio|pc|reseau|histoire|ia)-\d+(?:-\d+)?\.webp)$/.test(
+        name,
+      )
+    )
+      fs.unlinkSync(join(target, name));
+  }
+}
 const task = process.argv.includes("--dev") ? "dev" : "build";
 const result = spawnSync(
   process.execPath,

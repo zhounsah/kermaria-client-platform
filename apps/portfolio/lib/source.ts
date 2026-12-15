@@ -22,11 +22,23 @@ export function homeSource() {
         }
       : {}),
     projects: p.projects.map(
-      ({ id, title, category, context, lead, role, skills, work, result }) => ({
+      ({
+        id,
+        title,
+        category,
+        context,
+        lead,
+        role,
+        skills,
+        work,
+        result,
+        studio,
+      }) => ({
         id,
         title,
         category,
         ...(context ? { context } : {}),
+        ...(studio ? { studio } : {}),
         lead,
         role,
         skills,

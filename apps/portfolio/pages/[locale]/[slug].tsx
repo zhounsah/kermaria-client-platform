@@ -1,3 +1,4 @@
+import { Immersions } from "../../components/Immersions";
 import { Studio } from "../../components/Studio";
 import { Broadcasts } from "../../components/Broadcasts";
 import { Walkthrough } from "../../components/Walkthrough";
@@ -31,6 +32,7 @@ type Props = {
   item: Project;
   next: Pick<Project, "id" | "title">;
   index: number;
+  immersive: boolean;
 };
 export const getStaticProps: GetStaticProps<Props | ReadingProps> = ({
   params,
@@ -59,6 +61,7 @@ export const getStaticProps: GetStaticProps<Props | ReadingProps> = ({
       item: projects[index],
       next: { id, title },
       index,
+      immersive: projects.some((x) => x.studio),
     },
   };
 };
@@ -103,6 +106,7 @@ export default function Detail(props: Props | ReadingProps) {
                 <span>{t(context.status)}</span>
               </div>
             )}
+            {props.immersive && <Immersions en={en} project={item.id} />}
           </div>
           <Cover item={item} index={index} />
         </div>

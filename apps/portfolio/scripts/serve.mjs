@@ -1,9 +1,9 @@
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-export async function serve() {
+export async function serve(directory = "out") {
   const base = process.env.PORTFOLIO_BASE ?? "/portfolio-v2";
-  const root = path.resolve("out");
+  const root = path.resolve(directory);
   const types = {
     ".html": "text/html; charset=utf-8",
     ".css": "text/css",

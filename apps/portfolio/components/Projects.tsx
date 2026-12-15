@@ -1,3 +1,4 @@
+import { Immersions } from "./Immersions";
 import { useState, useEffect } from "react";
 import {
   tr,
@@ -128,6 +129,12 @@ export function Projects({ list, en, groups }: Props) {
       <section id="projects">
         <div className="catalog-head">
           <h2>{t("Réalisations|Projects")}</h2>
+          {list.some((p) => p.studio) && (
+            <a className="immersive-jump" href="#immersions">
+              <span aria-hidden="true">▶</span>
+              {t("Visites 3D|3D tours")}
+            </a>
+          )}
           <label className="searchbox">
             <span>{t("Rechercher un projet|Find a project")}</span>
             <input
@@ -201,6 +208,7 @@ export function Projects({ list, en, groups }: Props) {
                 (results.length - 6)}
           </button>
         )}
+        {list.some((p) => p.studio) && <Immersions en={en} />}
       </section>
       <section id="skills">
         <div className="tag">

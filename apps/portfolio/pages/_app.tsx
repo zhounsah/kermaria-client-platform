@@ -11,6 +11,7 @@ import "../styles/navigation.css";
 import "../styles/lab.css";
 import "../styles/search.css";
 import "../styles/studio.css";
+import "../styles/visits.css";
 import "../styles/portfolio.css";
 export default function App({ Component, pageProps }: AppProps) {
   return <Component {...pageProps} />;

@@ -33,6 +33,11 @@ function Story({ p, en }: { p: Profile; en: boolean }) {
               {t("Explorer le plan de bascule|Explore the migration plan")} ↗
             </a>
           )}
+          {p.projects.some((x) => x.studio) && (
+            <a className="discover migration-guide" href="#immersions">
+              {t("Parcourir les cinq visites 3D ↓|Browse all five 3D tours ↓")}
+            </a>
+          )}
           <a className="discover" href="#tour">
             {t("Visiter le PowerEdge en 3D ↓|Explore the PowerEdge in 3D ↓")}
           </a>

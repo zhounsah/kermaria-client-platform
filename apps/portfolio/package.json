@@ -1,15 +1,16 @@
 {
   "name": "@kermaria/portfolio",
-  "version": "2.0.0-rc.18",
+  "version": "2.0.0-rc.19",
   "private": true,
   "scripts": {
     "dev": "node scripts/build.mjs --dev",
     "build": "node scripts/build.mjs",
-    "lint": "eslint pages components lib scripts tests scene deck",
+    "lint": "eslint pages components lib scripts tests scene deck immersion",
     "typecheck": "tsc --noEmit",
     "test": "node tests/contract.mjs",
     "browser": "node tests/browser.mjs",
     "slides": "node tests/presentation.mjs",
+    "immersion": "node tests/immersion.mjs",
     "engines": "node tests/engines.mjs",
     "accessibility": "node tests/accessibility.mjs",
     "routes": "node tests/routes.mjs",

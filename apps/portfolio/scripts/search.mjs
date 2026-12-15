@@ -18,6 +18,24 @@ export function makeIndex(profile, target) {
     const section = (title, id, terms = []) =>
       add("Portfolio", title, terms, home + "#" + id);
     section("Mon parcours|My journey", "path", profile.bio);
+    if (profile.projects.some((p) => p.studio)) {
+      section("Mes projets en 3D|My projects in 3D", "immersions", [
+        "visites immersives|immersive tours",
+      ]);
+      for (const [scene, title] of [
+        ["studio", "Studio radio en 3D|Radio studio in 3D"],
+        ["pc", "Montage PC en 3D|PC assembly in 3D"],
+        ["reseau", "Visite de HOME.BZH|HOME.BZH in 3D"],
+        ["histoire", "Générations en 3D|Lab history in 3D"],
+        ["ia", "Kermaria AI en 3D|Kermaria AI in 3D"],
+      ])
+        add(
+          "Immersion 3D",
+          title,
+          ["3D", scene],
+          "bundle/immersion-" + lang + ".html#" + scene,
+        );
+    }
     add(
       "Portfolio",
       "CV et fiche de compétences|Résumé and skills sheet",
