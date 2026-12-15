@@ -70,3 +70,9 @@ Seuls les extraits anonymisés et autorisés sont destinés à ce lecteur. Ne ja
 2. Depuis apps/portfolio, exécuter `node scripts/pack-jury.mjs <dossier-prive> <lot-editorial>`. Le programme génère une clé aléatoire lors de la première exécution. Cle-jury.txt reste dans le dossier privé. Le contenu chiffré jury.enc est écrit dans le lot éditorial externe.
 3. Construire depuis le lot. Seule la page statique avec données chiffrées est exportée. La clé doit être remise séparément. Éviter les URL et les journaux. Le lecteur ne propose ni identité nominative ni révocation individuelle. Pour changer la clé, préparer un nouveau dossier privé, générer un nouveau lot et remplacer la publication. Les copies déjà récupérées restent lisibles avec leur ancienne clé.
 4. Essayer une clé incorrecte puis une clé valide. Vérifier la fermeture, le rechargement et le verrouillage après cinq minutes sans interaction. Contrôler l’absence du secret et des pièces en clair dans l’export avant livraison.
+
+## Étude du studio
+
+Le champ facultatif `studio` porte les deux prix par poste et le sous-total réseau en centimes, avec la plateforme retenue. Mettre à jour aussi les textes du projet et de la synthèse, le CV et l’extrait jury si le statut évolue. Les deux fiches liées utilisent `relatedCase`. Distinguer une estimation datée, une commande et la recette du matériel installé. La simulation de perte de liaison est pédagogique. Ne déduire aucune mesure de continuité du schéma ou des cartes de couverture. Les documents de conception internes, les plans des locaux et les noms de tiers restent hors de l’export.
+
+La ligne supplémentaire de l’annexe de travail précède les rubriques d’entreprise. Les pièces jury sont préparées séparément. Toujours vérifier la concordance des périodes et la conservation des deux rubriques après ajout de lignes.

@@ -1,6 +1,6 @@
 # Suivi du portfolio personnel
 
-État du 15 décembre 2026 après livraison de `2.0.0-rc.17` sur DEV. La [recette](RECETTE.md) identifie le code, l’archive et le point de retour. Le code se trouve sur la branche `codex/portfolio-v2-rc`. Les données réelles restent dans un lot privé hors Git.
+État du 15 décembre 2026 après livraison de `2.0.0-rc.18` sur DEV. La [recette](RECETTE.md) identifie le code, l’archive et le point de retour. Le code se trouve sur la branche `codex/portfolio-v2-rc`. Les données réelles restent dans un lot privé hors Git.
 
 Le périmètre de la campagne est la refonte du portfolio personnel, la recette sur DEV et la préparation de la migration. Toute modification du site commercial, de son numéro de version, des données client et des services métier reste hors périmètre.
 
@@ -12,9 +12,9 @@ Le périmètre de la campagne est la refonte du portfolio personnel, la recette 
 | Identité visuelle | Livré sur DEV | Monogramme, thèmes clair et sombre, préférence système et choix manuel persistant. Illustrations vectorielles, photographies du propriétaire et modèles 3D. |
 | Navigation | Livré sur DEV | La recherche locale s’ouvre avec la loupe ou la touche /. Le menu mobile isole ses commandes et se ferme avec Échap ou au passage en vue large. |
 | Parcours et expériences | Livré sur DEV | Sections `#path` et `#experience`. Les missions sont résumées par activité, sans pièces ni identifiants internes. |
-| BTS et poursuite d’études | Livré, à relire | Section `#formation`. Dix fiches E5 datées, dont des travaux antérieurs et personnels. Douze sous-compétences illustrées sur les 22 visées. Les modalités de certains TP et le modèle de la session restent à vérifier. Les liens pédagogiques E5, E6 et E7 renvoient à des travaux. Aucune certification ni évaluation du jury n’est déduite. |
-| Fiches de projets | Livré sur DEV | Section `#projects`, 21 réalisations déclinées dans les deux langues. Le rôle personnel, le collectif et le recours aux agents sont distingués. Six fiches proposent une simulation, dont une synthèse du plan de migration. La radio propose trois émissions après clic. |
-| Compétences | Livré sur DEV | Section `#skills`, 35 compétences réparties en 7 familles. Les exemples ouvrent les fiches correspondantes. |
+| BTS et poursuite d’études | Livré, à relire | Section `#formation`. Onze fiches E5 datées, dont des travaux antérieurs et personnels. Douze sous-compétences illustrées sur les 22 visées. Les modalités de certains TP et le modèle de la session restent à vérifier. Les liens pédagogiques E5, E6 et E7 renvoient à des travaux. Aucune certification ni évaluation du jury n’est déduite. |
+| Fiches de projets | Livré sur DEV | Section `#projects`, 22 réalisations déclinées dans les deux langues. Le rôle personnel, le collectif et le recours aux agents sont distingués. Sept fiches proposent une simulation, dont une synthèse du plan de migration. La radio propose trois émissions après clic et une seconde fiche consacrée à la conception du studio. |
+| Compétences | Livré sur DEV | Section `#skills`, 36 compétences réparties en 7 familles. Les exemples ouvrent les fiches correspondantes. |
 | Laboratoire et visite technique | Livré sur DEV | Sections `#story`, `#tour` et `#infra`. Sept étapes de G1 à G6.1, vues G5, G6.0 et G6.1, réseau, sauvegardes, galerie et 12 chapitres sur le serveur. Seuls les serveurs virtuels de production retenus par le propriétaire sont comptés. |
 | Entrepreneuriat | Livré sur DEV | Section `#zit`. Les contenus de présentation et la capture utilisée sont indépendants du site vitrine. |
 | Cyber et veille | Livré sur DEV | Sections `#cyber` et `#watch`. Le résultat en équipe est séparé des certifications. Le thème de veille est confirmé et trois articles bilingues restent à relire. |

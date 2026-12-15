@@ -1,4 +1,14 @@
-# Recette du portfolio 2.0.0-rc.17 · 15 décembre 2026
+# Recette du portfolio 2.0.0-rc.18 · 15 décembre 2026
+
+Révision applicative cc310df, [étude du studio sur DEV](https://dev.zachary-it.fr/portfolio-v2/fr/studio-rsv.html). Le changement b4c1726 concerne uniquement l’attente de disponibilité du laboratoire dans le test de retour de présentation.
+
+- Livraison DEV portfolio-cc310df-20261215141326, SHA-256 ab424363eb468c0beedf884ace41d1d1985087b794b8c6f24c90ad49271b1aa5.
+- Quatre états du schéma de principe, sélection de la plateforme, navigation réciproque entre les deux fiches radio, recherche, export des documents et accès direct à la fiche E5 contrôlés dans les deux langues. Les prix de l’étude ne sont pas assimilés à une facture. Aucun essai physique du matériel.
+- 54 pages de contenu, 1 532 liens et ancres de navigation, 22 fiches de réalisation par langue. Synthèses E5 de douze pages chacune, avec onze réalisations et dix-neuf rapprochements portant sur douze sous-compétences. Les 76 liens de chaque page E5 et les cinq extraits chiffrés ont été vérifiés. La clé reste privée.
+- Compilation, contrats, typage, ESLint, parcours Edge, Chrome, Firefox et WebKit, diaporamas hors ligne, repli sans WebGL et PDF réussis. Une erreur de fermeture de contexte Firefox au premier passage ne s’est pas reproduite. Le contrôle automatique axe sur les pages du studio à 320, 390 et 1 440 pixels ne signale pas de violation. Les 220 fichiers reçus sur DEV correspondent aux fichiers locaux, noindex et cinq routes témoins vérifiés.
+- Point de retour DEV portfolio-3d33cd7-20261215135039. Contrôler les deux cibles, le cache et le BUILD_ID avant un retour. Si une livraison intermédiaire est intervenue, réévaluer la cible. Sinon remplacer atomiquement le lien DEV par un lien préparé vers le lot RC17, redémarrer uniquement le service DEV et vérifier les routes témoins et les empreintes. Procédure non déclenchée.
+
+# Historique du portfolio 2.0.0-rc.17 · 15 décembre 2026
 
 Révision applicative 3d33cd7, [dossier E5 en DEV](https://dev.zachary-it.fr/portfolio-v2/bundle/e5-fr.html). Les PDF comportent onze pages par langue. L’annexe Excel et sa version PDF restent locales.
 
