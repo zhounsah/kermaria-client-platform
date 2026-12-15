@@ -1,6 +1,6 @@
 # Suivi du portfolio personnel
 
-État du 15 décembre 2026 après livraison de `2.0.0-rc.13` sur DEV. La [recette](RECETTE.md) identifie le code, l’archive et le point de retour. Le code se trouve sur la branche `codex/portfolio-v2-rc`. Les données réelles restent dans un lot privé hors Git.
+État du 15 décembre 2026 après livraison de `2.0.0-rc.14` sur DEV. La [recette](RECETTE.md) identifie le code, l’archive et le point de retour. Le code se trouve sur la branche `codex/portfolio-v2-rc`. Les données réelles restent dans un lot privé hors Git.
 
 Le périmètre de la campagne est la refonte du portfolio personnel, la recette sur DEV et la préparation de la migration. Toute modification du site commercial, de son numéro de version, des données client et des services métier reste hors périmètre.
 

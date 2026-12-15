@@ -1,16 +1,16 @@
-# Recette du portfolio 2.0.0-rc.13 · 15 décembre 2026
+# Recette du portfolio 2.0.0-rc.14 · 15 décembre 2026
 
-Révision applicative `f2d7ab3` de la branche `codex/portfolio-v2-rc`. [État des rubriques et décisions restantes](SUIVI.md). L’export DEV est disponible sous [le chemin de recette](https://dev.zachary-it.fr/portfolio-v2/index.html). Cette livraison est indépendante de la version de Zachary IT.
+Révision applicative `f93bf3c` de la branche `codex/portfolio-v2-rc`. [État des rubriques et décisions restantes](SUIVI.md). L’export DEV est disponible sous [le chemin de recette](https://dev.zachary-it.fr/portfolio-v2/index.html). Cette livraison est indépendante de la version de Zachary IT.
 
 ## État vérifié
 
 | Élément | Valeur |
 |---|---|
-| Livraison DEV active lors du contrôle | `portfolio-f2d7ab3-20261215004543` |
-| Point de retour immédiat, RC12 | `portfolio-00b1819-20261215002821` |
+| Livraison DEV active lors du contrôle | `portfolio-f93bf3c-20261215005959` |
+| Point de retour immédiat, RC13 | `portfolio-f2d7ab3-20261215004543` |
 | Point de départ de cette session, RC2 | `portfolio-9791d72-20261213141706` |
-| SHA-256 du tar.gz DEV | `954cca1c990b7efb3657c28e1e729ab67142ce56495823787cdd55de8368d201` |
-| SHA-256 de l’export racine, uniquement local | `3fce27ca343ffac18ba3cc524b29168c86c2140402e5cbdcd64e0ddff0e2aab3` |
+| SHA-256 du tar.gz DEV | `ffde14e81120e7e95d710b6bd5c797e3f130a5b1bd87341b7ff7fa1969fc2aa6` |
+| SHA-256 de l’export racine, uniquement local | `a181b48cdc78e54177353c7deaec636a56719585df579c29a2f26afdbee37b37` |
 | Vitrine DEV | BUILD_ID `C75LLDckHue030YYI2v75` conservé |
 | Vitrine de production observée | `v2.2.1-hotfix.2`, même cible, même build et même processus avant et après intervention |
 
@@ -23,7 +23,8 @@ La comparaison par contenu avec la base RC2 n’a montré aucun écart hors `pub
 - 52 pages de contenu, 1 448 liens et ancres internes contrôlés à 360 pixels, plus 2 présentations autonomes. Vérification des titres, variantes de langue, canoniques, dimensions des contrôles visibles et politiques d’indexation. Sitemap de 52 entrées uniquement à la racine.
 - Parcours Edge sur 8 largeurs simulées de 320 à 1 920 pixels. Chrome, Firefox et WebKit ont aussi exécuté les parcours FR et EN. Pendant un essai Firefox sur DEV, le navigateur a renvoyé un thème clair malgré une demande d’émulation sombre. La préférence réellement renvoyée et le choix manuel persistant ont été vérifiés.
 - Repli sans WebGL vérifié dans les deux langues pour le schéma du laboratoire, les 12 images de chapitres et l’illustration du diaporama. Les commandes de la vue du dessus et l’alignement des disques restent couverts par les tests du lecteur et des trajectoires.
-- axe a analysé 21 écrans et états du profil personnalisé, sans violation automatique relevée. Un second passage a couvert les 52 pages en thème sombre à 360 pixels et clair à 1 280 pixels, sans violation automatique. Les vérifications indéterminées de contraste et de nom accessible restent à examiner manuellement. Parmi les boutons de visite, plusieurs noms sont annoncés dans les deux langues. Le compteur modifie un statut à chaque image. Aucun essai sur téléphone physique ni avec un lecteur d’écran.
+- axe a analysé 21 écrans et états du profil personnalisé, sans violation automatique relevée. Un second passage a couvert les 52 pages en thème sombre à 360 pixels et clair à 1 280 pixels, sans violation automatique. Le contrôle des intitulés des boutons à pictogramme a conduit à utiliser la langue active pour les commandes, puis à vérifier les libellés dans chaque moteur. Le compteur est un minuteur silencieux mis à jour au changement de seconde. La réduction des animations conserve une vue fixe sur chaque chapitre et les commandes manuelles redessinent la scène. Les contrôles visuels de l’ensemble des arrière-plans et les essais sur téléphone physique ou avec un lecteur d’écran restent à faire.
+- Le passage d’une vue fixe au mouvement continu, le passage au chapitre suivant et l’entrée puis la sortie du plein écran ont été vérifiés dans les deux langues sur Edge. Le test du compteur utilise sept valeurs successives de la barre de lecture dans les deux premières secondes et vérifie que le texte n’a changé que deux fois.
 - 42 fiches de projets et 8 variantes de CV et compétences, toutes sur une page A4. Contrôle du texte et des liens des versions sans numéro, des liens locaux accidentels et des QR des CV de recette et de l’export local. Le premier renvoie au profil LinkedIn, le second au domaine personnel. Aucun logiciel de candidature tiers n’a été utilisé.
 - Trois parcours hors ligne par langue, vérifiés avec le réseau désactivé et sans requêtes HTTP. Les six supports complémentaires 16:9 ont 11, 8 et 7 pages pour chaque langue. Ces six PDF restent dans le lot privé.
 - Les 209 ressources de l’export DEV correspondent par empreinte aux réponses HTTPS. En-tête noindex des pages vérifié. Les cinq routes témoins répondent en HTTP 200. Les deux archives techniques et la sauvegarde du profil concordent avec leurs fichiers sources.
@@ -34,8 +35,10 @@ La comparaison par contenu avec la base RC2 n’a montré aucun écart hors `pub
 |---|---:|---:|---:|---:|
 | DEV, mobile simulé | 99 | 100 | 100 | 69 |
 | DEV, ordinateur | 100 | 100 | 100 | 69 |
-| Racine locale, mobile simulé | 94 | 100 | 100 | 100 |
+| Racine locale, mobile simulé | 95 | 100 | 100 | 100 |
 | Racine locale, ordinateur | 100 | 100 | 100 | 100 |
+
+Le contrôle complémentaire du premier écran français a échantillonné les fonds de 13 zones de texte à 390 et 1 440 pixels en clair et en sombre. Rapports de contraste minimaux estimés de 6,23 pour le texte courant et 4,09 pour les grands textes. Cette vérification ciblée ne constitue pas un audit complet.
 
 Lighthouse a observé un affichage du plus grand élément à 1,2 s en mobile simulé dans les deux contextes. DEV bloque volontairement l’indexation. Le serveur local de l’export racine et DEV ne distribuent pas les fichiers de la même façon. Ces mesures ne préjugent pas de celles du domaine public.
 
@@ -43,7 +46,11 @@ Lighthouse a observé un affichage du plus grand élément à 1,2 s en mobile si
 
 Dans Nginx 1.28.3 isolé, le contrôle a couvert 210 ressources de l’export racine, 14 redirections, les 2 démos, le PDF et les exclusions. Les 9 tests isolés de livraison et d’échec ont réussi. L’amont et les services ont été simulés pour les tests de panne. La vérification du certificat et du routage extérieur reste à faire lors de la [migration](MIGRATION.md).
 
-Pour annuler uniquement cette livraison, relire la cible DEV active et vérifier qu’elle correspond encore à la RC13 ci-dessus. Vérifier le point de retour RC12, son cache et son BUILD_ID. Si une autre livraison est intervenue, arrêter et réévaluer la cible. Sinon, préparer un lien temporaire vers la RC12, remplacer atomiquement le lien DEV et redémarrer uniquement le service DEV. Vérifier ensuite les cinq routes témoins et comparer les fichiers à l’archive RC12. Ce retour réel n’a pas été déclenché. Les références antérieures ci-dessous restent historiques. Le domaine personnel et son alias www redirigeaient tous deux vers le domaine commercial en HTTP 301 au moment du contrôle.
+Pour annuler uniquement cette livraison, relire la cible DEV active et vérifier qu’elle correspond encore à la RC14 ci-dessus. Vérifier le point de retour RC13, son cache et son BUILD_ID. Si une autre livraison est intervenue, arrêter et réévaluer la cible. Sinon, préparer un lien temporaire vers la RC13, remplacer atomiquement le lien DEV et redémarrer uniquement le service DEV. Vérifier ensuite les cinq routes témoins et comparer les fichiers à l’archive RC13. Ce retour réel n’a pas été déclenché. Les références antérieures ci-dessous restent historiques. Le domaine personnel et son alias www redirigeaient tous deux vers le domaine commercial en HTTP 301 au moment du contrôle.
+
+# Historique du portfolio 2.0.0-rc.13 · 15 décembre 2026
+
+Révision applicative `f2d7ab3`. Livraison DEV `portfolio-f2d7ab3-20261215004543`, archive SHA-256 `954cca1c990b7efb3657c28e1e729ab67142ce56495823787cdd55de8368d201`. Livraison précédente `portfolio-00b1819-20261215002821`. 209 fichiers identiques en HTTPS, menu mobile isolé, repli sans WebGL et tests sur deux thèmes. Le compte rendu détaillé de cette révision est disponible au commit `c901079`.
 
 # Historique du portfolio 2.0.0-rc.2 · 13 décembre 2026
 
