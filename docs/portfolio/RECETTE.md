@@ -1,4 +1,29 @@
-# Recette du portfolio 2.0.0-rc.14 · 15 décembre 2026
+# Recette du portfolio 2.0.0-rc.15 · 15 décembre 2026
+
+Révision applicative `26ec4b2`, branche `codex/portfolio-v2-rc`. [Version DEV](https://dev.zachary-it.fr/portfolio-v2/index.html) et [suivi des rubriques](SUIVI.md).
+
+| Élément | Valeur |
+|---|---|
+| Livraison DEV active lors du contrôle | `portfolio-26ec4b2-20261215083945` |
+| Point de retour immédiat, RC14 | `portfolio-f93bf3c-20261215005959` |
+| SHA-256 du tar.gz DEV | `9f20293ddeeb2ec573cae864008f7e6843ffbe170f48863f09176c1f41eb80a0` |
+| SHA-256 de l’export racine, uniquement local | `d0bd510e46d06c45646c316257337e8ae476f83dc4ad3e679d64b4292addc931` |
+
+## Contrôles effectués
+
+- Les trois vues successives de la maquette montrent un hôte, deux hôtes puis trois hôtes, en conservant le NAS. Seule la dernière vue montre la répartition des VM de production. Une fiche interactive distingue les étapes prévues dans le plan des observations du relevé. Les détails d’exploitation et le document original sont absents de l’export.
+- La veille, le résultat collectif, les missions, l’âge en années et les supports de présentation utilisent le lot privé. La date de naissance complète et le téléphone personnel ont été recherchés sans occurrence dans les pages, les documents et les données de l’export DEV. Vérification du numéro professionnel dans les quatre CV concernés, absent des quatre autres variantes et des diaporamas.
+- Trois lecteurs de radio vérifiés sur DEV. Aucune requête YouTube avant le premier clic. Après sélection, chacune des trois pages intégrées a répondu en HTTP 200 avec le titre et la chaîne attendus. La lecture intégrale des émissions n’a pas été testée.
+- Compilation, tests de contrats, TypeScript, ESLint, parcours navigateur, contrôle des liens, diaporamas et repli sans WebGL réussis sur le profil de démonstration et les deux exports personnalisés. Le contrôle de routes porte sur 52 pages et 1 450 liens et ancres internes. Le contrôle HTTPS confirme les 209 fichiers, le noindex et les cinq routes témoins. Le scénario de routage Nginx en local couvre 210 ressources et 14 redirections avec un amont simulé.
+- Edge sur huit largeurs simulées, Chrome, Firefox et WebKit dans les deux langues. Firefox a renvoyé un thème clair pendant un essai d’émulation sombre sur DEV. Le choix manuel et la préférence réellement renvoyée ont été vérifiés. Aucun échec axe automatique sur 21 états ni sur les 52 pages en deux formats. Les essais sur téléphone physique et avec un lecteur d’écran restent à réaliser.
+- Performances Lighthouse sur l’accueil mobile simulé, trois passes. DEV 90, 99 et 98, médiane 98. Racine locale 89, 100 et 89, médiane 89. Sur ordinateur les deux mesures donnent 100. Les scores de référencement de 69 sur DEV et 100 à la racine reflètent notamment le noindex volontaire de DEV.
+- La comparaison avec la base de la campagne ne montre aucun écart de contenu sur le WebPortal DEV hors export, cache et archive technique. Build commercial conservé. Aucune modification du domaine public, de la vitrine de production ni de l’API.
+
+## Retour à la RC14
+
+Vérifier que le lien DEV pointe toujours sur la RC15 et que le lot précédent possède le bon cache et le même BUILD_ID. Si une autre livraison est intervenue, réévaluer la situation. Sinon, préparer un lien temporaire vers la RC14, le substituer atomiquement à celui de DEV puis redémarrer uniquement le service DEV. Vérifier les cinq routes témoins et comparer le contenu HTTPS à l’archive précédente. Cette procédure de retour n’a pas été déclenchée.
+
+# Historique du portfolio 2.0.0-rc.14 · 15 décembre 2026
 
 Révision applicative `f93bf3c` de la branche `codex/portfolio-v2-rc`. [État des rubriques et décisions restantes](SUIVI.md). L’export DEV est disponible sous [le chemin de recette](https://dev.zachary-it.fr/portfolio-v2/index.html). Cette livraison est indépendante de la version de Zachary IT.
 

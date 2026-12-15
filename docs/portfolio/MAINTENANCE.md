@@ -33,6 +33,13 @@ Les chemins des composants sont relatifs à `apps/portfolio/components`. Les sty
 4. Associer les compétences déjà présentes et ranger chaque nouvelle étiquette dans une seule famille. Les blocs E5, E6 et E7 représentent des rapprochements pédagogiques, sans attestation du jury. Les exemples liés dans la rubrique Formation doivent renvoyer à des projets qui citent le même bloc.
 5. Contrôler le rendu écran et la fiche imprimée dans chaque langue. Ne pas utiliser des mots de passe réels pour les démos. Ne pas reproduire de données d’entreprise, de tiers ou de documents administratifs.
 
+## Chronologie, concours et émissions
+
+- `story`, `milestones` et les cinq entrées de `labCaptions` pilotent le récit. Les trois premières vues du laboratoire correspondent à G5, G6.0 et G6.1. Les deux suivantes décrivent le réseau et les sauvegardes. Ne confondre ni les générations de l’annuaire et du matériel, ni les vérifications prévues dans un plan et les mesures obtenues. Relire aussi la fiche de migration, les chapitres, les photos, le CV et les présentations.
+- `watchFocus` et `watchIntro` alimentent la veille. `security.achievement` est une réalisation collective facultative et fournit une diapositive au choix. Ne pas en déduire une certification. La version courte du CV utilise ses propres textes.
+- La fiche `radio` accepte dans ses références des URL de la forme `https://www.youtube.com/watch?v=IDENTIFIANT`. Conserver les liens directs. Le composant `Broadcasts` ne crée le lecteur externe qu’après sélection et le retire à la fermeture. Le test automatisé intercepte la requête. Vérifier séparément la disponibilité des vidéos.
+- Pour afficher un âge, écrire seulement le nombre d’années dans le texte d’introduction et le revoir chaque année. Ne pas ajouter la date de naissance au profil. Le champ `contact.tel` est exclusivement professionnel.
+
 ## Fichiers et versions
 
 Les fichiers photo sont contrôlés, jamais chargés depuis un chemin utilisateur par le navigateur. Lorsque la capture de la vitrine est activée, le jeu externe comporte également `business.webp`. Le nom et le numéro de version proviennent du paquet dédié. Un changement de version doit rester limité à ce paquet et à son verrou.
