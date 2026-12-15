@@ -73,6 +73,10 @@ for (const [kind, engine] of Object.entries(engines)) {
       await page.screenshot({
         path: "artifacts/" + kind + "-" + lang + ".jpg",
       });
+      await page.click("#find");
+      await page.fill("#finder input", "test-search-unmatched");
+      await page.keyboard.press("Escape");
+      await page.locator("#finder").waitFor({ state: "hidden" });
       if (compact) {
         await page.tap("#menuTrigger");
         await page.tap('#nav a[href="#path"]');

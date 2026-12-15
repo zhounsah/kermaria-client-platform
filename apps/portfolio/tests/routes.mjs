@@ -33,6 +33,10 @@ const ids = new Map(),
   seen = new Set();
 const virtual = new Set([
   "baies",
+  "nvme",
+  "air",
+  "boot",
+  "hyperv",
   "stockage",
   "eclate",
   "prod",
@@ -103,6 +107,16 @@ try {
         to: name.slice(prefix.length + 1),
         fragment: hash.slice(1),
       });
+  }
+
+  for (const lang of ["fr", "en"]) {
+    const items = JSON.parse(
+      readFileSync("out/bundle/search-" + lang + ".json", "utf8"),
+    );
+    for (const item of items) {
+      const [to, fragment = ""] = item.path.split("#");
+      edges.push({ from: "search-" + lang, to, fragment });
+    }
   }
   for (const { from, to, fragment } of edges) {
     if (!ids.has(to) && !existsSync("out/" + decodeURIComponent(to)))

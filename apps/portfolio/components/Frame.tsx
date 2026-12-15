@@ -1,3 +1,4 @@
+import { Search } from "./Search";
 import Head from "next/head";
 import { useEffect, useState, useRef, type ReactNode } from "react";
 import {
@@ -179,7 +180,7 @@ export function Frame({
         className="topline"
         data-pinned={pinned}
         onKeyDown={(e) => {
-          if (e.key === "Escape") {
+          if (e.key === "Escape" && expanded) {
             expand(false);
             document.getElementById("menuTrigger")?.focus();
           }
@@ -206,6 +207,7 @@ export function Frame({
           <a href={base + (en ? "/resume.html" : "/cv.html")}>CV</a>
         </nav>
         <aside>
+          <Search en={en} />
           <a
             id="lang"
             href={alt}

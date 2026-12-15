@@ -1,3 +1,4 @@
+import { makeIndex } from "./search.mjs";
 import { inspectProfile } from "./profile.mjs";
 import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
@@ -98,6 +99,7 @@ if (profile.resume)
     if (!projectIds.has(id)) throw Error("Missing CV project");
 const target = "public/bundle";
 mkdirSync(target, { recursive: true });
+makeIndex(profile, target);
 mkdirSync("generated", { recursive: true });
 write("generated/profile.json", JSON.stringify(profile));
 for (let i = 0; i < 4; i++) {

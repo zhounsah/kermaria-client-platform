@@ -60,6 +60,10 @@ try {
     await visit((en ? "en" : "index") + ".html#tour");
     await page.locator("#chapters button").first().waitFor();
     await check("home");
+    await page.click("#find");
+    await page.locator(".hits a").first().waitFor();
+    await check("search");
+    await page.keyboard.press("Escape");
     await page.click("#learn");
     await check("chapter");
     await page.keyboard.press("Escape");

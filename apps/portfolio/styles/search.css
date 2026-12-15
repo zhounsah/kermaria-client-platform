@@ -1,0 +1,147 @@
+#find {
+  border-radius: 50%;
+  min-width: 36px;
+  min-height: 40px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+#find:hover {
+  background: var(--line);
+}
+#finder {
+  color: var(--ink);
+  background: var(--card);
+  border-radius: 20px;
+  box-shadow: 0 12px 84px #0005;
+  padding: 0;
+  width: min(94vw, 670px);
+  border: 1px solid var(--line);
+  overscroll-behavior: contain;
+}
+#finder::backdrop {
+  background: #040919b0;
+  backdrop-filter: blur(8px);
+}
+html:has(#finder[open]) {
+  overflow: hidden;
+}
+.finder-inner {
+  padding: 22px;
+  display: grid;
+  gap: 12px;
+}
+.finder-inner > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#finder-title {
+  font-size: 30px;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+.finder-inner button {
+  font-size: 22px;
+  color: var(--ink);
+}
+.finder-inner button:hover {
+  color: var(--accent);
+}
+#finder input {
+  width: 100%;
+  font-size: 18px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  padding: 14px 18px;
+  border-radius: 12px;
+  min-width: 0;
+}
+#finder input::placeholder {
+  color: var(--muted);
+}
+#finder p {
+  font-size: 14px;
+  margin: 0;
+}
+.hits {
+  max-height: min(50svh, 440px);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.hits a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  gap: 10px;
+  padding: 16px 10px;
+  overflow-wrap: anywhere;
+  line-height: 1.28;
+}
+.hits a:focus-visible {
+  outline-offset: -3px;
+}
+.hits small {
+  color: var(--accent);
+  text-align: right;
+}
+.hits a:is(:hover, :focus-visible) {
+  background: var(--paper);
+}
+@media (max-width: 480px) {
+  .topline aside {
+    gap: 4px;
+  }
+  #find {
+    min-width: 30px;
+  }
+  #theme {
+    min-width: 34px;
+  }
+  .finder-inner {
+    padding: 14px;
+    gap: 9px;
+  }
+  #finder-title {
+    font-size: 25px;
+  }
+  #finder input {
+    font-size: 16px;
+    padding: 12px;
+  }
+  .hits a {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .hits small {
+    font-size: 11px;
+  }
+}
+@media (min-width: 1061px) and (max-width: 1210px) {
+  header.topline #nav {
+    gap: 8px;
+  }
+  header.topline #nav a {
+    font-size: 12px;
+  }
+}
+@media (max-height: 500px) {
+  .hits {
+    max-height: 37svh;
+  }
+  .finder-inner {
+    padding: 6px 12px;
+  }
+  .finder-inner > div:first-child {
+    min-height: 34px;
+  }
+  #finder-title {
+    font-size: 20px;
+  }
+  #finder {
+    max-height: 94svh;
+  }
+}

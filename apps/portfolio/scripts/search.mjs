@@ -1,0 +1,136 @@
+import { writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+// Local index. Only include public titles, short descriptions and stable site paths.
+export function makeIndex(profile, target) {
+  for (const en of [false, true]) {
+    const t = (value) => value?.split("|")[+en] || value?.split("|")[0] || "";
+    const lang = en ? "en" : "fr";
+    const entries = [];
+    const home = en ? "en.html" : "index.html";
+    const add = (category, title, keywords, path) =>
+      entries.push({
+        category: t(category),
+        title: t(title),
+        terms: keywords.map(t).join(" "),
+        path,
+      });
+    const section = (title, id, terms = []) =>
+      add("Portfolio", title, terms, home + "#" + id);
+    section("Mon parcours|My journey", "path", profile.bio);
+    add(
+      "Portfolio",
+      "CV et fiche de compétences|Résumé and skills sheet",
+      ["CV", "PDF", "ATS"],
+      en ? "resume.html" : "cv.html",
+    );
+    add(
+      "Portfolio",
+      "Mode présentation|Presentation mode",
+      ["oral", "diaporama|slides", "hors ligne|offline"],
+      en ? "presentation-en.html" : "presentation.html",
+    );
+    section("Contact", "contact", ["LinkedIn", "GitHub", "mail"]);
+    section("Réalisations|Projects", "projects");
+    section("Compétences en pratique|Skills in practice", "skills");
+    if (profile.training) {
+      const { school, course, campus, blocks } = profile.training;
+      section(school + " · " + course, "formation", [
+        campus,
+        ...blocks.flatMap((b) => [b.key, b.ref, b.name]),
+      ]);
+    }
+    if (profile.experiences?.length)
+      for (const e of profile.experiences)
+        add(
+          "Expérience|Experience",
+          e.title,
+          [e.position, e.place, e.summary],
+          home + "#experience",
+        );
+    if (profile.portrait) {
+      section("Après le BTS|After graduation", "future", [
+        profile.portrait.direction,
+      ]);
+      section(
+        profile.portrait.title,
+        "path",
+        profile.portrait.interests.map((row) => row[0]),
+      );
+    }
+    section("HOME.BZH · G5 / G6", "story", [
+      "OptiPlex",
+      "ASUS",
+      "Hyper-V",
+      "R740xd",
+      "évolution|evolution",
+    ]);
+    section(
+      "Infrastructure · Hyper-V",
+      "infra",
+      profile.metrics.map((row) => row[1]),
+    );
+    if (profile.photos.length)
+      section("Photos du laboratoire|Lab photos", "photos");
+    if (profile.security)
+      section(
+        "Cybersécurité|Cybersecurity",
+        "cyber",
+        profile.security.topics.map((topic) => topic[0]),
+      );
+    section("Zachary IT", "zit", [
+      "Kermaria",
+      "entrepreneuriat|entrepreneurship",
+    ]);
+    section("Journal de laboratoire|Lab notes", "watch", [
+      "veille technologique|technology watch",
+    ]);
+    for (const item of profile.projects)
+      add(
+        "Projet|Project",
+        item.title,
+        [
+          item.category,
+          item.lead,
+          item.work,
+          item.study?.heading,
+          ...item.skills,
+          ...(item.context?.units || []),
+        ],
+        lang + "/" + item.id + ".html",
+      );
+    for (const item of profile.articles || [])
+      add(
+        "Veille|Notes",
+        item.title,
+        [item.track, item.intro],
+        lang + "/veille-" + item.id + ".html",
+      );
+    const stops = [
+      "tour",
+      "facade",
+      "stockage",
+      "raid",
+      "nvme",
+      "air",
+      "cpu",
+      "memoire",
+      "boot",
+      "eclate",
+      "hyperv",
+      "prod",
+    ];
+    profile.chapters.forEach((c, i) =>
+      add(
+        "Visite 3D|3D tour",
+        t(c[3]).replaceAll("\n", " "),
+        [c[1], c[2], c[4], c[5]],
+        home + "#" + stops[i],
+      ),
+    );
+    writeFileSync(
+      join(target, "search-" + lang + ".json"),
+      JSON.stringify(entries),
+    );
+  }
+}

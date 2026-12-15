@@ -55,6 +55,32 @@ try {
     );
     await page.waitForTimeout(800);
     await page.screenshot({ path: "artifacts/home.jpg", quality: 94 });
+
+    await page.keyboard.press("/");
+    await page.locator("#finder[open]").waitFor();
+    await page.fill("#finder input", "test-unknown-result-99999");
+    await page
+      .locator("#finder p")
+      .filter({ hasText: "Aucun résultat" })
+      .waitFor();
+    await page.fill("#finder input", p.projects[0].title.split("|")[0]);
+    await page.waitForFunction(
+      () => document.querySelector(".hits a") !== null,
+    );
+    await page.keyboard.press("ArrowDown");
+    assert.ok(
+      await page
+        .locator(".hits a")
+        .first()
+        .evaluate((a) => a === document.activeElement),
+    );
+    await page.keyboard.press("Escape");
+    await page.locator("#finder").waitFor({ state: "hidden" });
+
+    await page.click("#find");
+    await page.fill("#finder input", p.projects[0].title.split("|")[0]);
+    await page.keyboard.press("Escape");
+    await page.locator("#finder").waitFor({ state: "hidden" });
     await page.click("#about .to-path");
     await page.waitForURL(/#path$/);
     if (p.portrait) {

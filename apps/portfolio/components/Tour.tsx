@@ -15,7 +15,7 @@ export function Tour({
     const section = document.getElementById("tour")!;
     const onHash = () => {
       if (
-        /^#(baies|stockage|eclate|prod|cpu|raid|facade|memoire|tour)$/.test(
+        /^#(baies|stockage|eclate|prod|cpu|raid|facade|memoire|tour|nvme|air|boot|hyperv)$/.test(
           location.hash,
         )
       )

@@ -346,6 +346,10 @@ screen3.addEventListener("webglcontextlost", (e) => {
 size();
 function openView() {
   const hashes = {
+    "#nvme": 4,
+    "#air": 5,
+    "#boot": 8,
+    "#hyperv": 10,
     "#baies": 2,
     "#stockage": 2,
     "#eclate": 9,
