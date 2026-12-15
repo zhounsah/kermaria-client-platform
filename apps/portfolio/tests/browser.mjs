@@ -237,7 +237,11 @@ try {
     await page.click("#finish");
     await page.locator("#return").click();
     await page.locator("#path .pill").waitFor();
+    // The exported HTML can be visible before the lab binds its controls on return.
+    await page.locator("#g5").scrollIntoViewIfNeeded();
+    await page.locator(".lab-view canvas.ready").waitFor();
     await page.click("#g5");
+    await page.locator('#g5[aria-pressed="true"]').waitFor();
 
     assert.equal(await page.getAttribute("#g5", "aria-pressed"), "true");
     if (p.photos.length) {
