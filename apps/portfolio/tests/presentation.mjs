@@ -50,6 +50,13 @@ try {
     for (const preset of [0, 1, 2]) {
       await page.locator(".presets button").nth(preset).click();
       const count = await rows.count();
+      await page.setViewportSize(
+        preset === 0
+          ? { width: 844, height: 390 }
+          : preset === 1
+            ? { width: 1024, height: 768 }
+            : { width: 1280, height: 720 },
+      );
       await page.click("#launch");
       await page.locator("#slide-title").waitFor();
       await page.click("#timer");
@@ -68,6 +75,15 @@ try {
             ) || !source.resume,
           );
         }
+        const size = await page.evaluate(() => [
+          document.documentElement.scrollWidth - innerWidth,
+          document.documentElement.scrollHeight - innerHeight,
+        ]);
+        assert.deepEqual(
+          size,
+          [0, 0],
+          "slide does not fit: " + lang + "/" + preset + "/" + i,
+        );
         await page.keyboard.press("PageDown");
       }
       await page.locator(".qr img").waitFor();

@@ -477,3 +477,95 @@ progress {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+@media (orientation: landscape) and (max-height: 640px) and (min-width: 500px) {
+  .show {
+    width: 93vw;
+  }
+  .show .page,
+  .show .model {
+    grid-template-columns: minmax(0, 1.58fr) minmax(0, 1fr);
+    gap: 3%;
+  }
+  .show .signature {
+    grid-template-columns: 1fr;
+  }
+  .show header,
+  .show footer {
+    padding-block: 3px;
+  }
+  .show header button,
+  .show footer button,
+  .show #timer {
+    font-size: 14px;
+    min-height: 36px;
+    padding: 5px 12px;
+  }
+  .show header strong {
+    font-size: 19px;
+  }
+  .show article {
+    padding-block: 7px;
+  }
+  .show small {
+    font-size: clamp(11px, 2.4vh, 15px);
+  }
+  #slide-title {
+    font-size: clamp(24px, 6.65vh, 44px);
+    margin: 7px 0 11px;
+  }
+  .signature #slide-title {
+    font-size: min(7vw, 10vh);
+  }
+  .show .page p,
+  .show .model p {
+    font-size: clamp(14px, 3.55vh, 20px);
+    line-height: 1.28;
+    margin-bottom: 8px;
+  }
+  .show .notes span {
+    font-size: clamp(13px, 3.4vh, 18px);
+  }
+  .show .notes {
+    gap: 4px 12px;
+  }
+  .show .model canvas,
+  .show .model img {
+    max-height: 60svh;
+  }
+  .show .page svg {
+    max-height: 53svh;
+  }
+  .show .qr img {
+    width: min(27vw, 52svh);
+  }
+  .model-commands button {
+    font-size: 13px;
+    min-height: 34px;
+    padding: 5px 9px;
+  }
+  .model-commands input {
+    min-height: 28px;
+  }
+  .model-commands {
+    gap: 4px;
+  }
+}
+@media (orientation: landscape) and (max-height: 435px) and (max-width: 740px) {
+  .show .page:not(.qr) {
+    grid-template-columns: 1fr;
+  }
+  .show .page:not(.qr) svg {
+    display: none;
+  }
+  .show .model {
+    grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
+  }
+  .model-commands button {
+    padding: 3px 6px;
+    font-size: 12px;
+  }
+  .model-commands input {
+    min-height: 20px;
+  }
+}
