@@ -234,3 +234,43 @@
     }
   }
 }
+
+@media screen {
+  .skip,
+  #lang,
+  .discover,
+  .visit,
+  .work-history a,
+  .future a,
+  #infra .panels a,
+  .case-bar > a,
+  .reading a,
+  .cv-contact a,
+  .cv-return,
+  .cv-read {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    max-width: 100%;
+  }
+  .reading a,
+  .cv-contact a {
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+}
+@media screen and (max-width: 900px) {
+  #lang,
+  .discover,
+  .visit,
+  .work-history a,
+  .future a,
+  #infra .panels a,
+  .case-bar > a,
+  .reading a,
+  .cv-contact a,
+  .cv-return,
+  .cv-read {
+    min-height: 44px;
+  }
+}

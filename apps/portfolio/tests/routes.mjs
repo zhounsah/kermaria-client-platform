@@ -80,6 +80,14 @@ try {
         unlabeled: selector("a:not([aria-label]),button:not([aria-label])")
           .filter((e) => e.getClientRects().length && !e.textContent.trim())
           .map((e) => e.id),
+        smallTargets: [...document.querySelectorAll("button,a,input,select")]
+          .filter(
+            (e) =>
+              e.getClientRects().length &&
+              (e.getBoundingClientRect().height < 24 ||
+                e.getBoundingClientRect().width < 24),
+          )
+          .map((e) => [e.id, e.className]),
         missing: selector("img:not([alt])").length,
       };
     });
@@ -100,6 +108,7 @@ try {
     );
     assert.deepEqual(detail.unlabeled, [], path);
     assert.equal(detail.missing, 0, path);
+    assert.deepEqual(detail.smallTargets, [], path);
     ids.set(path, new Set(detail.ids));
     for (const [name, hash] of detail.internal)
       edges.push({

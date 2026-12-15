@@ -1,6 +1,6 @@
 {
   "name": "@kermaria/portfolio",
-  "version": "2.0.0-rc.12",
+  "version": "2.0.0-rc.13",
   "private": true,
   "scripts": {
     "dev": "node scripts/build.mjs --dev",
@@ -13,7 +13,8 @@
     "engines": "node tests/engines.mjs",
     "accessibility": "node tests/accessibility.mjs",
     "routes": "node tests/routes.mjs",
-    "handouts": "node scripts/handouts.mjs"
+    "handouts": "node scripts/handouts.mjs",
+    "fallback": "node tests/fallback.mjs"
   },
   "dependencies": {
     "next": "16.5.1",
