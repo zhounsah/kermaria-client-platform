@@ -1,4 +1,15 @@
-# Recette du portfolio 2.0.0-rc.16 · 15 décembre 2026
+# Recette du portfolio 2.0.0-rc.17 · 15 décembre 2026
+
+Révision applicative 3d33cd7, [dossier E5 en DEV](https://dev.zachary-it.fr/portfolio-v2/bundle/e5-fr.html). Les PDF comportent onze pages par langue. L’annexe Excel et sa version PDF restent locales.
+
+- Livraison DEV portfolio-3d33cd7-20261215135039, SHA-256 f84c46034f47cc3ba5e179babd2cd28e4b39439402811fb97714bdccbd59b8a6.
+- Dix fiches de sept rubriques et 16 liens vers des productions reformulées dans chaque langue. Six compétences et douze sous-compétences associées à des productions. Les dix autres restent à documenter.
+- Contrôles de compilation, typage, ESLint, contrats et navigation réussis. Vérification des deux synthèses HTML, des 67 liens de chacune, du PDF et des ancres de preuve. Les contrôles axe en vue dépliée n’ont pas remonté de violation sur les deux formats testés. Aucun essai sur téléphone physique ni avec un lecteur d’écran.
+- Accès jury par clé vérifié en local et sur DEV. Mauvaise clé refusée, quatre extraits ouverts avec la bonne clé, aucun appel réseau observé lors de l’ouverture. Verrouillage manuel et rechargement testés. Pas d’identification nominative.
+- Les 214 fichiers de DEV concordent avec l’export. Noindex et cinq routes témoins contrôlés. Aucun changement de production.
+- Point de retour DEV portfolio-671a075-20261215090308. Contrôler les deux cibles, le cache et le BUILD_ID avant un retour. Si une livraison intermédiaire est intervenue, réévaluer la cible. Sinon remplacer atomiquement le lien DEV par un lien préparé vers le lot RC16, redémarrer uniquement le service DEV et vérifier les routes témoins et les empreintes. Procédure non déclenchée.
+
+# Historique du portfolio 2.0.0-rc.16 · 15 décembre 2026
 
 Révision applicative `671a075` sur la branche `codex/portfolio-v2-rc`. Les fichiers de la synthèse E5 sont produits depuis le profil privé et ne sont pas inclus dans le dépôt. Le modèle Excel d’origine a été consulté en lecture seule. La version de travail se fonde sur la session 2026.
 

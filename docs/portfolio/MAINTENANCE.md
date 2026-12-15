@@ -58,6 +58,15 @@ Le profil privé peut fournir `e5.groups` dans l’ordre C à H de l’annexe 6,
 
 Chaque entrée de `e5.cases` renvoie à une fiche du catalogue liée à E5. Le triplet de chaque élément de `matches` associe une sous-compétence, une explication et le numéro d’une production de la même fiche. Conserver les pièces originales hors du dépôt et de l’export. Une correspondance pédagogique reste une proposition. La validation relève de l’établissement.
 
-La première version du générateur `scripts/e5.mjs` traite les réalisations en formation de première année et affiche une période provisoire. Avant d’ajouter une mission en entreprise, adapter le modèle pour séparer explicitement les deux années d’alternance, saisir les dates réelles et faire valider les éléments diffusables. Vérifier la version applicable de l’annexe avant toute remise officielle.
+Les champs start et end suivent le format JJ/MM/AA. Pour les TP, prendre la date de création de la première production du candidat et la dernière écriture du livrable correspondant. Écarter les sujets distribués et les copies ultérieures de présentation. Préciser dans basis la nature du repère (production, historique Git, relevé ou publication). Distinguer une période documentaire de la date de mise en service.
 
-Après compilation, contrôler les deux liens depuis Formation, la recherche « annexe 6 », les ancres de chaque fiche, les deux PDF et les renvois vers les productions. Le tableau, les versions HTML et les PDF du portfolio ne remplacent pas le classeur de l’établissement.
+Les projets antérieurs, personnels et indépendants sont recevables selon les indications du propriétaire. Ne pas les reclasser comme missions chez son employeur. Une réalisation peut relever de plusieurs épreuves. Les champs org, setting et mode précisent le contexte. Chaque entrée de proofs résume une production publique. Le champ subject permet de décrire un travail de veille ou de parcours rattaché à une rubrique du site. La synthèse compte les sous-compétences distinctes. Les intitulés à documenter restent visibles. Aucune quantité de réalisations n’est imposée.
+
+## Pièces réservées au jury
+
+Seuls les extraits anonymisés et autorisés sont destinés à ce lecteur. Ne jamais placer un original d’entreprise ou une clé dans le dépôt, le profil ou le répertoire public.
+
+1. Préparer extraits.json dans un dossier privé séparé du contenu de publication. Chaque entrée comprend un titre (title), une provenance (source) et des lignes (rows) de quatre chaînes.
+2. Depuis apps/portfolio, exécuter `node scripts/pack-jury.mjs <dossier-prive> <lot-editorial>`. Le programme génère une clé aléatoire lors de la première exécution. Cle-jury.txt reste dans le dossier privé. Le contenu chiffré jury.enc est écrit dans le lot éditorial externe.
+3. Construire depuis le lot. Seule la page statique avec données chiffrées est exportée. La clé doit être remise séparément. Éviter les URL et les journaux. Le lecteur ne propose ni identité nominative ni révocation individuelle. Pour changer la clé, préparer un nouveau dossier privé, générer un nouveau lot et remplacer la publication. Les copies déjà récupérées restent lisibles avec leur ancienne clé.
+4. Essayer une clé incorrecte puis une clé valide. Vérifier la fermeture, le rechargement et le verrouillage après cinq minutes sans interaction. Contrôler l’absence du secret et des pièces en clair dans l’export avant livraison.
