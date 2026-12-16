@@ -346,7 +346,7 @@ export function studio(k) {
   );
   pin(work, 0, 2, -0.25, "Production", 1);
   pin(vocal, 0, 1.73, 0, "Cabine|Booth", 2);
-  pin(onAir, 0, 1.94, 0.34, "Régie|Control room", 3);
+  pin(onAir, 0, 2.08, -0.29, "Régie|Control room", 3);
   pin(studio, 0, 1.86, 0.19, "Plateau|On air", 4);
   pin(rack, 0, 1.81, 0, "LAN", 5);
   const frames = [

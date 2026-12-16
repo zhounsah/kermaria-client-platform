@@ -191,6 +191,8 @@ function positionPins() {
   const w = surface.clientWidth,
     h = surface.clientHeight;
   for (const { node, el, step } of pins) {
+    const active = String(step === selected);
+    if (el.dataset.on !== active) el.dataset.on = active;
     if (!labels || w < 240 || (route === 3 && step === 2 && selected >= 5)) {
       el.hidden = true;
       continue;
@@ -233,7 +235,6 @@ function positionPins() {
     zones.push({ x, y, w: ew, h: eh });
     el.style.transform =
       "translate(" + Math.round(x) + "px," + Math.round(y) + "px)";
-    el.dataset.on = String(step === selected);
   }
 }
 function draw() {

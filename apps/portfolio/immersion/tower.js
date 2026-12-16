@@ -165,7 +165,7 @@ export function tower(k) {
   function stage(step, name, location, axis, distance) {
     const el = group(root, ...location);
     parts.push({ el, step, location, axis, distance });
-    pin(el, 0, 0, 0.182, name, step);
+    pin(el, 0, step === 2 ? 0.39 : 0, 0.182, name, step);
     return el;
   }
   pin(caseBody, 2.08, 4.22, 0.55, "AX65", 0);
