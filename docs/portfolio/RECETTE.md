@@ -1,4 +1,25 @@
-# Recette du portfolio 2.0.0-rc.18 · 15 décembre 2026
+# Recette du portfolio 2.0.0-rc.19 · 16 décembre 2026
+
+Révision applicative 9456d06, branche `codex/portfolio-v2-rc`. La [galerie 3D](https://dev.zachary-it.fr/portfolio-v2/index.html#immersions) regroupe cinq visites, accessibles également depuis les fiches et la recherche.
+
+| Élément | Valeur |
+|---|---|
+| Livraison DEV | `portfolio-9456d06-20261216074125` |
+| SHA-256 du paquet DEV | `9edd89682a1ef3222b4fc2c3b02fd8413dbdb82968efc4e5a25c571f371f40ce` |
+| Point de retour immédiat | `portfolio-0465389-20261215162036`, première livraison des visites |
+| Dernière version sans le lecteur | `portfolio-cc310df-20261215141326`, RC18 |
+
+## Contrôles effectués
+
+- Les cinq parcours du profil personnalisé comprennent 39 étapes et trois scénarios locaux pour la démonstration IA. La comparaison Intel et AMD et les scénarios donnent 61 rendus fixes. Les transitions, les rotations, les repères et les vues du studio et du PC sont des illustrations. Les scènes ne commandent aucun appareil.
+- Build, contrats, typage, ESLint, navigation, routes, accessibilité, essais multi-moteurs, présentations et repli sans WebGL ont réussi sur la première livraison. Les 54 pages de contenu et leur index ont fourni 1 576 liens et ancres à contrôler. Les cinq visites ont été jouées dans Edge, Chrome, Firefox et WebKit de bureau. Un contrôle axe des cinq vues en français à 390 et 1 440 pixels n’a pas remonté de violation automatisée. Les vérifications mobiles sont simulées.
+- La correction de position des repères laisse le processeur et les écrans de régie lisibles. Seul le fichier `bundle/immersion.js` a changé dans l’export après la première livraison. Les deux fichiers HTML autonomes ont été régénérés. Vérifications du typage et de la mise en forme du code puis reprise des tests du lecteur en français et anglais avec WebGL et vues fixes, en HTTPS et sans réseau.
+- Les 284 fichiers récupérés sur DEV correspondent par empreinte à l’export. Noindex et cinq routes témoins vérifiés. Build de la vitrine conservé, aucun changement de production.
+- Le dossier privé comprend un film de présentation en français et deux lecteurs autonomes. Le film a été rendu séparément à partir des modèles en 1 920 × 1 080, 30 images par seconde, 65 secondes. L’archive hors ligne a été vérifiée fichier par fichier. Le film et l’archive ne sont pas dans l’export public.
+
+Pour revenir à la première livraison, vérifier la cible courante et le BUILD_ID du lot antérieur, ainsi que son cache. En cas de livraison concurrente, réévaluer la cible. Sinon remplacer atomiquement le lien DEV par un lien préparé vers le lot précédent et redémarrer uniquement le service DEV. Vérifier les routes témoins et les empreintes des fichiers. Aucun retour arrière effectué pendant la recette.
+
+# Historique du portfolio 2.0.0-rc.18 · 15 décembre 2026
 
 Révision applicative cc310df, [étude du studio sur DEV](https://dev.zachary-it.fr/portfolio-v2/fr/studio-rsv.html). Le changement b4c1726 concerne uniquement l’attente de disponibilité du laboratoire dans le test de retour de présentation.
 

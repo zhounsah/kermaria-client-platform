@@ -76,3 +76,23 @@ Seuls les extraits anonymisés et autorisés sont destinés à ce lecteur. Ne ja
 Le champ facultatif `studio` porte les deux prix par poste et le sous-total réseau en centimes, avec la plateforme retenue. Mettre à jour aussi les textes du projet et de la synthèse, le CV et l’extrait jury si le statut évolue. Les deux fiches liées utilisent `relatedCase`. Distinguer une estimation datée, une commande et la recette du matériel installé. La simulation de perte de liaison est pédagogique. Ne déduire aucune mesure de continuité du schéma ou des cartes de couverture. Les documents de conception internes, les plans des locaux et les noms de tiers restent hors de l’export.
 
 La ligne supplémentaire de l’annexe de travail précède les rubriques d’entreprise. Les pièces jury sont préparées séparément. Toujours vérifier la concordance des périodes et la conservation des deux rubriques après ajout de lignes.
+
+## Visites 3D
+
+Le profil avec étude de studio active la galerie et les visites. Les cartes sont ajoutées dans la rubrique des réalisations. L’accueil personnel reste indépendant. Les liens par scène se trouvent dans `components/Immersions.tsx` et dans `scripts/search.mjs`.
+
+| Ancre | Contenu | Étapes | Durée |
+|---|---|---:|---:|
+| `#histoire` | G1 à G6.1 | 7 | 42 s |
+| `#reseau` | Réseau, hôtes, copies, supervision et secours | 9 | 54 s |
+| `#studio` | Maquette du studio | 7 | 42 s |
+| `#pc` | Montage et choix de plateforme | 10 | 55 s |
+| `#ia` | Parcours d’une question de démonstration | 6 | 36 s |
+
+Les URL sont de la forme `bundle/immersion-fr.html#studio` ou `bundle/immersion-en.html#studio`. Les fichiers de scène sont dans `immersion/`. Le catalogue concerne les libellés, le lecteur pilote le temps et la caméra, et le moteur instancie les modèles. Pour changer le parcours, synchroniser les positions de caméra, le catalogue, les durées des cartes, les repères et les contrôles correspondants dans `tests/immersion.mjs`. Vérifier en particulier la lisibilité des écrans et le positionnement des annotations sur les composants lors des rotations.
+
+Le modèle de données du lecteur utilise uniquement les effectifs par hôte, la date d’inventaire, les étapes historiques et les budgets publics de l’étude de studio. Vérifier les textes associés lorsque le matériel change. Les questions IA sont classées sur l’appareil en trois thèmes prédéfinis. Ne brancher aucune API métier ou source d’infrastructure dans le navigateur. Les maquettes doivent rester schématiques et ne doivent pas reproduire de plan réel ni de repère interne.
+
+Depuis `apps/portfolio`, compiler avec le profil externe puis exécuter `npm.cmd run immersion`. L’export des vues fixes par `scripts/tour-posters.mjs` utilise le navigateur de construction et requiert WebGL 2 sur ce poste. Les visiteurs peuvent parcourir ces vues fixes sans WebGL. La préférence de réduction des animations évite les mouvements de caméra automatiques. La musique nécessite une action du visiteur.
+
+Les deux pages autonomes `artifacts/immersions/immersion-fr.html` et `immersion-en.html` contiennent les modèles, les vues fixes et la musique. Conserver les deux fichiers côte à côte pour changer de langue et joindre la licence Three.js. Les liens vers le reste du portfolio nécessitent le réseau. Le film de démonstration, son script local de rendu et les captures sont archivés dans le lot privé. La compilation normale ne réencode pas le film.

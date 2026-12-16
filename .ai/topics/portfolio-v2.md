@@ -1,8 +1,10 @@
-# Portfolio personnel · 15 décembre 2026
+# Portfolio personnel · 16 décembre 2026
 
 Le portfolio a son propre cycle de version sous `apps/portfolio` sur la branche `codex/portfolio-v2-rc`. Le site commercial conserve sa version. L’application Next.js statique dispose de son propre verrou npm. Les coordonnées, photos et textes privés sont injectés depuis un lot éditorial local hors Git. Ne jamais déposer les données réelles dans le dépôt public. L’exemple seul ne constitue pas une recette du profil réel.
 
-La révision applicative `cc310df` de la version `2.0.0-rc.18` a été livrée sur DEV sous `/portfolio-v2/index.html`. La recette a comparé 220 ressources HTTPS à l’export local. Le build commercial DEV a été préservé. Production observée sur la release v2.2.1-hotfix.2 à la fin de la campagne. Recontrôler le lien avant toute opération. Pas de modification DNS ou Nginx en production ni de mise en ligne du portfolio V2 sur le domaine public.
+La révision applicative `9456d06` de la version `2.0.0-rc.19` a été livrée sur DEV sous `/portfolio-v2/index.html`. La recette a comparé 284 ressources HTTPS à l’export local. Le build commercial DEV a été préservé. Production observée sur la release v2.2.1-hotfix.2 à la fin de la campagne. Recontrôler le lien avant toute opération. Pas de modification DNS ou Nginx en production ni de mise en ligne du portfolio V2 sur le domaine public.
+
+Les cinq visites sont accessibles depuis #immersions en deux langues. Les contrôles et les variantes hors ligne sont décrits dans la maintenance. La démonstration IA repose sur des scénarios prédéfinis et ne contacte pas le laboratoire.
 
 La chronologie distingue l’OptiPlex seul avec le NAS en G5, le portable ajouté en G6.0 et l’arrivée du PowerEdge en G6.1. Les détails d’exécution du plan de bascule restent privés. Le lecteur des émissions est chargé sur demande. Le modèle de synthèse reçu est celui de la session 2026. La synthèse E5 présente onze réalisations datées, y compris les travaux antérieurs, personnels et indépendants. Objectif de 22 sous-compétences, dont 12 illustrées à cette date. Périodes des TP tirées de la première création et de la dernière écriture. Le projet de studio distingue les composants acquis, le montage à venir et le réseau proposé. Les extraits pour le jury sont chiffrés et la clé reste hors dépôt. Modalités de certains TP et modèle de la session encore à confirmer.
 
