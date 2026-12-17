@@ -4,6 +4,7 @@ function lock(){
  epoch++;clearTimeout(timer);docs.replaceChildren();$('#open').hidden=true;$('#login').hidden=false;input.value='';$('#error').textContent=''
 }
 function reset(){clearTimeout(timer);if(!$('#open').hidden)timer=setTimeout(lock,300000)}
+const back=document.querySelector('main>a');if(/^[a-z0-9-]+$/.test(location.hash.slice(1)))back.hash=location.hash
 $('#lock').onclick=()=>{lock();input.focus()}
 addEventListener('pagehide',lock)
 addEventListener('pageshow',lock)
@@ -21,10 +22,11 @@ $('form').onsubmit=async e=>{
  if(count!==epoch)return
  const fragment=document.createDocumentFragment()
  for(const d of JSON.parse(new TextDecoder().decode(data))){
- const article=add(fragment,'article','')
+ const article=add(fragment,'article','');if(d.id)article.id="piece-"+d.id
  add(article,'h2',d.title);add(article,'p',d.source)
  for(const line of d.rows){const group=add(article,'div','');line.forEach((v,i)=>add(group,i===0?'strong':'span',v))}
  }
  docs.replaceChildren(fragment);$('#open').hidden=false;$('#login').hidden=true;$('#lock').focus();reset()
+ const target=document.getElementById("piece-"+location.hash.slice(1));if(target){target.style.scrollMarginTop="78px";target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:"start"})}
  }catch{if(count===epoch)$('#error').textContent='Clé incorrecte ou fichier incomplet. Vérifie la clé et réessaie.'}
 }

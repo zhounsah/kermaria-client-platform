@@ -523,3 +523,35 @@ article:target h2 {
     padding-top: 10px;
   }
 }
+
+.extract-hint {
+  margin-bottom: 6px;
+  font-size: 15px;
+}
+@media print {
+  .extract-hint {
+    display: none;
+  }
+  .evidence-print section {
+    break-inside: avoid;
+    margin: 14pt 0 0;
+    border-top: 1pt solid #bacbe6;
+    padding-top: 8pt;
+  }
+  .evidence-print section h3 {
+    margin: 0 0 6pt;
+  }
+  .evidence-print section div {
+    margin-top: 5pt;
+  }
+  .evidence-print section div p {
+    margin: 2pt 0;
+  }
+  .proof-link {
+    text-decoration: underline;
+    color: #1645aa;
+  }
+  .match {
+    padding-block: 4px;
+  }
+}

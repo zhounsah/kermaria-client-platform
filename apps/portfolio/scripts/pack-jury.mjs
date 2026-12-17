@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import { randomBytes, createCipheriv } from "node:crypto";
 import { resolve, join } from "node:path";
-const [privateDir, contentDir] = process.argv.slice(2);
+const [privateDir, contentDir, stagedInput] = process.argv.slice(2);
 if (!privateDir || !contentDir) throw Error("Two external folders required");
 const secret = resolve(privateDir),
   source = resolve(contentDir);
@@ -14,13 +14,16 @@ if (
 )
   throw Error("Use two separate folders outside Git");
 const input = JSON.parse(
-  fs.readFileSync(join(secret, "extraits.json"), "utf8").replace(/^\uFEFF/, ""),
+  fs
+    .readFileSync(stagedInput || join(secret, "extraits.json"), "utf8")
+    .replace(/^\uFEFF/, ""),
 );
 if (
   !Array.isArray(input) ||
   !input.length ||
   input.some(
     (item) =>
+      (item.id !== undefined && !/^[a-z0-9-]+$/.test(item.id)) ||
       !item.title ||
       !item.source ||
       !item.rows?.length ||

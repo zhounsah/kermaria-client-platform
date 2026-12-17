@@ -19,6 +19,52 @@ try {
         );
         if (!response?.ok()) throw Error("Cannot render E5");
         await dossier.evaluate(() => document.fonts.ready.then(() => true));
+        // Move disclosure targets into a printable appendix before Chromium resolves anchors.
+        await dossier.evaluate((en) => {
+          const appendix = document.createElement("section");
+          appendix.className = "page evidence-print";
+          const add = (parent, tag, label) => {
+            const node = document.createElement(tag);
+            node.textContent = label;
+            parent.append(node);
+            return node;
+          };
+          add(
+            appendix,
+            "h2",
+            en ? "Supporting material" : "Annexes documentaires",
+          );
+          add(
+            appendix,
+            "p",
+            en
+              ? "Anonymised summaries. Select a project name to return to its record."
+              : "Synthèses anonymisées. Sélectionne le nom du projet pour retourner à sa fiche.",
+          );
+          for (const article of document.querySelectorAll("article.page")) {
+            const area = add(appendix, "section", "");
+            const h = add(area, "h3", "");
+            add(h, "a", article.querySelector("h2").textContent).href =
+              "#" + article.id;
+            let i = 0;
+            for (const d of article.querySelectorAll(".proof details")) {
+              const item = add(area, "div", "");
+              item.id = d.id;
+              d.removeAttribute("id");
+              add(
+                item,
+                "strong",
+                ++i + ". " + d.querySelector("summary").textContent,
+              );
+              add(item, "p", d.querySelector("p").textContent);
+            }
+          }
+          document.querySelector("main").appendChild(appendix);
+          for (const link of document.querySelectorAll(".proof-link")) {
+            if (!document.getElementById(link.hash.slice(1)))
+              throw Error("Missing supporting item");
+          }
+        }, lang === "en");
         await dossier.pdf({
           path: "out/bundle/e5-" + lang + ".pdf",
           printBackground: true,

@@ -1,0 +1,126 @@
+import { chromium } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import assert from "node:assert/strict";
+import { serve } from "../scripts/serve.mjs";
+const profile = JSON.parse(readFileSync("generated/profile.json"));
+if (!profile.e5) process.exit(0);
+const s = process.env.TEST_URL
+  ? { url: process.env.TEST_URL, close() {} }
+  : await serve();
+const url = s.url,
+  b = await chromium.launch({
+    channel: process.env.BROWSER_CHANNEL || "msedge",
+  });
+try {
+  const errors = [];
+  const p = await b.newPage({
+    viewport: { width: 1366, height: 800 },
+    reducedMotion: "reduce",
+  });
+  p.setDefaultTimeout(7500);
+  p.on("pageerror", (err) => errors.push(err.message));
+  p.on("response", (res) => {
+    if (res.status() >= 400)
+      errors.push(res.status() + " " + res.url().slice(0, 120));
+  });
+  const checkBlock = (key) =>
+    p.waitForFunction(
+      (k) => document.querySelector("#unit small")?.textContent?.startsWith(k),
+      key,
+    );
+  for (const lang of ["fr", "en"]) {
+    const home = url + (lang === "fr" ? "/index.html" : "/en.html");
+    await p.goto(home);
+    for (const key of ["E6", "E7"]) {
+      await p.click("#find");
+      await p.fill("#finder input", key);
+      await p.locator(".hits a").first().click();
+      await checkBlock(key);
+      assert.equal(new URL(p.url()).hash, "#blocs");
+      await p.reload();
+      await checkBlock(key);
+    }
+    await p.goto(home + "#projects");
+    await p.click("#find");
+    await p.fill("#finder input", lang === "fr" ? "sauvegardes" : "backups");
+    await p.locator(".hits a").first().waitFor();
+    assert.ok(
+      (await p.locator(".hits a").first().getAttribute("href")).endsWith(
+        "/sauvegardes.html",
+      ),
+    );
+    await p.keyboard.press("Escape");
+    for (const [term, slug] of [
+      ["sauvegardes", "sauvegardes"],
+      ["kerberos", "debian-ad"],
+      ["reseau", "reseau"],
+      ["Veeam", "sauvegardes"],
+      ["Hyper-V", "migration"],
+    ]) {
+      await p.fill("#projects input", term);
+      const card = p.locator('#projects .project[href$="/' + slug + '.html"]');
+      if ((await card.count()) === 0 && (await p.locator(".load-more").count()))
+        await p.click(".load-more");
+      await card.waitFor();
+    }
+    await p.fill("#projects input", "");
+    await p
+      .locator("#projects .filters button")
+      .filter({ hasText: /cyber/i })
+      .click();
+    assert.ok((await p.locator(".project").count()) >= 4);
+    await p.reload();
+    await p
+      .locator("#projects .filters button[aria-pressed=true]")
+      .filter({ hasText: /cyber/i })
+      .waitFor();
+    await p.goto(home + "#watch");
+    await p.locator("#watch button").last().click();
+    await p.locator("#watch a").first().click();
+    await p.waitForURL(/veille-/);
+    await p.goBack();
+    await p
+      .locator("#watch button[aria-pressed=true]")
+      .filter({ hasText: /cyber/i })
+      .waitFor();
+    assert.equal(await p.locator("#watch a").count(), 1);
+    await p.goto(url + "/" + lang + "/studio-rsv.html");
+    await p.locator(".air-options button").last().click();
+    await p.click("#lang");
+    await p
+      .locator(".air-options button:last-child[aria-pressed=true]")
+      .waitFor();
+    await p.goto(url + "/" + lang + "/lincoln.html");
+    await p.locator(".demo-controls button").last().click();
+    await p.click("#lang");
+    await p
+      .locator(".demo-controls button:last-child[aria-pressed=true]")
+      .waitFor();
+    await p.click("#lang");
+    await p
+      .locator(".demo-controls button:last-child[aria-pressed=true]")
+      .waitFor();
+    await p.locator(".case-labels a").filter({ hasText: "E5" }).click();
+    await p.locator("article#lincoln:target").waitFor();
+    await p.locator("#lincoln .proof-link").last().click();
+    const id = new URL(p.url()).hash;
+    await p.click("#language");
+    await p.locator(id + "[open]").waitFor();
+    await p.click("#language");
+    await p.locator(id + "[open]").waitFor();
+    assert.equal(
+      await p.locator("#summary table tbody tr").count(),
+      profile.e5.cases.length,
+    );
+    const links = await p.locator(".proof-link").count();
+    assert.equal(links, profile.e5.cases.flatMap((c) => c.matches).length);
+    console.log(
+      lang,
+      "E5 links and language, E6/E7 deep links, search, filters and incidents OK",
+    );
+  }
+  assert.deepEqual(errors, []);
+} finally {
+  await b.close();
+  s.close();
+}
