@@ -56,7 +56,7 @@ Les données réelles ne doivent jamais être copiées dans `example/`. Les fich
 
 Le profil privé peut fournir `e5.groups` dans l’ordre C à H de l’annexe 6, avec les intitulés français et leur traduction. Les six groupes du modèle 2026 comportent 6, 3, 3, 3, 3 et 4 sous-compétences. Les codes internes reprennent la colonne et la position du libellé à partir de 1. Ils ne constituent pas une numérotation officielle.
 
-Chaque entrée de `e5.cases` renvoie à une fiche du catalogue liée à E5. Le triplet de chaque élément de `matches` associe une sous-compétence, une explication et le numéro d’une production de la même fiche. Conserver les pièces originales hors du dépôt et de l’export. Une correspondance pédagogique reste une proposition. La validation relève de l’établissement.
+Chaque entrée de `e5.cases` renvoie à une fiche du catalogue liée à E5 ou décrit un sujet rattaché à la veille ou au parcours via `subject`. Le triplet de chaque élément de `matches` associe une sous-compétence, une explication et le numéro d’une production de la même fiche. Conserver les pièces originales hors du dépôt et de l’export. Une correspondance pédagogique reste une proposition. La validation relève de l’établissement.
 
 Les champs start et end suivent le format JJ/MM/AA. Pour les TP, prendre la date de création de la première production du candidat et la dernière écriture du livrable correspondant. Écarter les sujets distribués et les copies ultérieures de présentation. Préciser dans basis la nature du repère (production, historique Git, relevé ou publication). Distinguer une période documentaire de la date de mise en service.
 
@@ -96,3 +96,9 @@ Le modèle de données du lecteur utilise uniquement les effectifs par hôte, la
 Depuis `apps/portfolio`, compiler avec le profil externe puis exécuter `npm.cmd run immersion`. L’export des vues fixes par `scripts/tour-posters.mjs` utilise le navigateur de construction et requiert WebGL 2 sur ce poste. Les visiteurs peuvent parcourir ces vues fixes sans WebGL. La préférence de réduction des animations évite les mouvements de caméra automatiques. La musique nécessite une action du visiteur.
 
 Les deux pages autonomes `artifacts/immersions/immersion-fr.html` et `immersion-en.html` contiennent les modèles, les vues fixes et la musique. Conserver les deux fichiers côte à côte pour changer de langue et joindre la licence Three.js. Les liens vers le reste du portfolio nécessitent le réseau. Le film de démonstration, son script local de rendu et les captures sont archivés dans le lot privé. La compilation normale ne réencode pas le film.
+
+## Vérifier les renvois après chaque mise à jour
+
+1. Dans le profil privé, associer à chaque production un résumé publiable au même indice dans `proofs`. Numéroter les pièces de `matches` à partir de 1. Distinguer action personnelle, pilotage des agents, observation et simulation. Consigner les références exactes et les limites dans un registre privé.
+2. Après génération du site et de ses PDF, lancer depuis `apps/portfolio` les commandes `npm.cmd run review` et `python tests/pdf-links.py` (dépendance Python `pypdf`). Vérifier que les renvois du PDF atteignent les résumés en annexe et ceux du HTML le détail ouvert. Chaque fiche peut également cibler un extrait chiffré par son identifiant.
+3. Vérifier la concordance avec les deux versions de l’annexe de travail. Compter une seule fois les codes distincts couverts par plusieurs fiches. Garder hors de l’archive de consultation les originaux, le registre, le suivi personnel et la clé. Tester le dossier décompressé hors connexion, puis les liens externes vers le portfolio sur DEV.

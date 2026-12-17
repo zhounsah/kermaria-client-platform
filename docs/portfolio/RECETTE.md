@@ -1,4 +1,23 @@
-# Recette du portfolio 2.0.0-rc.19 · 16 décembre 2026
+# Recette du portfolio 2.0.0-rc.20 · 17 décembre 2026
+
+Branche `codex/portfolio-v2-rc`, révisions `66686e5` et `fd3e121`. [Accueil DEV](https://dev.zachary-it.fr/portfolio-v2/index.html#formation) et [synthèse E5](https://dev.zachary-it.fr/portfolio-v2/bundle/e5-fr.html).
+
+| Élément | Valeur |
+|---|---|
+| Livraison DEV | `portfolio-fd3e121-20261217150652` |
+| SHA-256 du paquet DEV | `a642be795b1950ea32e3600da63aa8901a22dbf989e57055da3647d3db9a4995` |
+| Point de retour | `portfolio-9456d06-20261216074125` |
+
+## Revue et contrôles
+
+- Constats validés par reproduction ou lecture des pièces. Les raccourcis E5 ciblent les fiches disponibles. Les liens E6 et E7 sélectionnent le bloc attendu. La recherche, le retour aux filtres et le changement de langue conservent le contexte testé. L’accès aux fiches en Formation a été rapproché du début de la section.
+- En local, compilation, typage, lint, contrôle statique, diaporamas, supports, immersions et solution de repli sans WebGL. Les 54 PDF ont été contrôlés après génération.
+- En HTTPS sur DEV, 284 fichiers identiques à l’export, 54 pages, 1 590 liens et ancres, deux langues, huit largeurs, scénarios de revue et 21 écrans soumis aux contrôles automatisés d’accessibilité. Visites 3D vérifiées sous Chrome, Firefox et WebKit. Firefox a signalé un thème clair lors d’un essai d’émulation en français. Restent les essais sur téléphone physique, avec technologies d’assistance et en projection.
+- Les PDF E5 français et anglais ont chacun 16 pages. Les 12 accès depuis le sommaire, les 24 renvois aux résumés en annexe et les retours au tableau ont été contrôlés. L’espace jury contient neuf extraits chiffrés. L’ouverture ciblée après déverrouillage, le refus d’une clé erronée et le reverrouillage ont été testés.
+- Les 17 sous-compétences illustrées restent des propositions. Les éléments incertains sont consignés dans le [suivi](SUIVI.md). L’annexe de travail, son PDF, le registre des sources et la clé sont conservés hors Git.
+- Comparaison avec la livraison DEV précédente hors portfolio, cache et archive de livraison, aucun écart. Build de la vitrine DEV inchangé. Lien de production, build et processus observés inchangés.
+
+# Historique du portfolio 2.0.0-rc.19 · 16 décembre 2026
 
 Révision applicative 9456d06, branche `codex/portfolio-v2-rc`. La [galerie 3D](https://dev.zachary-it.fr/portfolio-v2/index.html#immersions) regroupe cinq visites, accessibles également depuis les fiches et la recherche.
 
