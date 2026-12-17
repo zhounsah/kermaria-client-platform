@@ -122,6 +122,18 @@ try {
     const items = JSON.parse(
       readFileSync("out/bundle/search-" + lang + ".json", "utf8"),
     );
+    if (data.e5) {
+      const key = "bundle/e5-" + lang + ".html";
+      ids.set(
+        key,
+        new Set(
+          Array.from(
+            readFileSync("out/" + key, "utf8").matchAll(/\bid="([^"]+)"/g),
+            (m) => m[1],
+          ),
+        ),
+      );
+    }
     if (data.projects.some((p) => p.studio)) {
       const key = "bundle/immersion-" + lang + ".html";
       ids.set(
@@ -136,7 +148,7 @@ try {
     }
     for (const item of items) {
       const [to, fragment = ""] = item.path.split("#");
-      edges.push({ from: "search-" + lang, to, fragment });
+      edges.push({ from: "search-" + lang, to: to.split("?")[0], fragment });
     }
   }
   for (const { from, to, fragment } of edges) {

@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useChoice } from "../lib/use-choice";
+
 import { Frame } from "./Frame";
 import {
   base,
@@ -153,7 +154,13 @@ function when(date: string, en: boolean) {
 }
 export function Journal({ p, en }: Props) {
   const t = tr(en),
-    [tag, filter] = useState("");
+    tags = [...new Set((p.articles ?? []).map((a) => a.track))],
+    keys = [
+      "",
+      ...tags.map((c) => p.articles?.find((a) => a.track === c)?.id || ""),
+    ],
+    [current, filter] = useChoice("topic", keys, "watch"),
+    tag = tags[current - 1] ?? "";
   if (!p.articles?.length)
     return (
       <section id="watch">
@@ -169,7 +176,7 @@ export function Journal({ p, en }: Props) {
         ))}
       </section>
     );
-  const tags = [...new Set(p.articles.map((a) => a.track))];
+
   return (
     <section id="watch">
       <div className="tag">{t("Veille technologique|Technology watch")}</div>
@@ -190,7 +197,7 @@ export function Journal({ p, en }: Props) {
             type="button"
             key={c}
             aria-pressed={tag === c}
-            onClick={() => filter(c)}
+            onClick={() => filter(tags.indexOf(c) + 1)}
           >
             {c ? t(c) : t("Toutes les notes|All notes")}
           </button>
@@ -200,7 +207,13 @@ export function Journal({ p, en }: Props) {
         {p.articles
           .filter((a) => !tag || tag === a.track)
           .map((a) => (
-            <a href={link(en, "veille-" + a.id)} key={a.id}>
+            <a
+              href={
+                link(en, "veille-" + a.id) +
+                (current ? "?topic=" + keys[current] : "")
+              }
+              key={a.id}
+            >
               <div>
                 <small>{t(a.track)}</small>
                 <time dateTime={a.date}>{when(a.date, en)}</time>
@@ -222,6 +235,7 @@ export type ReadingProps = {
 export function Reading({ p, en, article: a, related }: ReadingProps) {
   const t = tr(en),
     slug = "veille-" + a.id;
+  const [hasTopic] = useChoice("topic", ["", a.id]);
   return (
     <Frame
       p={p}
@@ -232,7 +246,7 @@ export function Reading({ p, en, article: a, related }: ReadingProps) {
       desc={t(a.intro)}
     >
       <article className="reading">
-        <a href={home(en) + "#watch"}>
+        <a href={home(en) + (hasTopic ? "?topic=" + a.id : "") + "#watch"}>
           ← {t("Journal de laboratoire|Lab notes")}
         </a>
         <div className="tag">

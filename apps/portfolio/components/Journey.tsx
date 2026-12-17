@@ -1,3 +1,4 @@
+import { useChoice } from "../lib/use-choice";
 import { useState, type ReactNode } from "react";
 import {
   link,
@@ -56,7 +57,11 @@ function ProgrammePanel({
   info: Programme;
 }) {
   const t = tr(en),
-    [selected, show] = useState(0);
+    [selected, show] = useChoice(
+      "bloc",
+      info.blocks.map((b) => b.key),
+      "blocs",
+    );
   const current = info.blocks[selected];
   return (
     <section id="formation" className="training">
@@ -65,17 +70,6 @@ function ProgrammePanel({
       </div>
       <h2>{t(info.course)}</h2>
       <p className="degree-title">{t(info.fullname)}</p>
-      <div className="degree-lines">
-        <div>
-          <h3>{t(info.school)}</h3>
-          <span>{t(info.campus)}</span>
-          <p>{t(info.text)}</p>
-        </div>
-        <div>
-          <h3>{t("Du campus à l’entreprise|From campus to work")}</h3>
-          <p>{t(info.alternance)}</p>
-        </div>
-      </div>
       {p.e5 && (
         <div className="actions evidence-links">
           <a
@@ -89,7 +83,18 @@ function ProgrammePanel({
           </a>
         </div>
       )}
-      <div className="course-blocks">
+      <div className="degree-lines">
+        <div>
+          <h3>{t(info.school)}</h3>
+          <span>{t(info.campus)}</span>
+          <p>{t(info.text)}</p>
+        </div>
+        <div>
+          <h3>{t("Du campus à l’entreprise|From campus to work")}</h3>
+          <p>{t(info.alternance)}</p>
+        </div>
+      </div>
+      <div className="course-blocks" id="blocs">
         <div role="group" aria-label={t("Enseignements|Course units")}>
           {info.blocks.map((b, i) => (
             <button
@@ -111,6 +116,11 @@ function ProgrammePanel({
           </small>
           <h3>{t(current.action)}</h3>
           <p>{t(current.description)}</p>
+          <p className="examples-note">
+            {t(
+              "Sélection de travaux liés au bloc|Selected examples for this unit",
+            )}
+          </p>
           <div className="evidence-links">
             {current.projects.map((id) => {
               const proj = p.projects.find((x) => x.id === id);

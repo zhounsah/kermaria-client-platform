@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useChoice } from "../lib/use-choice";
+
 import { tr, type Walkthrough as Model } from "../lib/model";
 const shapes = {
   computer: "M3 5h26v18H3z M9 27h14 M16 23v4 M7 11l4 4-4 3 M14 18h6",
@@ -30,7 +31,10 @@ const flow: Record<Model["type"], (keyof typeof shapes)[]> = {
 };
 export function Walkthrough({ model, en }: { model: Model; en: boolean }) {
   const t = tr(en),
-    [selected, show] = useState(0),
+    [selected, show] = useChoice(
+      "step",
+      model.steps.map((_, i) => String(i + 1)),
+    ),
     [, stop, explanation] = model.steps[selected];
   return (
     <div className="lab-demo">

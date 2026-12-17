@@ -54,7 +54,7 @@ export function makeIndex(profile, target) {
     if (profile.e5)
       add(
         "BTS SIO",
-        "Tableau E5 et fiches|E5 overview and records",
+        "E5 · Tableau et fiches|E5 · Overview and records",
         [
           "annexe 6",
           "synthèse|summary",
@@ -64,10 +64,15 @@ export function makeIndex(profile, target) {
       );
     if (profile.training) {
       const { school, course, campus, blocks } = profile.training;
-      section(school + " · " + course, "formation", [
-        campus,
-        ...blocks.flatMap((b) => [b.key, b.ref, b.name]),
-      ]);
+      section(school + " · " + course, "formation", [campus]);
+      for (const block of blocks) {
+        add(
+          "BTS SIO",
+          block.key + " · " + t(block.name),
+          [block.ref, block.name],
+          home + "?bloc=" + block.key + "#blocs",
+        );
+      }
     }
     if (profile.experiences?.length)
       for (const e of profile.experiences)
@@ -87,7 +92,7 @@ export function makeIndex(profile, target) {
         profile.portrait.interests.map((row) => row[0]),
       );
     }
-    section("HOME.BZH · G1 → G6.1", "story", [
+    section("HOME.BZH · G1 → G6.1", "generations", [
       ...profile.milestones.flat(),
       "OptiPlex",
       "ASUS",
@@ -120,6 +125,22 @@ export function makeIndex(profile, target) {
         item.title,
         [
           item.category,
+          item.id,
+          ...(item.topics || []),
+          ...(item.keywords || []),
+          item.role,
+          item.context?.status,
+          item.context?.when,
+          item.study?.context,
+          item.study?.decision,
+          item.study?.trace,
+          item.study?.lesson,
+          ...(item.study?.rows || []).flat(),
+          ...(item.study?.refs || []).map((r) => r[0]),
+          ...(item.walkthrough?.steps || []).flatMap(([name, , text]) => [
+            name,
+            text,
+          ]),
           item.lead,
           item.work,
           item.study?.heading,
@@ -161,6 +182,14 @@ export function makeIndex(profile, target) {
         home + "#" + stops[i],
       ),
     );
+    // Prioritise dedicated cases when a query matches their identifier or aliases.
+    for (const entry of entries) {
+      const item = profile.projects.find(
+        (p) => entry.path === lang + "/" + p.id + ".html",
+      );
+      if (item)
+        entry.aliases = [item.id, ...(item.keywords || []).map(t)].join(" ");
+    }
     writeFileSync(
       join(target, "search-" + lang + ".json"),
       JSON.stringify(entries),

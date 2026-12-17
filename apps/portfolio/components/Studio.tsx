@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useChoice } from "../lib/use-choice";
+
 import { tr, type Project } from "../lib/model";
 
 type Estimate = NonNullable<Project["studio"]>;
@@ -16,7 +17,10 @@ const notes = [
 ];
 export function Studio({ en, estimate }: { en: boolean; estimate: Estimate }) {
   const t = tr(en);
-  const [scenario, choose] = useState(0);
+  const [scenario, choose] = useChoice(
+    "scenario",
+    scenarios.map((_, i) => String(i + 1)),
+  );
   const money = (cents: number) =>
     new Intl.NumberFormat(en ? "en-IE" : "fr-FR", {
       style: "currency",

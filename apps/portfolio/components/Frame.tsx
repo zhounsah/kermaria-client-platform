@@ -262,10 +262,10 @@ export function Frame({
       <footer id="contact">
         <div className="contact-intro">
           <div className="tag">{t("Contact|Contact")}</div>
-          <h2>{t("Parlons de vos projets|Let’s talk about your projects")}</h2>
+          <h2>{t("Échangeons|Get in touch")}</h2>
           <p>
             {t(
-              "Une question sur mon parcours, une collaboration ou un besoin informatique ? Le plus simple est de m’écrire.|A question about my background, a collaboration or an IT project? Email is the easiest way to reach me.",
+              "Pour discuter de mes réalisations, d’une opportunité ou de mon parcours en systèmes et réseaux, écris-moi.|Email me to discuss my projects, an opportunity or my experience in systems and networking.",
             )}
           </p>
         </div>

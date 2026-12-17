@@ -23,6 +23,9 @@ export type Walkthrough = {
 };
 export type Project = {
   relatedCase?: string;
+  topics?: string[];
+  keywords?: string[];
+  searchText?: string;
   studio?: {
     intel: number;
     amd: number;
@@ -128,6 +131,7 @@ export type Profile = {
       start: string;
       end: string;
       basis: string;
+      jury?: boolean;
       setting: string;
       org: string;
       mode: string;

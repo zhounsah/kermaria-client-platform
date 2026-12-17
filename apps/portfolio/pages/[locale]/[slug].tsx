@@ -8,6 +8,7 @@ import { Reading, type ReadingProps } from "../../components/Journal";
 import { Frame } from "../../components/Frame";
 import { Cover } from "../../components/Cover";
 import {
+  base,
   link,
   home,
   tr,
@@ -33,11 +34,13 @@ type Props = {
   next: Pick<Project, "id" | "title">;
   index: number;
   immersive: boolean;
+  inDossier: boolean;
 };
 export const getStaticProps: GetStaticProps<Props | ReadingProps> = ({
   params,
 }) => {
-  const { name, contact, projects, training, articles, security } = source();
+  const { name, contact, projects, training, articles, security, e5 } =
+    source();
   const article = articles?.find((a) => "veille-" + a.id === params?.slug);
   if (article) {
     const project = projects.find((p) => p.id === article.related);
@@ -61,6 +64,7 @@ export const getStaticProps: GetStaticProps<Props | ReadingProps> = ({
       item: projects[index],
       next: { id, title },
       index,
+      inDossier: !!e5?.cases.some((c) => c.id === projects[index].id),
       immersive: projects.some((x) => x.studio),
     },
   };
@@ -151,8 +155,22 @@ export default function Detail(props: Props | ReadingProps) {
                 <h2>{t("Liens avec le BTS|Course links")}</h2>
                 <div className="case-labels">
                   {context.units.map((unit) => (
-                    <a key={unit} href={home(en) + "?unit=" + unit + "#skills"}>
-                      {unit} ↗
+                    <a
+                      key={unit}
+                      href={
+                        unit === "E5" && props.inDossier
+                          ? base +
+                            "/bundle/e5-" +
+                            (en ? "en" : "fr") +
+                            ".html#" +
+                            item.id
+                          : home(en) + "?bloc=" + unit + "#blocs"
+                      }
+                    >
+                      {unit === "E5" && props.inDossier
+                        ? t("Fiche E5|E5 record")
+                        : unit + " · " + t("Formation|Studies")}{" "}
+                      ↗
                     </a>
                   ))}
                 </div>

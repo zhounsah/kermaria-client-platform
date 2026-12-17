@@ -8,6 +8,20 @@ export const source = () =>
 
 export function homeSource() {
   const p = source();
+  const terms = new Map<string, Set<string>>();
+  for (const lang of ["fr", "en"]) {
+    const index: { path: string; terms: string }[] = JSON.parse(
+      readFileSync("public/bundle/search-" + lang + ".json", "utf8"),
+    );
+    for (const entry of index) {
+      if (!entry.path.startsWith(lang + "/")) continue;
+      const id = entry.path.slice(3, -5);
+      const words = terms.get(id) ?? new Set<string>();
+      for (const word of entry.terms.toLowerCase().split(/\s+/))
+        words.add(word);
+      terms.set(id, words);
+    }
+  }
   return {
     ...p,
     ...(p.articles
@@ -33,11 +47,16 @@ export function homeSource() {
         work,
         result,
         studio,
+        topics,
+        keywords,
       }) => ({
         id,
         title,
         category,
         ...(context ? { context } : {}),
+        ...(keywords ? { keywords } : {}),
+        ...(topics ? { topics } : {}),
+        searchText: [...(terms.get(id) || [])].join(" "),
         ...(studio ? { studio } : {}),
         lead,
         role,

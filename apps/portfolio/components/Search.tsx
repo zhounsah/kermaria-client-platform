@@ -1,6 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { base, fold, tr } from "../lib/model";
-type Result = { category: string; title: string; terms: string; path: string };
+type Result = {
+  aliases?: string;
+  category: string;
+  title: string;
+  terms: string;
+  path: string;
+};
 export function Search({ en }: { en: boolean }) {
   const t = tr(en);
   const modal = useRef<HTMLDialogElement>(null);
@@ -27,7 +33,9 @@ export function Search({ en }: { en: boolean }) {
         !items.length ||
         items.some(
           (x) =>
-            !/^([a-z0-9-]+\/)?[a-z0-9-]+\.html(#[a-z0-9-]+)?$/.test(x.path),
+            !/^([a-z0-9-]+\/)?[a-z0-9-]+\.html(\?bloc=E[567])?(#[a-z0-9-]+)?$/.test(
+              x.path,
+            ),
         )
       )
         throw Error("Search target");
@@ -67,12 +75,21 @@ export function Search({ en }: { en: boolean }) {
       fold([item.title, item.category, item.terms].join(" ")).includes(term),
     ),
   );
+  const score = (item: Result) => {
+    const needle = terms.join(" "),
+      title = fold(item.title);
+    if (title.startsWith(needle)) return 4;
+    if (title.includes(needle)) return 3;
+    if (
+      fold(item.aliases || "")
+        .split(/\s+/)
+        .includes(needle)
+    )
+      return 2;
+    return 0;
+  };
   const sorted = terms.length
-    ? [...found].sort(
-        (a, b) =>
-          Number(fold(b.title).includes(terms.join(" "))) -
-          Number(fold(a.title).includes(terms.join(" "))),
-      )
+    ? [...found].sort((a, b) => score(b) - score(a))
     : found;
   return (
     <>

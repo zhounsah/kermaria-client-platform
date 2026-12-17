@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Enterprise, Journal, Security } from "./Journal";
 import { Journey } from "./Journey";
 import { Introduction } from "./Introduction";
@@ -9,6 +10,17 @@ import { Projects } from "./Projects";
 import { home, tr, base, type Profile } from "../lib/model";
 function Story({ p, en }: { p: Profile; en: boolean }) {
   const t = tr(en);
+  useEffect(() => {
+    const open = () => {
+      if (location.hash === "#generations") {
+        const d = document.querySelector<HTMLDetailsElement>("#generations");
+        if (d) d.open = true;
+      }
+    };
+    open();
+    window.addEventListener("hashchange", open);
+    return () => window.removeEventListener("hashchange", open);
+  }, []);
   return (
     <section id="story">
       <div className="tag">
@@ -44,14 +56,21 @@ function Story({ p, en }: { p: Profile; en: boolean }) {
         </div>
         <Lab en={en} counts={p.production} captions={p.labCaptions} />
       </div>
-      <ol className="chrono">
-        {p.milestones.map(([time, text]) => (
-          <li key={time}>
-            <small>{t(time)}</small>
-            <p>{t(text)}</p>
-          </li>
-        ))}
-      </ol>
+      <details className="lab-history" id="generations">
+        <summary>
+          {t(
+            "Revoir les étapes du laboratoire, de G1 à G6.1|Explore lab milestones from G1 to G6.1",
+          )}
+        </summary>
+        <ol className="chrono">
+          {p.milestones.map(([time, text]) => (
+            <li key={time}>
+              <small>{t(time)}</small>
+              <p>{t(text)}</p>
+            </li>
+          ))}
+        </ol>
+      </details>
       <Gallery en={en} photos={p.photos} />
     </section>
   );

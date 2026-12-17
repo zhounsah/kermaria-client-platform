@@ -24,7 +24,9 @@ const initial: Filters = { category: "", query: "", selected: "", unit: "" };
 export function Projects({ list, en, groups }: Props) {
   const t = tr(en);
   const allSkills = [...new Set(list.flatMap((p) => p.skills))];
-  const categories = [...new Set(list.map((p) => p.category))];
+  const categories = [
+    ...new Set(list.flatMap((p) => [p.category, ...(p.topics || [])])),
+  ];
   const units = [
     ...new Set(list.flatMap((p) => p.context?.units || [])),
   ].sort();
@@ -40,7 +42,7 @@ export function Projects({ list, en, groups }: Props) {
       set({
         category: known(
           "category",
-          list.map((p) => p.category),
+          list.flatMap((p) => [p.category, ...(p.topics || [])]),
         ),
         selected: known(
           "skill",
@@ -67,7 +69,9 @@ export function Projects({ list, en, groups }: Props) {
     const next = { ...filters, ...change };
     set(next);
     expand(showAll);
-    const params = new URLSearchParams();
+    const params = new URLSearchParams(location.search);
+    for (const key of ["category", "q", "skill", "unit", "all"])
+      params.delete(key);
     for (const [k, v] of [
       ["category", next.category],
       ["q", next.query],
@@ -82,22 +86,29 @@ export function Projects({ list, en, groups }: Props) {
       location.pathname + (params.size ? "?" + params : "") + hash,
     );
   }
-  const results = list.filter(
-    (p) =>
-      (!category || p.category === category) &&
-      fold(
-        [
-          p.title,
-          p.lead,
-          p.result,
-          p.studio ? "PC RSV AMD Intel Ryzen 5700X i5-14400 Wi-Fi" : "",
-          p.category,
-          p.context?.when,
-          ...p.skills,
-          ...(p.context?.units || []),
-        ].join(" "),
-      ).includes(fold(query.trim())),
-  );
+  const words = fold(query).split(/\s+/).filter(Boolean);
+  const results = list.filter((p) => {
+    if (category && category !== p.category && !p.topics?.includes(category))
+      return false;
+    const text = fold(
+      [p.title, p.lead, p.category, p.searchText, ...p.skills].join(" "),
+    );
+    return words.every((word) => text.includes(word));
+  });
+  if (words.length) {
+    const score = (item: Project) =>
+      words.reduce(
+        (n, word) =>
+          n +
+          (fold(item.title).includes(word)
+            ? 6
+            : fold([item.id, ...(item.keywords || [])].join(" ")).includes(word)
+              ? 3
+              : 0),
+        0,
+      );
+    results.sort((a, b) => score(b) - score(a));
+  }
   const visible = results.slice(0, more ? results.length : 6);
   const sets = groups || [
     [t("Technologies|Technologies"), allSkills.map(keyFor)] as [
@@ -167,8 +178,15 @@ export function Projects({ list, en, groups }: Props) {
           ))}
         </div>
         <p className="resultcount" role="status">
-          {t("Projets affichés|Projects shown")} · {visible.length} /{" "}
-          {results.length}
+          {results.length
+            ? t("Projets affichés|Projects shown") +
+              " · " +
+              visible.length +
+              " / " +
+              results.length
+            : t(
+                "Aucun projet trouvé. Essaie un autre terme ou retire le filtre.|No matching project. Try a different term or clear the filter.",
+              )}
         </p>
         {visible.length ? (
           <div className="grid">
