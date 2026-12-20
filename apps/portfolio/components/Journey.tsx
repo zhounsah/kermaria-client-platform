@@ -70,7 +70,7 @@ function ProgrammePanel({
       </div>
       <h2>{t(info.course)}</h2>
       <p className="degree-title">{t(info.fullname)}</p>
-      {p.e5 && (
+      {p.hasDossier && (
         <div className="actions evidence-links">
           <a
             className="pill"

@@ -69,6 +69,7 @@ function Mast({ p, en }: Props) {
               {t("Pro|Work")} · {p.contact.tel}
             </a>
           )}
+          <a href="https://zacharyhounsa.ovh/">zacharyhounsa.ovh</a>
           {p.contact.github && (
             <a className="network" href={p.contact.github}>
               GitHub

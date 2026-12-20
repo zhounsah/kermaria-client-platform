@@ -113,7 +113,10 @@ try {
     for (const [name, hash] of detail.internal)
       edges.push({
         from: path,
-        to: name.slice(prefix.length + 1),
+        to:
+          !prefix && name === "/"
+            ? "index.html"
+            : name.slice(prefix.length + 1),
         fragment: hash.slice(1),
       });
   }

@@ -5,8 +5,9 @@ import { tower } from "./tower.js";
 import { intelligence } from "./ai.js";
 import { tools, dispose, group } from "./kit.js";
 
-const scenes = [history, network, studio, tower, intelligence];
-export function engine(canvas, counts) {
+import { shop } from "./shop.js";
+const scenes = [history, network, studio, tower, intelligence, shop];
+export function engine(canvas, counts, brand) {
   const context = canvas.getContext("webgl2", {
     alpha: true,
     antialias: true,
@@ -46,7 +47,7 @@ export function engine(canvas, counts) {
     light(-7, 6, -6, 0x93bdff, 4.14);
     light(-3, 4, 8, 0xb5d0ff, 1.56);
     scene.add(new T.HemisphereLight(0xe4eeff, 0x485a90, 1.46));
-    k = { ...tools(scene), T, root: group(scene), counts, renderer, en };
+    k = { ...tools(scene), T, root: group(scene), counts, renderer, en, brand };
     update = scenes[i](k);
     k.batch(k.root);
     return k.pins;

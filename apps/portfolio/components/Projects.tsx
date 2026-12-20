@@ -10,6 +10,7 @@ import {
   type Profile,
   type Project,
 } from "../lib/model";
+import { loadIndex } from "../lib/search-index";
 import { Cover } from "./Cover";
 
 type Props = { list: Project[]; en: boolean; groups: Profile["skillGroups"] };
@@ -67,6 +68,7 @@ export function Projects({ list, en, groups }: Props) {
   }, [list]);
   function apply(change: Partial<Filters>, hash: string, showAll = more) {
     const next = { ...filters, ...change };
+    if (change.query === "") setPartial(false);
     set(next);
     expand(showAll);
     const params = new URLSearchParams(location.search);
@@ -86,12 +88,44 @@ export function Projects({ list, en, groups }: Props) {
       location.pathname + (params.size ? "?" + params : "") + hash,
     );
   }
+  // Keep the catalogue bilingual, including deep links with a pre-filled query.
+  const [detail, setDetail] = useState<Map<string, string> | null>(null);
+  const [partial, setPartial] = useState(false);
+  const searching = Boolean(query.trim());
+  useEffect(() => {
+    if (!searching || detail) return;
+    let active = true;
+    Promise.all([loadIndex("fr"), loadIndex("en")])
+      .then((groups) => {
+        if (!active) return;
+        const map = new Map<string, string>();
+        for (const entry of groups.flat()) {
+          const id = entry.path.match(/^(?:fr|en)\/([a-z0-9-]+)\.html$/)?.[1];
+          if (id) map.set(id, (map.get(id) || "") + " " + entry.terms);
+        }
+        setDetail(map);
+      })
+      .catch(() => {
+        if (active) setPartial(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, [searching, detail]);
   const words = fold(query).split(/\s+/).filter(Boolean);
   const results = list.filter((p) => {
     if (category && category !== p.category && !p.topics?.includes(category))
       return false;
     const text = fold(
-      [p.title, p.lead, p.category, p.searchText, ...p.skills].join(" "),
+      [
+        p.title,
+        p.lead,
+        p.category,
+        p.role,
+        ...(p.keywords || []),
+        detail?.get(p.id),
+        ...p.skills,
+      ].join(" "),
     );
     return words.every((word) => text.includes(word));
   });
@@ -161,6 +195,15 @@ export function Projects({ list, en, groups }: Props) {
             />
           </label>
         </div>
+        {searching && !detail && (
+          <p role="status">
+            {t(
+              partial
+                ? "Recherche limitée aux fiches résumées. Efface le champ pour réessayer.|Searching summaries only. Clear to retry."
+                : "Recherche dans les fiches…|Searching project details…",
+            )}
+          </p>
+        )}
         <div
           role="group"
           aria-label={t("Catégories|Categories")}

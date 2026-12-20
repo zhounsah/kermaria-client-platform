@@ -177,7 +177,7 @@ if (profile.projects.some((item) => item.studio)) {
   const fs = require("node:fs");
   for (const name of fs.readdirSync(target)) {
     if (
-      /^(?:immersion(?:-(?:fr|en)\.html|\.js)|frame-(?:studio|pc|reseau|histoire|ia)-\d+(?:-\d+)?\.webp)$/.test(
+      /^(?:immersion(?:-(?:fr|en)\.html|\.js)|frame-(?:studio|pc|reseau|histoire|ia|boutique(?:-en)?)-\d+(?:-\d+)?\.webp)$/.test(
         name,
       )
     )

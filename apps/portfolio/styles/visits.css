@@ -29,7 +29,7 @@
   }
   .visit-grid {
     display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 15px;
   }
   .visit-card {
@@ -55,13 +55,11 @@
     color: #fff;
     box-shadow: inset 0 0 0 2px #8eb6ff;
   }
-  .visit-studio {
-    grid-row: span 2;
-    --halo: #1d565b;
-    justify-content: center;
+  .visit-boutique {
+    --halo: #644138;
   }
-  .visit-studio img {
-    flex: 1;
+  .visit-studio {
+    --halo: #1d565b;
   }
   .visit-ia {
     --halo: #283777;
@@ -76,9 +74,6 @@
     object-fit: contain;
     filter: drop-shadow(0 13px 10px #050b1899);
   }
-  .visit-card.visit-studio img {
-    max-height: none;
-  }
   .visit-card div {
     margin-top: 16px;
     display: grid;
@@ -89,9 +84,6 @@
     letter-spacing: -0.04em;
     line-height: 1.07;
     text-wrap: balance;
-  }
-  .visit-studio b {
-    font-size: clamp(26px, 3vw, 54px);
   }
   .tour-badge {
     display: flex;
@@ -148,16 +140,6 @@
   @media (max-width: 980px) {
     .visit-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .visit-studio {
-      grid-row: auto;
-      grid-column: span 2;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-    }
-    .visit-card.visit-studio img {
-      max-height: 270px;
     }
   }
   @media (max-width: 580px) {

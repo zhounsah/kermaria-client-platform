@@ -49,10 +49,28 @@ try {
       }
     }
   }
-  console.log(
-    Object.keys(stills).length,
-    "procedural posters for the five scenes",
+  await page.goto(host.url + "/bundle/immersion-en.html#boutique");
+  await page.locator('body[data-ready="3d"]').waitFor();
+  await page.addStyleTag({
+    content:
+      ".stage{position:fixed;inset:0!important;margin:0!important;width:1248px!important;height:800px!important}",
+  });
+  await page.waitForFunction(
+    () => document.querySelector("canvas").width === 1248,
   );
+  const english = page.locator("#stops button");
+  for (let n = 0; n < (await english.count()); n++) {
+    const src = await english.nth(n).evaluate((el) => {
+      el.click();
+      return document.querySelector("canvas").toDataURL("image/webp", 0.9);
+    });
+    const id = "boutique-en-" + n;
+    const buffer = Buffer.from(src.split(",")[1], "base64");
+    if (buffer.length < 1900) throw Error("Empty shop frame");
+    stills[id] = src;
+    writeFileSync("public/bundle/frame-" + id + ".webp", buffer);
+  }
+  console.log(Object.keys(stills).length, "procedural posters for the tours");
   const folder = "artifacts/immersions";
   mkdirSync(folder, { recursive: true });
   const player = readFileSync("public/bundle/immersion.js", "utf8").replace(
@@ -77,7 +95,13 @@ try {
         /<script type="application\/json" id="data">(.*?)<\/script>/s,
         (_, json) => {
           const data = JSON.parse(json);
-          data.stills = stills;
+          data.stills = Object.fromEntries(
+            Object.entries(stills).filter(
+              ([id]) =>
+                !id.startsWith("boutique-") ||
+                id.startsWith("boutique-en-") === (lang === "en"),
+            ),
+          );
           data.source =
             (process.env.PORTFOLIO_BASE ?? "/portfolio-v2")
               ? "https://dev.zachary-it.fr/portfolio-v2/"

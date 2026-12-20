@@ -47,7 +47,7 @@ function Story({ p, en }: { p: Profile; en: boolean }) {
           )}
           {p.projects.some((x) => x.studio) && (
             <a className="discover migration-guide" href="#immersions">
-              {t("Parcourir les cinq visites 3D ↓|Browse all five 3D tours ↓")}
+              {t("Parcourir les six visites 3D ↓|Browse all six 3D tours ↓")}
             </a>
           )}
           <a className="discover" href="#tour">

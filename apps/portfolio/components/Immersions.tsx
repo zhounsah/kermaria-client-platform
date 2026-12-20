@@ -1,12 +1,25 @@
 import { base, tr } from "../lib/model";
 const visits = [
+  [
+    "boutique",
+    "Dans les coulisses d’une boutique|Behind the shop counter",
+    "00:54",
+  ],
   ["studio", "À l’intérieur du studio|Inside the studio", "00:42"],
   ["pc", "Le PC de production|The production PC", "00:55"],
   ["histoire", "Du Lenovo au PowerEdge|From Lenovo to PowerEdge", "00:42"],
   ["reseau", "Les coulisses de HOME.BZH|Inside HOME.BZH", "00:54"],
   ["ia", "Une question à Kermaria AI|Ask Kermaria AI", "00:36"],
 ];
-export function Immersions({ en, project }: { en: boolean; project?: string }) {
+export function Immersions({
+  en,
+  project,
+  store,
+}: {
+  en: boolean;
+  project?: string;
+  store?: boolean;
+}) {
   const t = tr(en);
   const url = base + "/bundle/immersion-" + (en ? "en" : "fr") + ".html#";
   if (project) {
@@ -19,7 +32,7 @@ export function Immersions({ en, project }: { en: boolean; project?: string }) {
       reseau: ["reseau"],
       observabilite: ["reseau"],
     };
-    const ids = scenes[project];
+    const ids = store ? ["boutique"] : scenes[project];
     return ids ? (
       <div className="visit-links">
         {visits
@@ -49,7 +62,7 @@ export function Immersions({ en, project }: { en: boolean; project?: string }) {
                 base +
                 "/bundle/frame-" +
                 id +
-                "-" +
+                (en && id === "boutique" ? "-en-" : "-") +
                 (id === "histoire" ? 6 : id === "pc" ? 9 : 0) +
                 ".webp"
               }

@@ -989,3 +989,23 @@ nav a:focus-visible,
     min-height: 270px;
   }
 }
+
+#incident:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  background: #172843;
+  color: #ffb681;
+  border: 1px solid #ae724c;
+  padding: 8px 16px;
+  border-radius: 24px;
+  margin-top: 12px;
+  font-weight: 650;
+}
+#incident:hover {
+  background: #40251c;
+  color: white;
+}
+body[data-scene="boutique"] .stage {
+  background: radial-gradient(ellipse at 42% 42%, #23415b88, transparent 70%);
+}

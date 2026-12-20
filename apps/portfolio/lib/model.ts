@@ -27,7 +27,7 @@ export type Project = {
   relatedCase?: string;
   topics?: string[];
   keywords?: string[];
-  searchText?: string;
+  storeTour?: boolean;
   studio?: {
     intel: number;
     amd: number;
@@ -118,6 +118,7 @@ export type Resume = {
   cases: [string, string][];
 };
 export type Profile = {
+  hasDossier?: boolean;
   resume?: Resume;
   articles?: ArticlePreview[];
   enterprise?: {

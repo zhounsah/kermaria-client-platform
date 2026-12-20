@@ -23,6 +23,10 @@ export function makeIndex(profile, target) {
         "visites immersives|immersive tours",
       ]);
       for (const [scene, title] of [
+        [
+          "boutique",
+          "En boutique · Caisse et secours 3D|In store · Till and fallback in 3D",
+        ],
         ["studio", "Studio radio en 3D|Radio studio in 3D"],
         ["pc", "Montage PC en 3D|PC assembly in 3D"],
         ["reseau", "Visite de HOME.BZH|HOME.BZH in 3D"],
@@ -32,7 +36,16 @@ export function makeIndex(profile, target) {
         add(
           "Immersion 3D",
           title,
-          ["3D", scene],
+          [
+            "3D",
+            scene,
+            ...(scene === "boutique"
+              ? [
+                  profile.projects.find((p) => p.storeTour)?.category || "",
+                  "KerAwen RDS",
+                ]
+              : []),
+          ],
           "bundle/immersion-" + lang + ".html#" + scene,
         );
     }

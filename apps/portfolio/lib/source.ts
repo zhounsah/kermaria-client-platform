@@ -8,22 +8,12 @@ export const source = () =>
 
 export function homeSource() {
   const p = source();
-  const terms = new Map<string, Set<string>>();
-  for (const lang of ["fr", "en"]) {
-    const index: { path: string; terms: string }[] = JSON.parse(
-      readFileSync("public/bundle/search-" + lang + ".json", "utf8"),
-    );
-    for (const entry of index) {
-      if (!entry.path.startsWith(lang + "/")) continue;
-      const id = entry.path.slice(3, -5);
-      const words = terms.get(id) ?? new Set<string>();
-      for (const word of entry.terms.toLowerCase().split(/\s+/))
-        words.add(word);
-      terms.set(id, words);
-    }
-  }
+  // Only the link to the dossier is rendered on the landing page.
+  const { e5, resume, ...home } = p;
   return {
-    ...p,
+    ...home,
+    hasDossier: !!e5,
+    ...(resume ? { cvIntro: p.cvIntro || resume.about } : {}),
     ...(p.articles
       ? {
           articles: p.articles.map(({ id, track, date, title, intro }) => ({
@@ -56,7 +46,7 @@ export function homeSource() {
         ...(context ? { context } : {}),
         ...(keywords ? { keywords } : {}),
         ...(topics ? { topics } : {}),
-        searchText: [...(terms.get(id) || [])].join(" "),
+
         ...(studio ? { studio } : {}),
         lead,
         role,

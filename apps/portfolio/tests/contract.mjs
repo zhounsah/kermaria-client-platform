@@ -30,6 +30,18 @@ for (const [i, s] of html.entries()) {
   const en = /^(en($|\/)|resume$)/.test(pages[i]);
   assert.ok(s.includes('<html lang="' + (en ? "en" : "fr") + '"'), pages[i]);
   assert.ok(s.includes(prefix ? "noindex,nofollow" : "index,follow"));
+  if (i < 2) {
+    const payload = s.match(
+      /<script[^>]+id="__NEXT_DATA__"[^>]*>(.*?)<\/script>/s,
+    )?.[1];
+    assert.ok(
+      payload && Buffer.byteLength(payload) < 128 * 1024,
+      "Landing page data budget",
+    );
+    const home = JSON.parse(payload).props.pageProps.p;
+    assert.equal(home.hasDossier, Boolean(src.e5));
+    assert.ok(!home.e5 && home.projects.every((item) => !item.searchText));
+  }
   assert.ok(
     !/[a-z]+-srv-\d+\.|192\.168\.\d+\.|P:\\Pictures|SERVICE_AUTH_TOKEN/i.test(
       s,

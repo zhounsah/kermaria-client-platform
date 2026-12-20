@@ -1,10 +1,18 @@
-export const sections = ["histoire", "reseau", "studio", "pc", "ia"];
+export const sections = [
+  "histoire",
+  "reseau",
+  "studio",
+  "pc",
+  "ia",
+  "boutique",
+];
 export const names = [
   "Générations|Timeline",
   "HOME.BZH",
   "Studio RSV",
   "Montage PC|PC build",
   "Kermaria AI",
+  "Boutique|Shop",
 ];
 export function catalog(data, choice) {
   const { counts, dates, eras } = data;
@@ -296,5 +304,41 @@ export function catalog(data, choice) {
       ],
     ],
     ai[choice] || ai[0],
+    [
+      [
+        "Ouverture|Opening",
+        "Dans les coulisses d’une boutique|Behind the shop counter",
+        "Chez __STORE__, je gère les postes de quatre boutiques intégrées et j’accompagne un franchisé. Cette boutique fictive montre ce que je vérifie à l’ouverture.|I manage workstations at four __STORE__ stores and support a franchisee. This fictional store shows what I check at opening time.",
+      ],
+      [
+        "Identité|Identity",
+        "Un vendeur, un compte|One account per person",
+        "Un vendeur change de magasin. Son identité reste la même. Je vérifie son rôle et la boutique autorisée avant de lui ouvrir les applications.|A sales assistant moves to another store. Their identity stays the same. I check their role and assigned store before granting application access.",
+      ],
+      [
+        "Bureau|Desktop",
+        "Trois rôles distincts|Three separate roles",
+        "L’hôte exécute la session. Le profil conserve les réglages du vendeur et ses dossiers contiennent ses documents. Cette séparation permet de remplacer l’hôte.|The host runs the session. A profile stores the user’s preferences and folders hold their documents. Separating them makes the host replaceable.",
+      ],
+      [
+        "Caisse|Till",
+        "Ouvrir la bonne caisse|Opening the right till",
+        "J’accompagne le vendeur jusqu’à l’ouverture de KerAwen et je vérifie avec lui la caisse affichée. L’écran et le ticket sont simulés, sans transaction réelle.|I guide the operator through opening KerAwen and check the till with them. The screen and receipt are simulated. No live transaction takes place.",
+      ],
+      [
+        "Incident|Outage",
+        "Le bureau ne répond plus|The desktop is down",
+        "Si le service de caisse reste joignable, le poste équipé peut lancer KerAwen localement. J’ai testé ce parcours en machine virtuelle et sur PC. Le déploiement est progressif.|If the till service remains reachable, an equipped PC can launch KerAwen locally. I tested this on a virtual machine and a physical PC. Rollout is gradual.",
+      ],
+      [
+        "Reprise|Recovery",
+        "Retrouver sa session|Back to work",
+        "J’ai vérifié le retour du mode local au bureau distant. Ici, le remplacement de l’hôte est illustré. Une reconstruction complète avec restauration des données reste à tester.|I checked the switch from local mode back to the remote desktop. Host replacement is illustrated here. A full rebuild with data recovery still needs testing.",
+      ],
+    ].map((row) =>
+      row.map((label) =>
+        label.replace("__STORE__", data.brand || "la boutique"),
+      ),
+    ),
   ];
 }

@@ -17,7 +17,7 @@ const server = process.env.TEST_URL
 const browser = await chromium.launch({
   channel: process.env.BROWSER_CHANNEL || "msedge",
 });
-const counts = [7, 9, 7, 10, 6];
+const counts = [7, 9, 7, 10, 6, 6];
 const failures = [];
 try {
   for (const offline of [false, true])
@@ -57,7 +57,10 @@ try {
               (lang === "fr" ? "/index.html" : "/en.html") +
               "#immersions",
           );
-          assert.equal(await page.locator(".visit-card").count(), 5);
+          assert.equal(
+            await page.locator(".visit-card").count(),
+            sections.length,
+          );
           await page
             .locator(".visit-card img")
             .evaluateAll((images) =>
@@ -151,6 +154,23 @@ try {
             );
           }
         }
+        await page.click("#incident");
+        assert.equal(
+          await page
+            .locator("#stops button")
+            .nth(4)
+            .getAttribute("aria-current"),
+          "true",
+        );
+        await page.click("#incident");
+        assert.equal(
+          await page
+            .locator("#stops button")
+            .nth(5)
+            .getAttribute("aria-current"),
+          "true",
+        );
+        await page.locator("nav #ia").click();
         await page.fill("#prompt", "unknown input");
         await page.click("#ask button");
         assert.ok((await page.locator("#notice").innerText()).length > 12);
@@ -257,7 +277,7 @@ try {
           offline ? "offline" : "site",
           lang,
           fallback ? "stills" : "WebGL",
-          "5 tours and 61 variants OK",
+          "6 tours and 67 variants OK",
         );
       }
   assert.deepEqual(failures, []);

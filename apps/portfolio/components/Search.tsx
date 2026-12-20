@@ -1,12 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { base, fold, tr } from "../lib/model";
-type Result = {
-  aliases?: string;
-  category: string;
-  title: string;
-  terms: string;
-  path: string;
-};
+import { loadIndex, type Result } from "../lib/search-index";
 export function Search({ en }: { en: boolean }) {
   const t = tr(en);
   const modal = useRef<HTMLDialogElement>(null);
@@ -22,23 +16,7 @@ export function Search({ en }: { en: boolean }) {
     pending.current = true;
     setError(false);
     try {
-      const response = await fetch(
-        base + "/bundle/search-" + (en ? "en" : "fr") + ".json",
-        { credentials: "omit" },
-      );
-      if (!response.ok) throw Error("Search index");
-      const items: Result[] = await response.json();
-      if (
-        !Array.isArray(items) ||
-        !items.length ||
-        items.some(
-          (x) =>
-            !/^([a-z0-9-]+\/)?[a-z0-9-]+\.html(\?bloc=E[567])?(#[a-z0-9-]+)?$/.test(
-              x.path,
-            ),
-        )
-      )
-        throw Error("Search target");
+      const items = await loadIndex(en ? "en" : "fr");
       save(items);
     } catch {
       setError(true);

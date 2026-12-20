@@ -18,12 +18,13 @@ const endTitles = [
   "Voir l’étude|See the proposal",
   "Comparer les PC|Compare builds",
   "Voir le projet|View project",
+  "Lire le cas|Read the case",
 ];
 const home = (data.source || "../") + (en ? "en" : "index") + ".html",
   project = (id) =>
     (data.source || "../") + (en ? "en" : "fr") + "/" + id + ".html";
 if (data.source) $(".brand").href = home;
-const period = [6, 6, 6, 5.5, 6],
+const period = [6, 6, 6, 5.5, 6, 9],
   modes = [
     [],
     [],
@@ -34,6 +35,7 @@ const period = [6, 6, 6, 5.5, 6],
       "Sauvegarde|Backup",
       "Accès|Access",
     ],
+    [],
   ];
 let rig = null,
   route = -1,
@@ -162,6 +164,14 @@ function center(el) {
 }
 function explain(i) {
   selected = i;
+  const trigger = $("#incident");
+  trigger.hidden = route !== 5;
+  if (!trigger.hidden)
+    trigger.textContent = t(
+      i === 4
+        ? "Rétablir le bureau|Restore desktop"
+        : "Simuler la coupure|Simulate outage",
+    );
   optionsLabel();
   const [short, title, copy, year] = steps[i].map((v) => t(v));
   $("#overline").textContent =
@@ -177,7 +187,12 @@ function explain(i) {
   center(buttons[i]);
   updateButtons();
   if (!rig) {
-    const key = sections[route] + "-" + i + (choice ? "-" + choice : "");
+    const key =
+      sections[route] +
+      (en && route === 5 ? "-en" : "") +
+      "-" +
+      i +
+      (choice ? "-" + choice : "");
     $("#still").src = data.stills?.[key] || "./frame-" + key + ".webp";
   }
 }
@@ -299,6 +314,7 @@ function jump(i) {
   }
   draw();
 }
+$("#incident").onclick = () => jump(selected === 4 ? 5 : 4);
 function menu() {
   const deck = $("#stops");
   deck.replaceChildren();
@@ -388,6 +404,7 @@ function open() {
     project("studio-rsv"),
     project("studio-rsv"),
     project("kermaria-ai"),
+    data.shop ? project(data.shop) : home + "#projects",
   ][route];
   $("#case").href = link;
   $("#case").textContent = t(endTitles[route]) + " ↗";
@@ -553,7 +570,7 @@ $("#switcher").onchange = (e) => {
 addEventListener("hashchange", open);
 new ResizeObserver(resize).observe(surface);
 try {
-  rig = engine(canvas, data.counts);
+  rig = engine(canvas, data.counts, data.brand);
 } catch {
   fallback();
 }

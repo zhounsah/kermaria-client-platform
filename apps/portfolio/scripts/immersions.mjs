@@ -37,7 +37,7 @@ function shell(en, content, css) {
  <div class="text">
  <div class="kicker"><i></i><span id="overline"></span></div>
  <div aria-live="polite" aria-atomic="true"><h1 id="title">${title}</h1><p id="description"></p></div>
- <div id="options"></div><small id="budget" hidden></small>
+ <div id="options"></div><button id="incident" hidden></button><small id="budget" hidden></small>
  <form autocomplete="off" hidden id="ask"><label for="prompt">${tr("Question locale · aucun envoi|Local question · never sent")}</label><div><input id="prompt" autocomplete="off" maxlength="160" placeholder="${tr("Ex. Combien de VM ?|E.g. How many VMs?")}"><button type="submit" aria-label="${tr("Illustrer la demande|Illustrate question")}">→</button></div><p role="status" id="notice"></p></form>
  <div class="actions"><button id="action"></button><a id="case" href="../${home}.html#story"></a></div>
  </div>
@@ -48,7 +48,10 @@ function shell(en, content, css) {
  </main><audio preload="none" src="../render/score.mp3"></audio><script type="application/json" id="data">${JSON.stringify({ ...content, icons }).replaceAll("<", "\\u003c")}</script><script type="module" src="./immersion.js"></script></body></html>`;
 }
 export async function makeTours(p, folder) {
+  const store = p.projects.find((item) => item.storeTour && item.walkthrough);
   const content = {
+    brand: store?.category,
+    shop: store?.id,
     counts: p.production,
     dates: p.date,
     eras: p.milestones,

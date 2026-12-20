@@ -66,7 +66,10 @@ export const getStaticProps: GetStaticProps<Props | ReadingProps> = ({
       next: { id, title },
       siblings: projects[index].series
         ? projects
-            .filter((entry, i) => i !== index && entry.series === projects[index].series)
+            .filter(
+              (entry, i) =>
+                i !== index && entry.series === projects[index].series,
+            )
             .map(({ id, title }) => ({ id, title }))
         : [],
       index,
@@ -116,7 +119,9 @@ export default function Detail(props: Props | ReadingProps) {
                 <span>{t(context.status)}</span>
               </div>
             )}
-            {props.immersive && <Immersions en={en} project={item.id} />}
+            {props.immersive && (
+              <Immersions en={en} project={item.id} store={item.storeTour} />
+            )}
           </div>
           <Cover item={item} index={index} />
         </div>
