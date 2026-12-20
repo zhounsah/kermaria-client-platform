@@ -30,6 +30,21 @@ try {
     );
   for (const lang of ["fr", "en"]) {
     const home = url + (lang === "fr" ? "/index.html" : "/en.html");
+    for (const entry of profile.experiences || []) {
+      if (!entry.project) continue;
+      await p.goto(home + "#experience");
+      await p.locator('#experience a[href$="/' + entry.project + '.html"]').first().click();
+      assert.equal(p.url(), url + "/" + lang + "/" + entry.project + ".html");
+      const source = profile.projects.find((item) => item.id === entry.project);
+      if (!source.series) continue;
+      const others = profile.projects.filter(
+        (item) => item.series === source.series && item.id !== source.id,
+      );
+      assert.deepEqual(
+        await p.locator("nav.case-related a").evaluateAll((links) => links.map((a) => a.href)),
+        others.map((item) => url + "/" + lang + "/" + item.id + ".html"),
+      );
+    }
     await p.goto(home);
     for (const key of ["E6", "E7"]) {
       await p.click("#find");

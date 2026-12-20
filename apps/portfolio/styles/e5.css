@@ -505,6 +505,9 @@ article:target h2 {
   td {
     padding: 4px 3px;
   }
+  #summary:has(tbody tr:nth-child(14)) :is(th, td) {
+    padding-block: 2px;
+  }
   .proof li > span {
     display: inline;
   }

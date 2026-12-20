@@ -199,6 +199,11 @@ export function Journey({
                   <div>
                     <p>{t(e.summary)}</p>
                     <p>{t(e.note)}</p>
+                    {e.project && (
+                      <a href={link(en, e.project)}>
+                        {t("Voir la réalisation|View project")} ↗
+                      </a>
+                    )}
                     {e.url && e.label && <a href={e.url}>{t(e.label)} ↗</a>}
                   </div>
                   <i aria-hidden="true">{String(i + 1).padStart(2, "0")}</i>

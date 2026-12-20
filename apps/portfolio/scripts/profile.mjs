@@ -79,6 +79,10 @@ export function inspectProfile(profile) {
   const pages = profile.projects.map((p) => p.id);
   if (!pages.length || pages.length !== new Set(pages).size)
     throw Error("Duplicate or empty project collection");
+  for (const experience of profile.experiences || []) {
+    if (experience.project && !pages.includes(experience.project))
+      throw Error("Unknown experience project");
+  }
   const chapters = [
     "story",
     "projects",

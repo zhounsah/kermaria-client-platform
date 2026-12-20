@@ -1,4 +1,5 @@
 export type Practice =
+  | "familial"
   | "association"
   | "personnel"
   | "tp"
@@ -22,6 +23,7 @@ export type Walkthrough = {
   steps: [string, 0 | 1 | 2 | 3, string][];
 };
 export type Project = {
+  series?: string;
   relatedCase?: string;
   topics?: string[];
   keywords?: string[];
@@ -70,6 +72,7 @@ export type Programme = {
   }[];
 };
 export type Experience = {
+  project?: string;
   cv?: string;
   period: string;
   place: string;
@@ -207,6 +210,7 @@ export function tr(en: boolean) {
 }
 
 export const practices: Record<Practice, string> = {
+  familial: "Projet familial|Family project",
   association: "Projet associatif|Community project",
   personnel: "Pratique personnelle|Personal practice",
   tp: "Travaux pratiques|Coursework",

@@ -8,6 +8,11 @@ assert.throws(() => inspectProfile(wrong), /Profile mismatch/);
 const missing = structuredClone(src);
 missing.projects[0].link = "missing-section";
 assert.throws(() => inspectProfile(missing), /Unknown case anchor/);
+if (src.experiences?.length) {
+  const unrelated = structuredClone(src);
+  unrelated.experiences[0].project = "unknown-experience-target";
+  assert.throws(() => inspectProfile(unrelated), /Unknown experience project/);
+}
 const prefix = process.env.PORTFOLIO_BASE ?? "/portfolio-v2";
 const pages = [
   "index",

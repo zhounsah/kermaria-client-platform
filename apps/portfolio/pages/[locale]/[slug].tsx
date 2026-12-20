@@ -32,6 +32,7 @@ type Props = {
   en: boolean;
   item: Project;
   next: Pick<Project, "id" | "title">;
+  siblings: Pick<Project, "id" | "title">[];
   index: number;
   immersive: boolean;
   inDossier: boolean;
@@ -63,6 +64,11 @@ export const getStaticProps: GetStaticProps<Props | ReadingProps> = ({
       en: params?.locale === "en",
       item: projects[index],
       next: { id, title },
+      siblings: projects[index].series
+        ? projects
+            .filter((entry, i) => i !== index && entry.series === projects[index].series)
+            .map(({ id, title }) => ({ id, title }))
+        : [],
       index,
       inDossier: !!e5?.cases.some((c) => c.id === projects[index].id),
       immersive: projects.some((x) => x.studio),
@@ -117,6 +123,18 @@ export default function Detail(props: Props | ReadingProps) {
         {item.studio && <Studio en={en} estimate={item.studio} />}
         <div className="case-body">
           <div className="case-menu">
+            {props.siblings.length > 0 && (
+              <nav className="case-related" aria-label={t(item.series || "")}>
+                <h2>{t(item.series || "")}</h2>
+                <div className="case-labels">
+                  {props.siblings.map((other) => (
+                    <a key={other.id} href={link(en, other.id)}>
+                      {t(other.title)} ↗
+                    </a>
+                  ))}
+                </div>
+              </nav>
+            )}
             {item.relatedCase && (
               <div className="case-related">
                 <h2>{t("À découvrir aussi|Related project")}</h2>
