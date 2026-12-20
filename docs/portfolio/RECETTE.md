@@ -1,4 +1,20 @@
-# Recette du portfolio 2.0.0-rc.20 · 17 décembre 2026
+# Recette du portfolio 2.0.0-rc.21 · 20 décembre 2026
+
+Branche `codex/portfolio-v2-rc`, révision applicative `acdd4f8`. [Accueil DEV](https://dev.zachary-it.fr/portfolio-v2/index.html) et [synthèse E5](https://dev.zachary-it.fr/portfolio-v2/bundle/e5-fr.html). La RC20 reste la dernière livraison de production.
+
+| Élément | Valeur |
+|---|---|
+| Livraison DEV | `portfolio-acdd4f8-20261220114533` |
+| SHA-256 du paquet DEV | `a430b41e466bc5fdbb7180298d8ac12ce424f459ced012e93f3da0e43120e8bb` |
+| Point de retour | `portfolio-fd3e121-20261217150652` |
+
+- Export du profil privé, 320 fichiers comparés à la livraison HTTPS, 66 pages de contenu, 2 000 liens et ancres, deux langues, huit largeurs. Aucun écart hors portfolio, cache et archive par rapport au déploiement DEV précédent. Build commercial DEV préservé.
+- Typage et lint en local. Les deux versions du PDF E5 comportent 20 pages chacune. Les renvois aux pièces et les 66 PDF générés ont été vérifiés. Les 15 réalisations proposent 29 rapprochements avec 21 sous-compétences distinctes.
+- Ouverture des dossiers depuis le parcours dans les deux langues. Test de la clé en mode hors connexion sur la page jury, avec refus d’une mauvaise clé, accès ciblé, douze extraits et reverrouillage. Les preuves et le registre de vérification restent hors dépôt.
+- Contrôles automatisés d’accessibilité sur 21 écrans et 3D sur trois moteurs. Firefox signale une émulation de thème non reproduite en français. Avertissement de taille Next.js sur les deux accueils (176 Ko). Les essais physiques et la relecture restent ouverts.
+- Les rapprochements proposés reposent selon le cas sur une procédure, un suivi de tâches, un compte rendu ou une déclaration du candidat. Une tâche cochée ne suffit pas à démontrer le rétablissement du service.
+
+# Historique du portfolio 2.0.0-rc.20 · 17 décembre 2026
 
 Branche `codex/portfolio-v2-rc`, révisions `66686e5` et `fd3e121`. [Accueil DEV](https://dev.zachary-it.fr/portfolio-v2/index.html#formation) et [synthèse E5](https://dev.zachary-it.fr/portfolio-v2/bundle/e5-fr.html).
 
