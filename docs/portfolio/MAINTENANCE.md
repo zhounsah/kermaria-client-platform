@@ -88,6 +88,9 @@ Le profil avec étude de studio active la galerie et les visites. Les cartes son
 | `#studio` | Maquette du studio | 7 | 42 s |
 | `#pc` | Montage et choix de plateforme | 10 | 55 s |
 | `#ia` | Parcours d’une question de démonstration | 6 | 36 s |
+| `#boutique` | Ouverture, identité, bureau, caisse, secours et retour | 6 | 54 s |
+
+Le champ facultatif `storeTour` relie les fiches au parcours boutique. La première fiche ainsi marquée possédant un scénario interactif fournit le nom public et le lien de retour. Les vues de repli du magasin sont calculées dans chaque langue. Les liens externes au fichier autonome nécessitent Internet. Ne pas déduire une restauration effective de la démonstration.
 
 Les URL sont de la forme `bundle/immersion-fr.html#studio` ou `bundle/immersion-en.html#studio`. Les fichiers de scène sont dans `immersion/`. Le catalogue concerne les libellés, le lecteur pilote le temps et la caméra, et le moteur instancie les modèles. Pour changer le parcours, synchroniser les positions de caméra, le catalogue, les durées des cartes, les repères et les contrôles correspondants dans `tests/immersion.mjs`. Vérifier en particulier la lisibilité des écrans et le positionnement des annotations sur les composants lors des rotations.
 

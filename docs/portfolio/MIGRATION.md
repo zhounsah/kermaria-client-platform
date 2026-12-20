@@ -1,4 +1,22 @@
-# Migration à préparer séparément
+# Publication du portfolio personnel
+
+## Mise à jour du 20 décembre 2026
+
+La RC22 remplace la RC20 sur le domaine personnel. Le changement de configuration se limite à la racine statique et à son commentaire. Le répertoire précédent est conservé. Le dossier privé de sauvegarde du lot contient les configurations avant et après ainsi que le script de retour contrôlant leurs empreintes. Vérifier la [recette](RECETTE.md) avant toute bascule.
+
+## Première publication du 17 décembre 2026
+
+La version `2.0.0-rc.20` est publiée sur [zacharyhounsa.ovh](https://zacharyhounsa.ovh/). L’export issu du code `fd3e121` est servi depuis un répertoire statique dédié du frontal Nginx existant. Le déploiement commercial reste indépendant. Le préfixe `/portfolio-v2` est réservé à DEV. La publication ne change ni DNS, ni certificat, ni service WEBPORTAL, ni API, ni base.
+
+- Régénérer à la racine avec le profil réel hors dépôt et `PORTFOLIO_BASE` vide. Vérifier le sitemap, les langues, le CV, le dossier E5 et les pièces chiffrées. Le profil de démonstration et la clé sont exclus de la livraison.
+- L’ancien sous-domaine portfolio est résolu en interne seulement à la date du contrôle. Dans la copie du profil destinée à la production, remplacer son origine par l’apex pour les deux démonstrations NSI et le conducteur PDF. Après compilation, copier depuis `apps/webportal/public/portfolio` le conducteur et les fichiers HTML, CSS et JS de ces deux démos aux mêmes chemins relatifs. Corriger leur URL canonique et le retour vers `/fr/nsi.html`. Vérifier les liens externes au travers du DNS public.
+- Le serveur HTTPS sert uniquement l’export. Les requêtes HTTP et www sont redirigées en 301 vers HTTPS à l’apex. Les anciens liens internes du sous-domaine sont redirigés vers les fiches et les sections. Les validations ACME sont conservées. Les ressources annexes sous `/bundle/` restent accessibles par lien avec un en-tête noindex. Seuls les extraits jury sont chiffrés.
+- Recette du lot `zhh-fd3e121-202612171551`, archive SHA-256 `f64045db97641acccafa20af32b8f7cdbdab2b32da677900065cdbd9389d120a`. Les 292 fichiers ont été comparés octet par octet sur les adresses publiques de Cloudflare. Tests mobiles simulés, deux langues, huit largeurs et trois moteurs. Pour vérifier les ancres de la page française, associer la destination canonique `/` au fichier `index.html` dans le contrôle de routes.
+- Pour revenir en arrière, relire les deux configurations sauvegardées dans le répertoire de sauvegarde du lot sur le frontal, vérifier les empreintes des configurations actives, restaurer uniquement les changements de ce lot et tester Nginx avant de recharger. La procédure privée refuse toute divergence ultérieure. Contrôler ensuite les domaines personnels et commerciaux. Les 301 déjà en cache peuvent persister.
+
+## Plan initial archivé
+
+Les étapes ci-dessous décrivent la simulation antérieure. La copie de la release WEBPORTAL et le proxy de son préfixe technique n’ont pas été utilisés en production.
 
 ## Situation de départ
 

@@ -1,4 +1,19 @@
-# Recette du portfolio 2.0.0-rc.21 · 20 décembre 2026
+# Recette du portfolio 2.0.0-rc.22 · 20 décembre 2026
+
+Branche `codex/portfolio-v2-rc`, révision applicative `837e0bc`. [Visite publiée](https://zacharyhounsa.ovh/bundle/immersion-fr.html#boutique) et [version DEV](https://dev.zachary-it.fr/portfolio-v2/bundle/immersion-fr.html#boutique).
+
+| Périmètre | Version active | Retour | SHA-256 de l’archive |
+|---|---|---|---|
+| DEV | `portfolio-837e0bc-20261220122308` | `portfolio-acdd4f8-20261220114533` | `f9471faf0bfb46029d67e3a1aee34a8c48416a2dc39ffcf83d52a41cd4d7a0fa` |
+| Domaine personnel | `zhh-837e0bc-20261220` | `zhh-fd3e121-202612171551` | `466f3630701269ce07afecebd9bbce8fbe8d2ee267e5c7eef6c1791ff2822d6c` |
+
+- Deux exports indépendants. 332 fichiers identiques en DEV, 340 vérifiés via les adresses publiques de Cloudflare. 66 pages, 2 016 liens et ancres en DEV et 2 026 en production. Le fichier index.html est redirigé vers la racine en production. Le site commercial conserve sa version. Le frontal et le portail avaient redémarré pendant la préparation de la publication. Le contrôle final des domaines est positif.
+- Les données Next.js embarquées dans l’accueil français passent de 176 194 à 73 780 octets. L’index détaillé arrive à la première recherche. Le test de contrat vérifie un maximum de 128 Kio et l’absence du dossier E5 dans les données initiales.
+- Tests locaux et DEV sur six visites bilingues, navigation par étapes, coupure, reprise, mode hors ligne, WebGL et vues de repli. Essai sur l’URL publique dans les deux langues. Huit largeurs d’écran, trois moteurs en DEV et contrôle automatisé de 21 écrans. Firefox a rapporté le thème clair au lieu de l’émulation sur un test. Les essais physiques et la validation pédagogique restent distincts.
+- Les 66 PDF générés ont été vérifiés. Dossiers E5 de 20 pages, 15 fiches et 30 renvois dans chaque langue. Les douze extraits sont protégés par la clé conservée hors de l’export. Les relevés individuels et l’export brut du moteur de recherche restent privés.
+- Plan de site soumis pour le domaine personnel. XML de 66 URL uniques, disponible en HTTPS. Les tests directs de Google accèdent au plan et à la page d’accueil. Le rapport Sitemaps demande un nouveau contrôle après traitement. La migration historique n’a pas été modifiée.
+
+# Historique du portfolio 2.0.0-rc.21 · 20 décembre 2026
 
 Branche `codex/portfolio-v2-rc`, révision applicative `acdd4f8`. [Accueil DEV](https://dev.zachary-it.fr/portfolio-v2/index.html) et [synthèse E5](https://dev.zachary-it.fr/portfolio-v2/bundle/e5-fr.html). La RC20 reste la dernière livraison de production.
 

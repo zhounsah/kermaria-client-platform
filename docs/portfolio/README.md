@@ -2,9 +2,9 @@
 
 ## Périmètre
 
-Le portfolio vit dans `apps/portfolio` dans le même dépôt que WEBPORTAL. Il utilise sa propre version, son verrou npm et une génération statique Next.js Pages Router. L’application hôte ne récupère que le dossier exporté. Les versions, les dépendances et les parcours métier du portail commercial restent indépendants. Aucun nouvel hôte, service, compte, chemin d’API ou accès aux systèmes internes. Le navigateur lit uniquement les ressources statiques du WebPortal. Les chiffres sont des observations datées.
+Le portfolio vit dans `apps/portfolio` dans le même dépôt que WEBPORTAL. Il utilise sa propre version, son verrou npm et une génération statique Next.js Pages Router. L’application hôte ne récupère que le dossier exporté. Les versions, les dépendances et les parcours métier du portail commercial restent indépendants. Aucun nouvel hôte, service, compte, chemin d’API ou accès aux systèmes internes. Les ressources statiques sont servies par le WebPortal en DEV et par le frontal Nginx sur le domaine personnel en production. Les chiffres sont des observations datées.
 
-La branche Git garde le rendu, la visite Three.js, ses mouvements et sa musique, les modèles TypeScript, les procédures, les tests et un exemple fictif. Le dépôt étant public, le contenu nominatif reste un lot externe. Pour distinguer les fonctionnalités livrées des décisions restantes, consulter le [suivi](SUIVI.md). Pour éditer le profil, lire [la fiche de maintenance](MAINTENANCE.md). Pour l’instantané et la procédure de retour arrière, lire [la recette](RECETTE.md). Pour le changement de domaine, lire [la préparation](MIGRATION.md).
+La branche Git garde le rendu, la visite Three.js, ses mouvements et sa musique, les modèles TypeScript, les procédures, les tests et un exemple fictif. Le dépôt étant public, le contenu nominatif reste un lot externe. Pour distinguer les fonctionnalités livrées des décisions restantes, consulter le [suivi](SUIVI.md). Pour éditer le profil, lire [la fiche de maintenance](MAINTENANCE.md). Pour l’instantané et la procédure de retour arrière, lire [la recette](RECETTE.md). Pour la publication sur le domaine personnel, lire [la procédure](MIGRATION.md).
 
 ## Construction
 
