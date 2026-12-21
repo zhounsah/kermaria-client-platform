@@ -1,4 +1,5 @@
 export type Practice =
+  | "apprentice"
   | "familial"
   | "association"
   | "personnel"
@@ -39,6 +40,7 @@ export type Project = {
     visual: string;
     when: string;
     mode: Practice;
+    participation?: string;
     units: string[];
     status: string;
   };
@@ -132,9 +134,12 @@ export type Profile = {
     groups: [string, string[]][];
     cases: {
       id: string;
-      start: string;
-      end: string;
+      start?: string;
+      end?: string;
       basis: string;
+      workplaceYear?: 1 | 2;
+      pending?: string;
+      periodLabel?: string;
       jury?: boolean;
       setting: string;
       org: string;
@@ -211,6 +216,7 @@ export function tr(en: boolean) {
 }
 
 export const practices: Record<Practice, string> = {
+  apprentice: "Alternance|Apprenticeship",
   familial: "Projet familial|Family project",
   association: "Projet associatif|Community project",
   personnel: "Pratique personnelle|Personal practice",
@@ -219,7 +225,8 @@ export const practices: Record<Practice, string> = {
   collectif: "Travail collectif|Teamwork",
   ia: "Pilotage avec agents IA|AI-assisted delivery",
 };
-export const practice = (p: Project) => practices[p.context?.mode ?? "tp"];
+export const practice = (p: Project) =>
+  p.context?.participation || practices[p.context?.mode ?? "tp"];
 export const keyFor = (s: string) => s.split("|")[0];
 export const fold = (s: string) =>
   s

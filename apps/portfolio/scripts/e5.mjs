@@ -14,7 +14,11 @@ function renderDossier(p, en, css, jury) {
       .replaceAll('"', "&quot;");
   const t = (v) => escape(tr(v));
   const period = (c) =>
-    en ? c.start + " – " + c.end : "Du " + c.start + " au " + c.end;
+    c.periodLabel
+      ? t(c.periodLabel)
+      : en
+        ? c.start + " – " + c.end
+        : "Du " + c.start + " au " + c.end;
   if (
     groups.length !== 6 ||
     groups.some(([, items], i) => items.length !== [6, 3, 3, 3, 3, 4][i]) ||
@@ -35,12 +39,12 @@ function renderDossier(p, en, css, jury) {
     if (
       !item?.study ||
       !/^[a-z0-9-]+$/.test(c.id) ||
-      !c.start ||
-      !c.end ||
+      (!c.periodLabel?.trim() && (!c.start || !c.end)) ||
       c.proofs.length !== c.productions.length ||
       (c.subject && !["watch", "future"].includes(c.subject.anchor)) ||
       !item.context?.units.includes("E5") ||
-      !c.matches.length ||
+      (c.workplaceYear !== undefined && ![1, 2].includes(c.workplaceYear)) ||
+      (c.matches.length ? c.pending !== undefined : !c.pending?.trim()) ||
       !c.productions.length
     )
       throw Error("E5 case");
@@ -78,13 +82,25 @@ function renderDossier(p, en, css, jury) {
     )
     .join("");
   const nav = `<header><nav><a href="#summary">ZHH / E5</a><a href="../${en ? "en" : "index"}.html#formation">${t("Portfolio")}</a><a id="language" href="e5-${en ? "fr" : "en"}.html" hreflang="${en ? "fr" : "en"}">${en ? "FR" : "EN"}</a><a href="e5-${en ? "en" : "fr"}.pdf" download>PDF ↓</a></nav></header>`;
+  const cohortNames = [
+    "Formation et autres projets|Training and other projects",
+    "Entreprise · première année|Workplace · year one",
+    "Entreprise · deuxième année|Workplace · year two",
+  ];
+  const tables = cohortNames
+    .map((name, year) => {
+      const items = entries.filter((c) => (c.workplaceYear ?? 0) === year);
+      if (!items.length) return "";
+      return ` <table data-year="${year}"><caption>${t(name)}</caption><thead><tr><th scope="col">${t("Réalisation et période|Project and period")}</th>${groups.map(([name], i) => `<th scope="col" aria-label="${letters[i]} · ${t(name)}">${letters[i]}</th>`).join("")}</tr></thead><tbody>${items.map((c) => `<tr><th scope="row"><a href="#${c.id}">${t(c.item.title)} ↓</a><span class="dates">${year ? "" : t(c.org) + " · "}${period(c)}</span></th>${[...letters].map((k) => (c.matches.some(([code]) => code.startsWith(k)) ? `<td class="marked" aria-label="${t("Proposée|Proposed")}">✓</td>` : "<td>–</td>")).join("")}</tr>`).join("")}</tbody></table>`;
+    })
+    .join("");
   const summary = `<section class="page" id="summary"><div class="tag">${t(p.name)} · ${t(p.training.school)} · ${t(p.training.course)} · ${t(p.training.cohort)}</div><h1>${heading}</h1>
- <p>${t("Travaux du BTS, expériences antérieures, projets personnels et familiaux, activité indépendante. Chaque fiche distingue les actions réalisées, leurs résultats et les traces disponibles.|Coursework, earlier experience, personal and family projects, and self-employment. Each record links actions, results and supporting material.")}</p>
+ <p>${t("Chaque fiche précise mon rôle, les résultats observés et les limites des vérifications.|Each record describes my role, observed results and the limits of the checks.")}</p>
  <div class="progress"><div><b>${entries.length}</b> ${t("réalisations documentées|documented projects")}</div>${jury ? '<a class="jury" href="jury.html">' + t("Espace jury|Jury area") + " ↗</a>" : ""}</div><div class="legend">${list}</div>
- <table aria-label="${t("Synthèse des compétences|Competency overview")}"><thead><tr><th scope="col">${t("Réalisation et période|Project and period")}</th>${groups.map(([name], i) => `<th scope="col" aria-label="${letters[i]} · ${t(name)}">${letters[i]}</th>`).join("")}</tr></thead><tbody>${entries.map((c) => `<tr><th scope="row"><a href="#${c.id}">${t(c.item.title)} ↓</a><span class="dates">${t(c.org)} · ${period(c)}</span></th>${[...letters].map((k) => (c.matches.some(([code]) => code.startsWith(k)) ? `<td class="marked" aria-label="${t("Proposée|Proposed")}">✓</td>` : "<td>–</td>")).join("")}</tr>`).join("")}</tbody></table>
- <p>${t("Les périodes correspondent aux dates des productions ou des relevés. Elles ne mesurent pas la durée de travail.|Dates come from the supporting files or observations and do not measure working time.")}</p><p>${t("Les lettres reprennent les colonnes de l’annexe 6. Une coche indique une correspondance proposée, à faire valider. Un tiret signifie que cette fiche ne documente pas la compétence.|Letters follow the columns in Annex 6. A check mark is a proposed match, subject to review. A dash means the record does not document that competency.")}</p>
- <div class="note"><p><b>${t("Entreprise · première année|Workplace · year one")}</b> — ${t("Je documente mes missions en alternance. Je retiendrai une intervention dès que je disposerai de dates et d’une pièce que je peux communiquer.|I keep a record of my apprenticeship. I will include an assignment once I have dates and evidence I can share.")}</p>
- <p><b>${t("Entreprise · deuxième année|Workplace · year two")}</b> — ${t("2027–2028, à venir.|2027–2028, upcoming.")}</p>
+ ${tables}
+ <p>${t("Les périodes situent les travaux sans mesurer le temps passé.|Dates indicate when the work took place, not time spent.")}</p><p>${t("Colonnes de l’annexe 6. Les coches indiquent les rapprochements proposés. Un tiret signifie qu’aucun lien n’est retenu.|Annex 6 columns. A tick marks a proposed match. A dash means no match is claimed.")}</p>
+ <div class="note">
+ ${[1, 2].map((year) => (entries.some((c) => c.workplaceYear === year) ? "" : `<p><b>${t(cohortNames[year])}</b> — ${t("Aucune fiche pour le moment.|No records yet.")}</p>`)).join("")}
  <p>${t("Document de travail fondé sur le modèle de la session 2026. La version applicable à ma promotion reste à confirmer.|Working draft based on the 2026 template. My cohort’s version is yet to be confirmed.")}</p></div>
  <details id="reference"><summary>${t("Consulter les 22 sous-compétences de l’annexe|View all 22 subskills")}</summary>${reference}</details></section>`;
   const sections = [
@@ -105,12 +121,14 @@ function renderDossier(p, en, css, jury) {
         `<p>${t(item.role)} ${t(item.work)}</p><p>${t(item.study.decision)}</p>`,
         `<p>${t(c.validation)}</p>`,
         `<p class="extract-hint">${t("Ouvre un intitulé pour consulter la synthèse de la pièce.|Open a title to read a summary of the supporting item.")}</p><ol class="proof">${c.productions.map((x, n) => `<li><details id="${c.id}-p${n + 1}"><summary>${t(x)}</summary><p>${t(c.proofs[n])}</p></details><span>${t(x)}</span></li>`).join("")}</ol>`,
-        c.matches
-          .map(([code, explanation, proof]) => {
-            const [main, subs] = groups[letters.indexOf(code[0])];
-            return `<div class="match"><small>${code[0]} · ${t(main)}</small><strong>${t(subs[+code[1] - 1])}</strong><p>${t(explanation)}</p><p><b>${t("Pièce|Item")} ${proof}</b> · <a href="#${c.id}-p${proof}" class="proof-link">${t(c.productions[proof - 1])}</a></p></div>`;
-          })
-          .join(""),
+        c.pending
+          ? `<p class="pending">${t(c.pending)}</p>`
+          : c.matches
+              .map(([code, explanation, proof]) => {
+                const [main, subs] = groups[letters.indexOf(code[0])];
+                return `<div class="match"><small>${code[0]} · ${t(main)}</small><strong>${t(subs[+code[1] - 1])}</strong><p>${t(explanation)}</p><p><b>${t("Pièce|Item")} ${proof}</b> · <a href="#${c.id}-p${proof}" class="proof-link">${t(c.productions[proof - 1])}</a></p></div>`;
+              })
+              .join(""),
         `<p>${t(c.review)}</p>`,
       ];
       return `<article class="page" id="${c.id}"><div class="tag">E5 / ${String(i + 1).padStart(2, "0")} · ${t(p.name)}</div><h2>${t(item.title)}</h2>

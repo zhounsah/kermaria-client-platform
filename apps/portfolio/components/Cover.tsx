@@ -9,6 +9,148 @@ export function SymbolArt({
   variant: number;
 }) {
   switch (visual) {
+    case "recovery":
+      return (
+        <g>
+          <rect
+            x="50"
+            y="52"
+            width="216"
+            height="128"
+            rx="9"
+            fill="var(--deep)"
+          />
+          <path d="M50 75h216M124 197h65m-40-17-4 17m24-17 4 17" />
+          {[65, 74, 83].map((x) => (
+            <circle key={x} cx={x} cy="64" r="2" fill="currentColor" />
+          ))}
+          <path
+            d="M105 109l33-18 33 18v37l-33 18-33-18zM105 109l33 18 33-18m-33 18v37"
+            stroke="var(--signal)"
+            strokeWidth="3"
+          />
+          <circle cx="269" cy="142" r="60" fill="var(--deep)" />
+          <path
+            d="M231 134a39 39 0 1 1 1 19m-4-36 3 18 18-4"
+            stroke="var(--signal)"
+            strokeWidth="4"
+          />
+          <path d="M269 117v25l20 9" strokeWidth="4" />
+        </g>
+      );
+    case "fleet":
+      return (
+        <g>
+          {[0, 1, 2].map((n) => (
+            <g key={n} transform={`translate(${42 + 107 * n} ${88 - 15 * n})`}>
+              <rect width="97" height="67" rx="7" fill="var(--deep)" />
+              <path d="M0 54h97M48 67v13M28 80h40" />
+              {Array.from({ length: n + 1 }, (_, j) => (
+                <rect
+                  key={j}
+                  x={19 + j * 21}
+                  y={31 - j * 10}
+                  width="12"
+                  height={12 + j * 10}
+                  stroke="none"
+                  fill="var(--signal)"
+                />
+              ))}
+            </g>
+          ))}
+          <path d="M45 191h310l-12-9m12 9-12 9" />
+          {[92, 198, 304].map((x) => (
+            <circle key={x} cx={x} cy="191" r="6" fill="var(--signal)" />
+          ))}
+        </g>
+      );
+    case "drive":
+      return (
+        <g transform="rotate(-13 200 122)">
+          <path
+            d="M61 75h250v94H61a11 11 0 0 0 0-22v-50a11 11 0 0 0 0-22z"
+            fill="var(--deep)"
+          />
+          {[0, 1, 2].map((n) => (
+            <g key={n} transform={`translate(${91 + n * 66} 94)`}>
+              <rect width="53" height="55" rx="5" stroke="var(--signal)" />
+              <path d="M10 15h30M10 23h21m-21 17h9" />
+            </g>
+          ))}
+          {steps
+            .filter((j) => j !== 8)
+            .map((j) => (
+              <path
+                key={j}
+                d={`M311 ${83 + 7 * j}h22`}
+                stroke="var(--signal)"
+                strokeWidth="4"
+              />
+            ))}
+          <path d="M78 83h211m-211 78h211" strokeDasharray="2 6" />
+        </g>
+      );
+    case "continuity":
+      return (
+        <g>
+          <rect
+            x="130"
+            y="43"
+            width="140"
+            height="66"
+            rx="10"
+            fill="var(--deep)"
+          />
+          <path d="M270 65h7v22h-7" />
+          {[0, 1, 2, 3].map((n) => (
+            <rect
+              key={n}
+              x={141 + 31 * n}
+              y="54"
+              width="24"
+              height="44"
+              rx="3"
+              fill="var(--signal)"
+              stroke="none"
+            />
+          ))}
+          <path d="M58 157h284M123 131v61m155-61v61" strokeDasharray="3 5" />
+          <path
+            d="M49 156q9-37 18 0t18 0 18 0 18 0h58l17-28-2 52 16-24h68q9-37 18 0t18 0 18 0 18 0"
+            stroke="var(--signal)"
+            strokeWidth="3.5"
+          />
+          <path d="M125 204h151" strokeWidth="3" />
+        </g>
+      );
+    case "retirement":
+      return (
+        <g>
+          {[2, 1, 0].map((n) => (
+            <g key={n} transform={`translate(${80 + n * 14} ${71 - n * 12})`}>
+              <rect width="198" height="128" rx="12" fill="var(--deep)" />
+              <path d="M12 23h173M15 12h4m6 0h4m6 0h4" />
+            </g>
+          ))}
+          {steps.slice(0, 5).map((j) => (
+            <path
+              key={j}
+              d={`M101 ${111 + j * 16}h80`}
+              strokeDasharray={j % 2 ? "8 7 3 5" : "3 5 7 4"}
+              strokeWidth="4"
+            />
+          ))}
+          <circle
+            cx="264"
+            cy="151"
+            r="47"
+            fill="var(--deep)"
+            stroke="var(--signal)"
+            strokeWidth="3"
+          />
+          <path d="M240 151h48" stroke="var(--signal)" strokeWidth="5" />
+        </g>
+      );
     case "studio":
       return (
         <g>

@@ -232,6 +232,12 @@
   position: sticky;
   top: 30px;
 }
+@media screen {
+  .case-menu nav.case-related {
+    display: block;
+    margin-bottom: 20px;
+  }
+}
 .case-menu h2 {
   margin: 0 0 17px;
   font-size: 19px;

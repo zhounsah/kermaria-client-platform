@@ -561,3 +561,39 @@ article:target h2 {
     padding-block: 4px;
   }
 }
+caption {
+  text-align: left;
+  color: var(--blue);
+  font-weight: 700;
+  font-size: 1.13em;
+  padding: 8px 0;
+}
+.pending {
+  border-left: 3px solid var(--orange);
+  padding-left: 12px;
+}
+@media print {
+  #summary:has(table[data-year="1"]) table {
+    margin: 3px 0 6px;
+  }
+  #summary:has(table[data-year="1"]) :is(th, td) {
+    padding: 3px;
+    font-size: 9pt;
+  }
+  #summary:has(table[data-year="1"]) th:first-child {
+    width: 68%;
+  }
+  #summary:has(table[data-year="1"]) th[scope="row"] a {
+    display: inline;
+  }
+  #summary:has(table[data-year="1"]) .dates {
+    display: inline;
+    font-size: 8pt;
+    white-space: nowrap;
+    margin-left: 6px;
+    line-height: 1.1;
+  }
+  #summary:has(table[data-year="1"]) caption {
+    padding: 3px 0;
+  }
+}

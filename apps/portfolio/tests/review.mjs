@@ -33,7 +33,10 @@ try {
     for (const entry of profile.experiences || []) {
       if (!entry.project) continue;
       await p.goto(home + "#experience");
-      await p.locator('#experience a[href$="/' + entry.project + '.html"]').first().click();
+      await p
+        .locator('#experience a[href$="/' + entry.project + '.html"]')
+        .first()
+        .click();
       assert.equal(p.url(), url + "/" + lang + "/" + entry.project + ".html");
       const source = profile.projects.find((item) => item.id === entry.project);
       if (!source.series) continue;
@@ -41,7 +44,9 @@ try {
         (item) => item.series === source.series && item.id !== source.id,
       );
       assert.deepEqual(
-        await p.locator("nav.case-related a").evaluateAll((links) => links.map((a) => a.href)),
+        await p
+          .locator("nav.case-related a")
+          .evaluateAll((links) => links.map((a) => a.href)),
         others.map((item) => url + "/" + lang + "/" + item.id + ".html"),
       );
     }
@@ -127,6 +132,36 @@ try {
       await p.locator("#summary table tbody tr").count(),
       profile.e5.cases.length,
     );
+    for (const year of [0, 1, 2]) {
+      const expected = profile.e5.cases.filter(
+        (c) => (c.workplaceYear ?? 0) === year,
+      );
+      const table = p.locator('#summary table[data-year="' + year + '"]');
+      assert.deepEqual(
+        await table
+          .locator("tbody a")
+          .evaluateAll((as) => as.map((a) => a.hash)),
+        expected.map((c) => "#" + c.id),
+      );
+      for (const row of expected) {
+        const article = p.locator("article#" + row.id);
+        assert.equal(
+          await article.locator(".pending").count(),
+          row.pending ? 1 : 0,
+        );
+        const cols = [...new Set(row.matches.map(([key]) => key[0]))].sort();
+        assert.deepEqual(
+          await table
+            .locator("tr")
+            .filter({ has: p.locator('a[href="#' + row.id + '"]') })
+            .locator("td.marked")
+            .evaluateAll((cells) =>
+              cells.map((c) => "CDEFGH"[c.cellIndex - 1]),
+            ),
+          cols,
+        );
+      }
+    }
     const links = await p.locator(".proof-link").count();
     assert.equal(links, profile.e5.cases.flatMap((c) => c.matches).length);
     console.log(

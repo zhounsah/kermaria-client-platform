@@ -254,6 +254,10 @@
   .cv-matrix:has(tbody tr:nth-child(23)) :is(th, td) {
     padding-block: 2pt;
   }
+  .cv-matrix:has(tbody tr:nth-child(30)) :is(th, td) {
+    padding-block: 1.25pt;
+    font-size: 8.8pt;
+  }
   .cv-matrix thead th {
     background: #1546d9;
     color: white;
