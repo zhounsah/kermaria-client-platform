@@ -109,3 +109,9 @@ Les deux pages autonomes `artifacts/immersions/immersion-fr.html` et `immersion-
 ## Relier une expérience à un dossier
 
 Dans le profil privé, le champ facultatif `project` d’une expérience contient l’identifiant d’une réalisation existante. Le mode `familial` distingue une intervention dans une entreprise familiale. Les réalisations portant le même libellé bilingue `series` se référencent entre elles. Choisir un libellé stable et distinct par dossier. Vérifier la navigation depuis l’expérience dans les deux langues, la fiche de compétences imprimée et la priorité des résultats de recherche existants. Un mot présent dans le texte d’une fiche peut être trouvé sans l’ajouter aux alias prioritaires.
+
+## Fiches en milieu professionnel
+
+Utiliser le mode `apprentice` et le champ facultatif bilingue `context.participation` pour afficher le rôle exercé. Dans `e5.cases`, le champ `workplaceYear` vaut 1 ou 2. Sans cette propriété, la réalisation reste dans la rubrique formation et autres projets. Si les dates précises ne sont pas publiables, `periodLabel` remplace `start` et `end` par une période indicative bilingue. Utiliser un tableau `matches` vide uniquement avec une justification `pending`. Laisser les coches de cette ligne vides dans l’annexe.
+
+Les résumés décrivent uniquement les observations et les résultats confirmés. Ne copier aucune pièce brute dans le profil ou dans le lot jury. La directive noindex de DEV ne constitue pas un contrôle d’accès. Conserver les lots éditoriaux DEV et public séparés tant que leurs contenus diffèrent.

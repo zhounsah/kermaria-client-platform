@@ -1,4 +1,19 @@
-# Recette du portfolio 2.0.0-rc.22 · 20 décembre 2026
+# Recette du portfolio 2.0.0-rc.23 · 21 décembre 2026
+
+Branche `codex/portfolio-v2-rc`, révision applicative `4f209fe`. [Catalogue d’alternance DEV](https://dev.zachary-it.fr/portfolio-v2/index.html?category=Alternance#projects) et [synthèse E5 DEV](https://dev.zachary-it.fr/portfolio-v2/bundle/e5-fr.html). La RC22 reste la dernière publication sur le domaine personnel.
+
+| Élément | Valeur |
+|---|---|
+| Livraison DEV | `portfolio-4f209fe-20261221112215` |
+| Point de retour DEV | `portfolio-837e0bc-20261220122308` |
+| SHA-256 du paquet DEV | `c1654b8ffa44541247dcaf157c2bba5dab7be480d2a2d7d6753b833627a23add` |
+
+- Cinq fiches bilingues de première année, avec rôle, résultat et limites de vérification. La synthèse E5 comporte 20 fiches, 37 rapprochements proposés et 22 libellés distincts. Un rattachement est en attente. L’annexe de travail reprend les cinq lignes dans la rubrique de première année.
+- Contrôles de typage, lint, compilation, contrat, renvois dans 76 PDF, navigation sur huit largeurs et contrôles automatisés sur 21 écrans. Les PDF E5 font 26 pages en français et 25 en anglais. Le nombre de pages dépend de la pagination des annexes.
+- Vérification en HTTPS des 362 ressources, des 76 pages et de 2 322 liens ou ancres. Les fiches sont accessibles depuis le parcours et le filtre. Les contrôles portent aussi sur les renvois entre fiches, les colonnes E5 et la distinction entre preuve et proposition en attente.
+- Aucune nouvelle pièce interne dans le dépôt, le paquet ou l’espace jury. Le contenu chiffré existant a conservé la même empreinte. Les documents de relecture et le profil DEV restent dans un lot distinct de la RC22. Aucun écart sur le reste de la vitrine DEV hors cache et archive de livraison.
+
+# Historique du portfolio 2.0.0-rc.22 · 20 décembre 2026
 
 Branche `codex/portfolio-v2-rc`, révision applicative `837e0bc`. [Visite publiée](https://zacharyhounsa.ovh/bundle/immersion-fr.html#boutique) et [version DEV](https://dev.zachary-it.fr/portfolio-v2/bundle/immersion-fr.html#boutique).
 

@@ -1,8 +1,12 @@
 # Suivi du portfolio personnel
 
-État du 20 décembre 2026. La RC22 est publiée sur le domaine personnel et en DEV. Voir la [recette](RECETTE.md). Les données restent dans un lot privé hors Git.
+État du 21 décembre 2026. La RC22 est publiée sur le domaine personnel et la RC23 est déployée en DEV. Voir la [recette](RECETTE.md). Les données restent dans un lot privé hors Git.
 
-## État par sujet
+## Écarts en DEV
+
+La RC23 ajoute cinq missions de première année, le filtre Alternance et des synthèses anonymisées sans documents d’entreprise. Les 33 projets incluent 20 fiches E5. Les périodes restent indicatives et le rôle de supervision est distingué de la réalisation des opérations. Une fiche est en attente de rattachement pédagogique. La publication sur le domaine personnel reste une décision séparée.
+
+## État de la RC22 publique
 
 | Sujet | État | Où le vérifier |
 |---|---|---|

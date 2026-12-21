@@ -12,9 +12,9 @@
 
 ## État courant / informations récentes
 
-### Portfolio personnel — 20 décembre 2026
+### Portfolio personnel — 21 décembre 2026
 
-- [Portfolio V2](topics/portfolio-v2.md) publié en production sur https://zacharyhounsa.ovh/ et en DEV en 2.0.0-rc.22, version indépendante de la vitrine. Voir le [suivi](../docs/portfolio/SUIVI.md) et la recette avant une nouvelle livraison.
+- [Portfolio V2](topics/portfolio-v2.md) publié en production sur https://zacharyhounsa.ovh/ en 2.0.0-rc.22 et en DEV en 2.0.0-rc.23, version indépendante de la vitrine. Voir le [suivi](../docs/portfolio/SUIVI.md) et la recette avant une nouvelle livraison.
 
 ### Zachary IT v2.2 en production — 31/10/2026
 
