@@ -1,0 +1,94 @@
+const fields = [
+  ...document.querySelectorAll(".e-fields input,.e-fields select"),
+];
+const fold = (x) =>
+  x
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+const en = document.documentElement.lang === "en";
+const items = Array.from(
+  document.querySelectorAll("article .proof details"),
+  (d) => {
+    const a = d.closest("article"),
+      box = document.createElement("a");
+    const title = a.querySelector("h2").textContent;
+    const text = d.querySelector("summary").firstChild.textContent;
+    const tag = d.querySelector("summary small").textContent;
+    box.href = "#" + d.id;
+    for (const [name, value] of [
+      ["span", title],
+      ["strong", text],
+      ["small", [tag, d.dataset.codes].filter(Boolean).join(" · ")],
+    ]) {
+      const n = document.createElement(name);
+      n.textContent = value;
+      box.append(n);
+    }
+    return {
+      box,
+      d,
+      idx: fold([title, d.textContent, d.dataset.codes].join(" ")),
+      jury: !!a.querySelector(".jury"),
+      direct: !!d.querySelector("a"),
+    };
+  },
+);
+function updateEvidence() {
+  const [q, code, type, access] = fields.map((f) => f.value);
+  const words = fold(q).trim().split(/\s+/);
+  const hits = items.filter(
+    ({ box, d, idx, jury, direct }) =>
+      (!code || d.dataset.codes.split(" ").includes(code)) &&
+      (!type || d.dataset.kind === type) &&
+      (!access ||
+        (access === "jury" && jury) ||
+        (access === "public" && direct) ||
+        (access === "pending" &&
+          d.closest("article").querySelector(".pending"))) &&
+      words.every((w) => idx.includes(w)),
+  );
+  document
+    .querySelector(".e-results")
+    .replaceChildren(...hits.map((x) => x.box));
+  document.querySelector("#e-stats").textContent =
+    hits.length + " / " + items.length + (en ? " items" : " pièces");
+}
+fields.forEach((f) => f.addEventListener("input", updateEvidence));
+document.querySelector("#e-clear").onclick = () => {
+  fields.forEach((f) => (f.value = ""));
+  updateEvidence();
+  fields[0].focus();
+};
+document.querySelector(".e-results").onclick = (e) => {
+  if (e.target.closest("a")?.hash === location.hash) reveal();
+};
+updateEvidence();
+function reveal() {
+  const target = document.getElementById(location.hash.slice(1));
+  document.getElementById("language").hash = target ? location.hash : "";
+  if (target?.tagName === "DETAILS") {
+    target.open = true;
+    target.scrollIntoView({ block: "center" });
+    target.querySelector("summary").focus({ preventScroll: true });
+  }
+}
+addEventListener("hashchange", reveal);
+document.addEventListener("click", (event) => {
+  const a = event.target.closest("a.proof-link");
+  if (a && a.hash === location.hash) reveal();
+});
+document.querySelectorAll("details").forEach((d) =>
+  d.addEventListener("toggle", () => {
+    if (d.open) {
+      if (location.hash !== "#" + d.id)
+        history.replaceState(null, "", "#" + d.id);
+      document.getElementById("language").hash = d.id;
+    } else if (location.hash === "#" + d.id) {
+      const id = d.closest("article")?.id || "summary";
+      history.replaceState(null, "", "#" + id);
+      document.getElementById("language").hash = id;
+    }
+  }),
+);
+reveal();

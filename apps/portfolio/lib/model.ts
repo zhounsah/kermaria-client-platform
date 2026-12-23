@@ -145,6 +145,8 @@ export type Profile = {
       org: string;
       mode: string;
       proofs: string[];
+      proofTypes?: string[];
+      evidenceLinks?: string[][];
       subject?: {
         title: string;
         context: string;

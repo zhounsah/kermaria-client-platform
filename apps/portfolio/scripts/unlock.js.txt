@@ -1,32 +1,153 @@
-const $=s=>document.querySelector(s),docs=$('#docs'),input=$('#key')
-let timer,epoch=0
-function lock(){
- epoch++;clearTimeout(timer);docs.replaceChildren();$('#open').hidden=true;$('#login').hidden=false;input.value='';$('#error').textContent=''
+const $ = (s) => document.querySelector(s),
+  docs = $("#docs"),
+  input = $("#key");
+const mapping = __EVIDENCE__;
+const find = $("#find-doc"),
+  unit = $("#exam"),
+  code = $("#skill"),
+  caseBox = $("#case-doc");
+$("#large").onclick = () =>
+  $("#large").setAttribute(
+    "aria-pressed",
+    String(document.body.classList.toggle("project")),
+  );
+function clearTools() {
+  find.value = "";
+  unit.value = "";
+  code.value = "";
+  caseBox.value = "";
+  code.length = caseBox.length = 1;
+  $("#total").textContent = "";
 }
-function reset(){clearTimeout(timer);if(!$('#open').hidden)timer=setTimeout(lock,300000)}
-const back=document.querySelector('main>a');if(/^[a-z0-9-]+$/.test(location.hash.slice(1)))back.hash=location.hash
-$('#lock').onclick=()=>{lock();input.focus()}
-addEventListener('pagehide',lock)
-addEventListener('pageshow',lock)
-for(const name of ['scroll','keydown','pointerdown'])addEventListener(name,reset,{passive:true})
-function add(parent,tag,text){const node=document.createElement(tag);node.textContent=text;parent.append(node);return node}
-function bytes(s){return Uint8Array.from(atob(s),x=>x.charCodeAt(0))}
-$('form').onsubmit=async e=>{
- e.preventDefault();const count=++epoch
- const value=input.value.trim();input.value=''
- if(!window.crypto?.subtle){$('#error').textContent='Ouvre ce dossier en HTTPS ou en local dans un navigateur compatible.';return}
- try{
- const key=await crypto.subtle.importKey('raw',bytes(value.replaceAll('-','+').replaceAll('_','/')),'AES-GCM',false,['decrypt'])
- const payload=bytes('__ENCRYPTED__')
- const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:payload.slice(0,12)},key,payload.slice(12))
- if(count!==epoch)return
- const fragment=document.createDocumentFragment()
- for(const d of JSON.parse(new TextDecoder().decode(data))){
- const article=add(fragment,'article','');if(d.id)article.id="piece-"+d.id
- add(article,'h2',d.title);add(article,'p',d.source)
- for(const line of d.rows){const group=add(article,'div','');line.forEach((v,i)=>add(group,i===0?'strong':'span',v))}
- }
- docs.replaceChildren(fragment);$('#open').hidden=false;$('#login').hidden=true;$('#lock').focus();reset()
- const target=document.getElementById("piece-"+location.hash.slice(1));if(target){target.style.scrollMarginTop="78px";target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:"start"})}
- }catch{if(count===epoch)$('#error').textContent='Clé incorrecte ou fichier incomplet. Vérifie la clé et réessaie.'}
+function filterDocs() {
+  let count = 0;
+  const normalize = (x) =>
+    x
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+  const words = normalize(find.value.trim()).split(/\s+/);
+  for (const article of docs.children) {
+    const row = mapping.find((x) => "piece-" + x.id === article.id);
+    const show =
+      (!caseBox.value || article.id === caseBox.value) &&
+      (!unit.value || row?.units.includes(unit.value)) &&
+      (!code.value || row?.codes.includes(code.value)) &&
+      words.every((word) => normalize(article.textContent).includes(word));
+    article.hidden = !show;
+    if (show) count++;
+  }
+  $("#total").textContent = count + " / " + docs.children.length + " extraits";
 }
+for (const f of [find, unit, code, caseBox]) f.oninput = filterDocs;
+$("#all-docs").onclick = () => {
+  find.value = unit.value = code.value = caseBox.value = "";
+  filterDocs();
+  find.focus();
+};
+let timer,
+  epoch = 0;
+function lock() {
+  document.body.classList.remove("project");
+  $("#large").setAttribute("aria-pressed", "false");
+  epoch++;
+  clearTimeout(timer);
+  clearTools();
+  docs.replaceChildren();
+  $("#open").hidden = true;
+  $("#login").hidden = false;
+  input.value = "";
+  $("#error").textContent = "";
+}
+function reset() {
+  clearTimeout(timer);
+  if (!$("#open").hidden) timer = setTimeout(lock, 300000);
+}
+const back = document.querySelector("main>a");
+if (/^[a-z0-9-]+$/.test(location.hash.slice(1))) back.hash = location.hash;
+$("#lock").onclick = () => {
+  lock();
+  input.focus();
+};
+addEventListener("pagehide", lock);
+addEventListener("pageshow", lock);
+for (const name of ["scroll", "keydown", "pointerdown"])
+  addEventListener(name, reset, { passive: true });
+function add(parent, tag, text) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  parent.append(node);
+  return node;
+}
+function bytes(s) {
+  return Uint8Array.from(atob(s), (x) => x.charCodeAt(0));
+}
+$("form").onsubmit = async (e) => {
+  e.preventDefault();
+  const count = ++epoch;
+  const value = input.value.trim();
+  input.value = "";
+  if (!window.crypto?.subtle) {
+    $("#error").textContent =
+      "Ouvre ce dossier en HTTPS ou en local dans un navigateur compatible.";
+    return;
+  }
+  try {
+    const key = await crypto.subtle.importKey(
+      "raw",
+      bytes(value.replaceAll("-", "+").replaceAll("_", "/")),
+      "AES-GCM",
+      false,
+      ["decrypt"],
+    );
+    const payload = bytes("__ENCRYPTED__");
+    const data = await crypto.subtle.decrypt(
+      { name: "AES-GCM", iv: payload.slice(0, 12) },
+      key,
+      payload.slice(12),
+    );
+    if (count !== epoch) return;
+    clearTools();
+    const available = new Set();
+    const fragment = document.createDocumentFragment();
+    for (const d of JSON.parse(new TextDecoder().decode(data))) {
+      const article = add(fragment, "article", "");
+      if (d.id) article.id = "piece-" + d.id;
+      const meta = mapping.find((m) => m.id === d.id);
+      if (meta) {
+        caseBox.add(new Option(d.title, article.id));
+        for (const c of meta.codes) available.add(c);
+        add(article, "small", [...meta.units, ...meta.codes].join(" · "));
+      }
+      add(article, "h2", d.title);
+      add(article, "p", d.source);
+      for (const line of d.rows) {
+        const group = add(article, "div", "");
+        line.forEach((v, i) => add(group, i === 0 ? "strong" : "span", v));
+      }
+    }
+    for (const a of fragment.children) {
+      if (a.id)
+        add(a, "a", "Retour à la fiche E5 ↗").href =
+          "e5-fr.html#" + a.id.slice(6);
+    }
+    for (const s of [...available].sort()) code.add(new Option(s, s));
+    docs.replaceChildren(fragment);
+    filterDocs();
+    $("#open").hidden = false;
+    $("#login").hidden = true;
+    $("#lock").focus();
+    reset();
+    const target = document.getElementById("piece-" + location.hash.slice(1));
+    if (target) {
+      target.style.scrollMarginTop = "150px";
+      target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: "start" });
+    }
+  } catch {
+    if (count === epoch)
+      $("#error").textContent =
+        "Clé incorrecte ou fichier incomplet. Vérifie la clé et réessaie.";
+  }
+};

@@ -54,7 +54,11 @@ try {
               add(
                 item,
                 "strong",
-                ++i + ". " + d.querySelector("summary").textContent,
+                ++i +
+                  ". " +
+                  d.querySelector("summary").firstChild.textContent +
+                  " · " +
+                  d.querySelector("summary small").textContent,
               );
               add(item, "p", d.querySelector("p").textContent);
             }

@@ -597,3 +597,119 @@ caption {
     padding: 3px 0;
   }
 }
+
+.e-index,
+.proof summary small {
+  display: none;
+}
+@media screen {
+  .e-index {
+    display: block;
+    margin: 28px 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: clamp(15px, 3vw, 26px);
+    background: var(--card);
+  }
+  .e-index h2 {
+    font-size: clamp(22px, 3vw, 32px);
+    margin: 0 0 8px;
+  }
+  .e-fields,
+  .e-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(204px, 100%), 1fr));
+    gap: 12px;
+  }
+  .e-fields {
+    margin: 18px 0 10px;
+  }
+  .e-fields label {
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 650;
+  }
+  .e-fields :is(input, select),
+  .e-index button {
+    font: inherit;
+    font-weight: 450;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 9px;
+    min-height: 44px;
+  }
+  .e-fields :is(input, select) {
+    width: 100%;
+    margin-top: 5px;
+    text-overflow: ellipsis;
+  }
+  .e-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .e-index button {
+    cursor: pointer;
+    color: var(--blue);
+  }
+  .e-results {
+    max-height: 340px;
+    overflow: auto;
+    overscroll-behavior: auto;
+    padding: 4px;
+    grid-template-columns: repeat(auto-fit, minmax(min(265px, 100%), 1fr));
+  }
+  .e-results a {
+    display: grid;
+    gap: 5px;
+    background: var(--tint);
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 15px;
+    align-content: start;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .e-results strong {
+    color: var(--ink);
+  }
+  .e-results a:hover strong {
+    text-decoration: underline;
+  }
+  .e-results :is(span, small),
+  .proof summary small {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .proof details a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 4px 12px;
+  }
+}
+
+@media print {
+  .e-jump {
+    display: none;
+  }
+}
+@media screen {
+  .e-index :focus-visible {
+    outline: 3px solid var(--orange);
+    outline-offset: 1px;
+  }
+  .e-jump {
+    order: 1;
+  }
+  .e-index label {
+    overflow-wrap: anywhere;
+  }
+}

@@ -1,0 +1,1065 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'"
+    />
+    <title>Atelier oral · E5</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: #eaf1ff;
+        background:
+          radial-gradient(ellipse at 68% 0%, #142f57 0%, transparent 56%),
+          #080f1c;
+        font:
+          16px/1.5 "Segoe UI",
+          sans-serif;
+        min-height: 100vh;
+      }
+      main {
+        width: min(1140px, 93%);
+        margin: auto;
+        padding-bottom: 55px;
+      }
+      header,
+      .row,
+      .tabs,
+      .stats,
+      .rate {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      header {
+        justify-content: space-between;
+        padding: 20px 0;
+        border-bottom: 1px solid #ffffff25;
+      }
+      strong {
+        font-weight: 680;
+      }
+      header strong {
+        font-size: 21px;
+        letter-spacing: -0.7px;
+      }
+      header b {
+        color: #ff894d;
+        margin-right: 8px;
+        letter-spacing: -0.1em;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0 0 14px;
+      }
+      h1,
+      h2 {
+        line-height: 1.13;
+        letter-spacing: -0.045em;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: clamp(35px, 5vw, 60px);
+        margin-top: 30px;
+      }
+      h2 {
+        font-size: clamp(24px, 3.8vw, 40px);
+      }
+      h3 {
+        font-size: 19px;
+      }
+      small,
+      .eyebrow {
+        font:
+          600 13px/1.55 Consolas,
+          monospace;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #9ebdf4;
+      }
+      p,
+      li {
+        color: #c3d2e8;
+        max-width: 77ch;
+      }
+      a {
+        color: #a7cdff;
+        text-underline-offset: 4px;
+      }
+      button,
+      input,
+      select {
+        min-height: 44px;
+        background: #152640;
+        border: 1px solid #385071;
+        color: #eef6ff;
+        font:
+          600 15px "Segoe UI",
+          sans-serif;
+        border-radius: 12px;
+        padding: 10px 15px;
+        max-width: 100%;
+        min-width: 0;
+      }
+      button,
+      summary {
+        cursor: pointer;
+      }
+      button:hover,
+      select:hover {
+        border-color: #a8cbff;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      button.active,
+      button[aria-pressed="true"] {
+        background: #285da8;
+        border-color: #76aefe;
+      }
+      .go {
+        background: #ff8748;
+        border: 1px solid #ffab66;
+        color: #151c27;
+        font-weight: 720;
+      }
+      :focus-visible {
+        outline: 3px solid #ffc076;
+        outline-offset: 3px;
+      }
+      .tabs {
+        gap: 7px;
+        margin: 25px 0;
+      }
+      .tabs button {
+        border-radius: 23px;
+      }
+      .panel,
+      article {
+        background: #101f36ec;
+        border: 1px solid #324866;
+        border-radius: 22px;
+        padding: clamp(16px, 2.4vw, 30px);
+        box-shadow: 0 18px 56px #02091632;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.56fr) minmax(0, 1fr);
+        gap: 20px;
+        align-items: start;
+      }
+      label {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        color: #b9ccea;
+        font-size: 14px;
+        min-width: 0;
+      }
+      select,
+      input {
+        width: 100%;
+        text-overflow: ellipsis;
+      }
+      .fields,
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin: 16px 0 22px;
+      }
+      .row {
+        justify-content: space-between;
+      }
+      .stats {
+        margin: 18px 0;
+        gap: 20px;
+      }
+      .stats div {
+        min-width: 90px;
+        color: #c7d7ef;
+      }
+      .stats b {
+        font-size: 32px;
+        line-height: 1.2;
+        color: #fff;
+        display: block;
+        font-variant-numeric: tabular-nums;
+      }
+      .orange {
+        color: #ff9b61;
+      }
+      .mint {
+        color: #60e9ce;
+      }
+      .question {
+        font-size: clamp(27px, 4vw, 46px);
+        margin: 18px 0 28px;
+      }
+      .quiet {
+        font-size: 14px;
+        color: #adc2df;
+      }
+      .bar {
+        height: 6px;
+        border-radius: 10px;
+        background: #273c5a;
+        margin: 15px 0 22px;
+        overflow: hidden;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        background: #79adff;
+      }
+      .box {
+        padding: 16px 18px;
+        background: #182e4a;
+        border-radius: 13px;
+        border-left: 3px solid #80b1ff;
+        margin: 18px 0;
+        overflow-wrap: anywhere;
+      }
+      .box p:last-child,
+      article p:last-child {
+        margin-bottom: 0;
+      }
+      details {
+        margin-top: 12px;
+        border-top: 1px solid #3a4d69;
+      }
+      summary {
+        padding: 14px 0;
+        color: #b6d6ff;
+        font-weight: 650;
+      }
+      summary:hover {
+        color: white;
+      }
+      #clock {
+        font:
+          700 29px Consolas,
+          monospace;
+        font-variant-numeric: tabular-nums;
+      }
+      .rate {
+        margin-top: 16px;
+      }
+      .rate button {
+        flex: 1;
+      }
+      .filterBar {
+        display: flex;
+        align-items: end;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .filterBar label {
+        flex: 1;
+        min-width: min(100%, 165px);
+      }
+      article {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      article h3 {
+        margin-top: 6px;
+      }
+      .cards article {
+        padding: 20px;
+      }
+      .cards button {
+        margin-top: 12px;
+      }
+      .list {
+        padding: 12px 0;
+        border-top: 1px solid #40516a;
+        overflow-wrap: anywhere;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .tag {
+        display: inline-block;
+        font-size: 13px;
+        color: #bad7ff;
+        background: #1f3a5f;
+        padding: 4px 10px;
+        border-radius: 10px;
+        margin: 0 4px 6px 0;
+      }
+      #notice {
+        color: #ffbc83;
+        font-size: 14px;
+      }
+      .question-card {
+        padding: clamp(18px, 4vw, 48px);
+      }
+      @media (max-width: 760px) {
+        .layout,
+        .cards {
+          grid-template-columns: 1fr;
+        }
+        .tabs button {
+          font-size: 14px;
+          padding: 8px 11px;
+        }
+        .row {
+          align-items: flex-start;
+        }
+        .rate button {
+          flex-basis: 100%;
+        }
+        header {
+          gap: 4px;
+        }
+        .fields {
+          gap: 10px;
+        }
+        .wide {
+          grid-column: 1/-1;
+        }
+        main {
+          width: 92%;
+        }
+      }
+      @media (max-width: 430px) {
+        .fields {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .panel,
+        article {
+          border-radius: 16px;
+        }
+        .stats {
+          gap: 12px;
+        }
+        .stats b {
+          font-size: 26px;
+        }
+      }
+      @media print {
+        body,
+        main,
+        .panel,
+        article,
+        .box {
+          background: white !important;
+          color: black !important;
+          box-shadow: none;
+        }
+        * {
+          color: black !important;
+        }
+        .tabs,
+        button,
+        header,
+        .filterBar,
+        #notice {
+          display: none !important;
+        }
+        .cards,
+        .layout {
+          display: block;
+        }
+        article,
+        .list {
+          break-inside: avoid;
+        }
+        h1 {
+          font-size: 25px;
+        }
+      }
+      h1[tabindex="-1"]:focus,
+      h2[tabindex="-1"]:focus {
+        outline: none;
+      }
+      #help {
+        margin-top: 16px;
+      }
+      .rate#modes {
+        margin: 0;
+        gap: 8px;
+      }
+      .rate#modes button {
+        min-width: 100px;
+      }
+      #clue {
+        color: #d8e9ff;
+      }
+      @media (max-width: 470px) {
+        .rate#modes button {
+          flex: 1 1 43%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <strong><b>///</b> Atelier oral</strong
+        ><small>BTS SIO SISR · Privé · Hors ligne</small>
+      </header>
+      <nav class="tabs" aria-label="Rubriques">
+        <button id="home">Entraînement</button
+        ><button id="files">Preuves</button
+        ><button id="progress">Progression</button>
+      </nav>
+      <div id="notice" role="status"></div>
+      <div id="view"></div>
+    </main>
+    <script>
+      (() => {
+        const { cases, names } = __PRIVATE_BANK__;
+        const $ = (s) => document.querySelector(s),
+          view = $("#view");
+        const e = (s) =>
+          String(s)
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;");
+        const types = {
+          plan: "Étude ou plan",
+          note: "Documentation",
+          account: "Témoignage",
+          test: "Compte rendu d’essai",
+          record: "Relevé",
+          mixed: "Procédure et témoignage",
+          public: "Production consultable",
+          summary: "Synthèse",
+        };
+        const levels = ["Prise en main", "Application", "Approfondissement"];
+        const grades = ["À revoir", "À préciser", "À l’aise"];
+        const modes = {
+          free: "Révision libre",
+          oral: "Oral blanc",
+          tech: "Jury technique",
+          job: "Entretien",
+        };
+        const bank = cases.flatMap((c) => c.prompts.map((q) => ({ ...q, c })));
+        const storage = "oral-sisr-history-v1";
+        let historyRows = [],
+          saved = true;
+        try {
+          historyRows = JSON.parse(
+            localStorage.getItem(storage) || "[]",
+          ).filter(
+            (r) =>
+              bank.some((q) => q.id === r.id) &&
+              [0, 1, 2].includes(r.grade) &&
+              Number.isFinite(r.at),
+          );
+        } catch {
+          historyRows = [];
+          saved = false;
+        }
+        let timer = null,
+          session = null,
+          activeMode = "free",
+          pref = { source: "", skill: "", level: "", weak: false };
+        function persist() {
+          try {
+            localStorage.setItem(storage, JSON.stringify(historyRows));
+            saved = true;
+          } catch {
+            saved = false;
+          }
+          notice();
+        }
+        function notice() {
+          $("#notice").textContent = saved
+            ? ""
+            : "Stockage local indisponible. Exporte ton bilan avant de fermer la page.";
+        }
+        function last(id) {
+          return historyRows.findLast((r) => r.id === id);
+        }
+        function select(id, label, opts, value = "") {
+          return (
+            "<label>" +
+            e(label) +
+            '<select id="' +
+            id +
+            '">' +
+            opts
+              .map(
+                ([k, n]) =>
+                  '<option value="' +
+                  e(k) +
+                  '" ' +
+                  (k === value ? "selected" : "") +
+                  ">" +
+                  e(n) +
+                  "</option>",
+              )
+              .join("") +
+            "</select></label>"
+          );
+        }
+        const projectOpts = [
+          ["", "Toutes les réalisations"],
+          ...cases.map((c) => [c.id, c.title]),
+        ];
+        const codeOpts = [
+          ["", "Tous les repères"],
+          ...Object.entries(names).map(([k, n]) => [k, k + " · " + n]),
+        ];
+        function top(id) {
+          clearInterval(timer);
+          timer = null;
+          session = null;
+          notice();
+          for (const b of document.querySelectorAll("nav button"))
+            b.setAttribute("aria-pressed", String(b.id === id));
+          window.scrollTo(0, 0);
+        }
+        function focusTitle() {
+          const t = $("h1") || $("h2");
+          t.tabIndex = -1;
+          t.focus({ preventScroll: true });
+        }
+        function drawSample(xs) {
+          let v = [...xs];
+          for (let i = v.length - 1; i > 0; i--) {
+            let j = Math.floor(Math.random() * (i + 1));
+            [v[i], v[j]] = [v[j], v[i]];
+          }
+          return v;
+        }
+        function stats() {
+          let touched = bank.filter((q) => last(q.id));
+          return (
+            '<div class="stats">' +
+            [
+              [touched.length + "/" + bank.length, "questions travaillées"],
+              [
+                touched.filter((x) => last(x.id).grade < 2).length,
+                "à reprendre",
+              ],
+              [
+                touched.filter((x) => last(x.id).grade === 2).length,
+                "à l’aise",
+              ],
+            ]
+              .map(([n, k]) => "<div><b>" + n + "</b>" + k + "</div>")
+              .join("") +
+            '</div><div class="bar"><i style="width:' +
+            (100 * touched.length) / bank.length +
+            '%"></i></div>'
+          );
+        }
+        function startPage(focus = true) {
+          top("home");
+          view.innerHTML =
+            '<small class="orange">RC24 / ' +
+            cases.length +
+            " fiches · " +
+            bank.length +
+            ' questions</small><h1>Prépare ta soutenance</h1><p>Explique ce que tu as fait, montre une trace et précise ce qu’elle permet de conclure.</p><div class="layout"><div class="panel"><div class="rate" id="modes">' +
+            Object.entries(modes)
+              .map(
+                ([k, v]) =>
+                  '<button data-mode="' +
+                  k +
+                  '" aria-pressed="' +
+                  (k === activeMode) +
+                  '">' +
+                  v +
+                  "</button>",
+              )
+              .join("") +
+            '</div><p class="quiet" id="help"></p><div class="fields">' +
+            select("source", "Réalisation", projectOpts, pref.source) +
+            select("skill", "Compétence de la fiche", codeOpts, pref.skill) +
+            select(
+              "level",
+              "Difficulté",
+              [
+                ["", "Tous les niveaux"],
+                ...levels.map((n, i) => [String(i), n]),
+              ],
+              pref.level,
+            ) +
+            select(
+              "count",
+              "Nombre de questions",
+              [1, 3, 5, 8, 10, 20].map((n) => [String(n), n]),
+              "5",
+            ) +
+            '</div><div class="fields" id="clocks"><label>Préparation (min)<input type="number" id="prep" min="0" max="60" value="2"></label><label>Exposé (min)<input type="number" id="talk" min="1" max="60" value="5"></label></div><button id="weak" aria-pressed="' +
+            pref.weak +
+            '">Seulement à reprendre</button><div class="row" style="margin-top:18px"><span id="available" role="status"></span><button class="go" id="start">Commencer →</button></div></div><div class="panel"><small>Ton suivi</small>' +
+            stats() +
+            '<p>Les résultats viennent de ton autoévaluation. Les notes officielles relèvent du jury.</p><button id="see">Voir ma progression</button><details><summary>Conservation des données</summary><p>Les identifiants des questions, dates et appréciations restent dans ce navigateur pour ce fichier. Aucune voix ni réponse enregistrée. Exporte un bilan avant de déplacer le fichier.</p></details></div></div>';
+          let pool = [];
+          function update() {
+            pref.source = $("#source").value;
+            pref.skill = $("#skill").value;
+            pref.level = $("#level").value;
+            for (const b of document.querySelectorAll("[data-mode]"))
+              b.setAttribute(
+                "aria-pressed",
+                String(b.dataset.mode === activeMode),
+              );
+            $("#clocks").hidden = activeMode !== "oral";
+            $("#help").textContent = {
+              free: "Tirage sans doublon. Utilise les indices si besoin.",
+              oral: "Un seul dossier tiré au sort, puis préparation, exposé et questions. Durées libres, sans valeur officielle.",
+              tech: "Diagnostic, contrôles et limites des essais.",
+              job: "Décisions, communication et posture professionnelle.",
+            }[activeMode];
+            pool = bank.filter(
+              (q) =>
+                (!pref.source || q.c.id === pref.source) &&
+                (!pref.skill || q.c.matches.some((m) => m.id === pref.skill)) &&
+                (pref.level === "" || q.level === Number(pref.level)) &&
+                (!pref.weak || last(q.id)?.grade < 2) &&
+                (["free", "oral"].includes(activeMode) ||
+                  q.mode === activeMode),
+            );
+            const n =
+              activeMode === "oral"
+                ? Math.max(
+                    0,
+                    ...cases.map((c) => pool.filter((q) => q.c === c).length),
+                  )
+                : pool.length;
+            $("#available").textContent = n
+              ? Math.min(n, +$("#count").value) +
+                (Math.min(n, +$("#count").value) > 1
+                  ? " questions sur "
+                  : " question sur ") +
+                n +
+                (activeMode === "oral" ? " max. par dossier" : " disponibles")
+              : "Aucun résultat. Élargis les filtres.";
+            $("#start").disabled = !pool.length;
+          }
+          for (const b of document.querySelectorAll("[data-mode]"))
+            b.onclick = () => {
+              activeMode = b.dataset.mode;
+              update();
+            };
+          $("#weak").onclick = () => {
+            pref.weak = !pref.weak;
+            $("#weak").setAttribute("aria-pressed", String(pref.weak));
+            update();
+          };
+          document
+            .querySelectorAll("select")
+            .forEach((x) => (x.onchange = update));
+          $("#see").onclick = progress;
+          $("#start").onclick = () => {
+            if (
+              activeMode === "oral" &&
+              (!$("#prep").reportValidity() || !$("#talk").reportValidity())
+            )
+              return;
+            let items = drawSample(pool);
+            if (activeMode === "oral")
+              items = items.filter((q) => q.c === items[0].c);
+            session = {
+              items: items.slice(0, +$("#count").value),
+              i: 0,
+              log: [],
+              talk: (+$("#talk").value || 5) * 60,
+            };
+            if (activeMode === "oral")
+              timed("Préparation", +$("#prep").value * 60);
+            else ask();
+          };
+          update();
+          if (focus) focusTitle();
+        }
+        function timed(label, n) {
+          const prep = label === "Préparation",
+            c = session.items[0].c;
+          if (!n) return timed("Exposé", session.talk);
+          view.innerHTML =
+            '<div class="panel question-card"><small class="orange">Oral blanc / ' +
+            label +
+            "</small><h1>" +
+            e(c.title) +
+            '</h1><p>Présente le besoin, ton rôle, une décision, un contrôle, une pièce et une limite. Ne donne aucun identifiant interne.</p><div id="clock" role="timer"></div><div class="bar"><i></i></div><div class="row"><button id="pause">Pause</button><button class="go" id="next">' +
+            (prep ? "Passer à l’exposé" : "Passer aux questions") +
+            "</button></div></div>";
+          let remaining = n * 1000,
+            deadline = Date.now() + remaining,
+            paused = false;
+          function next() {
+            clearInterval(timer);
+            timer = null;
+            if (prep) timed("Exposé", session.talk);
+            else ask();
+          }
+          function tick() {
+            if (paused) return;
+            remaining = Math.max(0, deadline - Date.now());
+            let seconds = Math.ceil(remaining / 1000);
+            $("#clock").textContent =
+              String(Math.floor(seconds / 60)).padStart(2, "0") +
+              ":" +
+              String(seconds % 60).padStart(2, "0");
+            $(".bar i").style.width = (100 * remaining) / (n * 1000) + "%";
+            if (!remaining) next();
+          }
+          $("#next").onclick = next;
+          $("#pause").onclick = () => {
+            paused = !paused;
+            if (!paused) deadline = Date.now() + remaining;
+            $("#pause").textContent = paused ? "Reprendre" : "Pause";
+          };
+          timer = setInterval(tick, 250);
+          tick();
+          focusTitle();
+        }
+        function badges(c) {
+          return (
+            c.units
+              .map((s) => '<span class="tag">' + e(s) + "</span>")
+              .join("") +
+            " " +
+            c.matches
+              .map(
+                (m) =>
+                  '<span class="tag" title="' +
+                  e(names[m.id]) +
+                  '">' +
+                  e(m.id) +
+                  "</span>",
+              )
+              .join("")
+          );
+        }
+        function evidence(c) {
+          const advice = c.resources
+            ? '<div class="box"><small>Pour le jury</small><p>' +
+              e(c.resources.tip) +
+              '</p><p class="quiet">' +
+              e(c.resources.status) +
+              "</p></div>"
+            : "";
+          return (
+            advice +
+            c.proofs
+              .map(
+                (p, i) =>
+                  '<div class="list"><small>' +
+                  e(types[p.type]) +
+                  " / " +
+                  (i + 1) +
+                  "</small><br><b>" +
+                  e(p.name) +
+                  "</b><p>" +
+                  e(p.body) +
+                  "</p>" +
+                  c.matches
+                    .filter((m) => m.k === i + 1)
+                    .map(
+                      (m) =>
+                        '<p class="quiet">' +
+                        e(m.id + " · " + names[m.id]) +
+                        "<br>" +
+                        e(m.why) +
+                        "</p>",
+                    )
+                    .join("") +
+                  "</div>",
+              )
+              .join("") +
+            (c.pending ? '<p class="orange">' + e(c.pending) + "</p>" : "")
+          );
+        }
+        function ask() {
+          const { items, i } = session,
+            q = items[i],
+            c = q.c;
+          view.innerHTML =
+            '<div class="panel question-card"><div class="row"><small>' +
+            e(modes[activeMode]) +
+            " / " +
+            (i + 1) +
+            " sur " +
+            items.length +
+            "</small><small>" +
+            levels[q.level] +
+            '</small></div><div class="bar"><i style="width:' +
+            (100 * (i + 1)) / items.length +
+            '%"></i></div><p class="orange">' +
+            e(c.title) +
+            '</p><h1 class="question">' +
+            e(q.q) +
+            "</h1><div>" +
+            badges(c) +
+            '</div><p class="quiet">Repères de la réalisation, à justifier par tes actions.</p><div class="row"><button id="hint">Indice</button><button id="answer" class="go">Voir les repères</button></div><div id="clue" class="box" hidden></div><div id="guide" hidden><div class="box"><small>Repères de réponse</small><p>' +
+            e(q.a) +
+            "</p></div><details><summary>Pièces et limites de la fiche</summary>" +
+            evidence(c) +
+            '</details><h3>Comment as-tu répondu ?</h3><div class="rate">' +
+            grades
+              .map(
+                (g, i) => '<button data-grade="' + i + '">' + g + "</button>",
+              )
+              .join("") +
+            '</div></div><p><button id="finish" style="margin-top:22px">Terminer la séance</button></p></div>';
+          let step = 0;
+          $("#hint").onclick = () => {
+            const clues = [
+              c.role + " · " + c.period,
+              "Appuie-toi sur " + c.proofs.map((p) => p.name).join(" / "),
+              c.pending || c.matches.map((m) => names[m.id]).join(" · "),
+            ];
+            $("#clue").hidden = false;
+            $("#clue").textContent = clues[step++];
+            if (step === 3) $("#hint").disabled = true;
+            else $("#hint").textContent = "Indice suivant";
+          };
+          $("#answer").onclick = () => {
+            $("#guide").hidden = false;
+            $("#answer").hidden = true;
+            $("#guide").scrollIntoView({ block: "nearest" });
+          };
+          $("#finish").onclick = summary;
+          document.querySelectorAll("[data-grade]").forEach(
+            (b) =>
+              (b.onclick = () => {
+                const r = {
+                  id: q.id,
+                  at: Date.now(),
+                  grade: +b.dataset.grade,
+                  mode: activeMode,
+                };
+                historyRows.push(r);
+                session.log.push(r);
+                persist();
+                if (++session.i === items.length) summary();
+                else ask();
+              }),
+          );
+          window.scrollTo(0, 0);
+          focusTitle();
+        }
+        function entries(rows) {
+          return [...rows]
+            .reverse()
+            .map((r) => {
+              const q = bank.find((x) => x.id === r.id);
+              return (
+                '<div class="list"><small>' +
+                e(new Date(r.at).toLocaleString("fr-FR")) +
+                " · " +
+                e(modes[r.mode] || "Séance") +
+                "</small><p>" +
+                e(q.c.title) +
+                " · " +
+                e(q.q) +
+                '</p><strong class="' +
+                (r.grade === 2 ? "mint" : "orange") +
+                '">' +
+                grades[r.grade] +
+                "</strong></div>"
+              );
+            })
+            .join("");
+        }
+        function summary() {
+          const data = session.log,
+            total = session.items.length,
+            weak = data.filter((r) => r.grade < 2).length;
+          top("home");
+          view.innerHTML =
+            '<h1>Bilan de séance</h1><div class="panel"><h2>' +
+            data.length +
+            " / " +
+            total +
+            " réponses évaluées</h2><p>" +
+            weak +
+            " à reprendre · " +
+            (data.length - weak) +
+            ' à l’aise</p><div class="row"><button class="go" id="again">Nouvelle séance</button><button id="history">Voir tout le suivi</button></div>' +
+            entries(data) +
+            "</div>";
+          $("#again").onclick = startPage;
+          $("#history").onclick = progress;
+          focusTitle();
+        }
+        function progress() {
+          top("progress");
+          const weak = bank.filter((q) => last(q.id)?.grade < 2);
+          const bySkill = Object.entries(names)
+            .map(([k, n]) => {
+              const qs = bank.filter((q) =>
+                  q.c.matches.some((m) => m.id === k),
+                ),
+                done = qs.filter((q) => last(q.id)),
+                r = done.filter((q) => last(q.id).grade < 2);
+              return (
+                '<div class="list"><b>' +
+                e(k + " · " + n) +
+                "</b><br>" +
+                done.length +
+                " / " +
+                qs.length +
+                " questions des fiches associées · " +
+                r.length +
+                " à reprendre</div>"
+              );
+            })
+            .join("");
+          view.innerHTML =
+            '<h1>Ma progression</h1><div class="panel">' +
+            stats() +
+            '<div class="row"><button id="retry" class="go" ' +
+            (!weak.length ? "disabled" : "") +
+            '>Retravailler mes réponses</button><button id="save">Exporter le bilan CSV</button></div><details><summary>Suivi par compétence associée</summary><p>Une fiche peut illustrer plusieurs compétences. Une question peut donc apparaître dans plusieurs groupes. Ces chiffres mesurent ta pratique.</p>' +
+            bySkill +
+            '</details><h2 style="margin-top:26px">Historique</h2>' +
+            (entries(historyRows.slice(-80)) ||
+              "<p>La première autoévaluation apparaîtra ici.</p>") +
+            '<p class="quiet">80 dernières réponses à l’écran. Le fichier CSV reprend tout l’historique disponible dans ce navigateur.</p></div>';
+          $("#retry").onclick = () => {
+            pref = { source: "", skill: "", level: "", weak: true };
+            activeMode = "free";
+            startPage();
+          };
+          $("#save").disabled = !historyRows.length;
+          $("#save").onclick = () => {
+            const rows = [
+              [
+                "Date locale",
+                "Mode",
+                "Réalisation",
+                "Question",
+                "Appréciation",
+              ],
+              ...historyRows.map((r) => {
+                const q = bank.find((q) => q.id === r.id);
+                return [
+                  new Date(r.at).toLocaleString("fr-FR"),
+                  modes[r.mode] || "Séance",
+                  q.c.title,
+                  q.q,
+                  grades[r.grade],
+                ];
+              }),
+            ];
+            const csv = rows
+              .map((row) =>
+                row
+                  .map(
+                    (x) =>
+                      '"' +
+                      String(x)
+                        .replace(/^[=+@-]/, "'" + "$&")
+                        .replaceAll('"', '""') +
+                      '"',
+                  )
+                  .join(";"),
+              )
+              .join("\r\n");
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(
+              new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" }),
+            );
+            a.download = "Bilan-oral-E5.csv";
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+          };
+          focusTitle();
+        }
+        function proofs() {
+          top("files");
+          view.innerHTML =
+            '<h1>Mes pièces de travail</h1><p>Les synthèses ci-dessous restent accessibles hors ligne. Les originaux ne sont pas inclus. Les extraits chiffrés se consultent séparément avec la clé du jury.</p><div class="filterBar">' +
+            select("unit", "Épreuve", [
+              ["", "Toutes"],
+              ["E5", "E5"],
+              ["E6", "E6"],
+              ["E7", "E7"],
+            ]) +
+            select("comp", "Repère", codeOpts) +
+            select("access", "Type de dossier", [
+              ["", "Tous"],
+              ["jury", "Avec extrait jury"],
+              ["other", "Sans extrait jury"],
+              ["pending", "Rattachement en attente"],
+            ]) +
+            '</div><p id="countDocs" role="status"></p><div class="cards"></div>';
+          function display() {
+            const a = $("#access").value,
+              k = $("#comp").value,
+              u = $("#unit").value;
+            const list = cases.filter(
+              (c) =>
+                (!u || c.units.includes(u)) &&
+                (!k || c.matches.some((m) => m.id === k)) &&
+                (!a ||
+                  (a === "pending" && c.pending) ||
+                  (a === "jury" && c.jury) ||
+                  (a === "other" && !c.jury)),
+            );
+            $("#countDocs").textContent =
+              list.length + " / " + cases.length + " fiches";
+            $(".cards").innerHTML = list
+              .map(
+                (c) =>
+                  "<article><small>" +
+                  e(c.org) +
+                  " · " +
+                  e(c.period) +
+                  "</small><h3>" +
+                  e(c.title) +
+                  "</h3>" +
+                  badges(c) +
+                  '<p class="quiet">' +
+                  e(c.role) +
+                  " · " +
+                  (c.jury ? "Extrait jury disponible" : "Synthèse seule") +
+                  "</p><details><summary>" +
+                  c.proofs.length +
+                  (c.proofs.length > 1 ? " pièces" : " pièce") +
+                  " à expliquer</summary>" +
+                  evidence(c) +
+                  '</details><button data-project="' +
+                  e(c.id) +
+                  '">Travailler cette fiche →</button></article>',
+              )
+              .join("");
+            document.querySelectorAll("[data-project]").forEach(
+              (b) =>
+                (b.onclick = () => {
+                  pref = {
+                    source: b.dataset.project,
+                    skill: "",
+                    level: "",
+                    weak: false,
+                  };
+                  activeMode = "free";
+                  startPage();
+                }),
+            );
+          }
+          document
+            .querySelectorAll("select")
+            .forEach((x) => (x.onchange = display));
+          display();
+          focusTitle();
+        }
+        $("#home").onclick = startPage;
+        $("#progress").onclick = progress;
+        $("#files").onclick = proofs;
+        startPage(false);
+      })();
+    </script>
+  </body>
+</html>
