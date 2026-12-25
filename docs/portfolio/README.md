@@ -1,6 +1,6 @@
 # Portfolio Atelier G6
 
-La [recette RC25](RC25.md) décrit les exercices E6 et E7, les pièces E5, la génération du simulateur privé et la livraison DEV du 25 décembre 2026.
+La [recette RC25.1](RC25.md) décrit les exercices E6 et E7, les pièces E5, la génération du simulateur privé et la livraison DEV du 25 décembre 2026.
 
 ## Périmètre
 
