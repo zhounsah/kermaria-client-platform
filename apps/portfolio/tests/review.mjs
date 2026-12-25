@@ -50,6 +50,23 @@ try {
         others.map((item) => url + "/" + lang + "/" + item.id + ".html"),
       );
     }
+    const apprenticeship = profile.experiences?.[0]?.project;
+    if (profile.resume && apprenticeship) {
+      await p.goto(url + (lang === "fr" ? "/cv.html" : "/resume.html"));
+      const target = url + "/" + lang + "/" + apprenticeship + ".html";
+      const entry = p
+        .locator(".cv-primary .cv-entry")
+        .first()
+        .locator("a.cv-read");
+      assert.equal(await entry.evaluate((a) => a.href), target);
+      await entry.click();
+      await p.waitForURL(target);
+      await p.goBack();
+      assert.match(
+        await p.locator('.cv-files [href$="-ats.pdf"]').innerText(),
+        /PDF/i,
+      );
+    }
     await p.goto(home);
     for (const key of ["E6", "E7"]) {
       await p.click("#find");

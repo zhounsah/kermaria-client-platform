@@ -16,7 +16,7 @@ function Documents({ en }: Pick<Props, "en">) {
         {t("CV en PDF ↓|Download résumé ↓")}
       </a>
       <a href={prefix + "-ats.pdf"} download>
-        {t("Candidature · texte ↓|Plain layout ↓")}
+        {t("CV simplifié en PDF ↓|Simple résumé (PDF) ↓")}
       </a>
       <a href={prefix + "-public.pdf"} download>
         {t("Sans téléphone ↓|Without phone ↓")}
@@ -131,6 +131,15 @@ function MainCV({ p, en }: Props) {
               date={t(e.period)}
             >
               <p>{t(d.apprentice)}</p>
+              {e.project && (
+                <a className="cv-read" href={link(en, e.project)}>
+                  {t(
+                    p.matrix.find((item) => item.id === e.project)?.title ||
+                      "Voir la fiche|View case study",
+                  )}{" "}
+                  ↗
+                </a>
+              )}
             </Entry>
           ))}
           <Entry title={d.brandName} date={t(d.brandDate)}>
