@@ -1,5 +1,7 @@
 # Portfolio Atelier G6
 
+La [recette RC25](RC25.md) décrit les exercices E6 et E7, les pièces E5, la génération du simulateur privé et la livraison DEV du 25 décembre 2026.
+
 ## Périmètre
 
 Le portfolio vit dans `apps/portfolio` dans le même dépôt que WEBPORTAL. Il utilise sa propre version, son verrou npm et une génération statique Next.js Pages Router. L’application hôte ne récupère que le dossier exporté. Les versions, les dépendances et les parcours métier du portail commercial restent indépendants. Aucun nouvel hôte, service, compte, chemin d’API ou accès aux systèmes internes. Les ressources statiques sont servies par le WebPortal en DEV et par le frontal Nginx sur le domaine personnel en production. Les chiffres sont des observations datées.
