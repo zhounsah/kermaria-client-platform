@@ -1,5 +1,23 @@
 import ts from "typescript";
 import { resolve } from "node:path";
+import { readFileSync, realpathSync } from "node:fs";
+import { isDeepStrictEqual } from "node:util";
+
+// The DEV installer checks this flag before accepting an export. An explicit
+// path can still refer to the sample, including through a link or a copy.
+export function readBuildProfile(source) {
+  const sample = resolve("example");
+  const folder = resolve(source || sample);
+  const readProfile = (dir) =>
+    JSON.parse(
+      readFileSync(resolve(dir, "profile.json"), "utf8").replace(/^\uFEFF/, ""),
+    );
+  const profile = readProfile(folder);
+  const example =
+    realpathSync(folder) === realpathSync(sample) ||
+    isDeepStrictEqual(profile, readProfile(sample));
+  return { folder, profile, example };
+}
 
 // Check the input against the same types used by the pages. Keep the candidate
 // in memory and report only line numbers and codes, never personal field values.

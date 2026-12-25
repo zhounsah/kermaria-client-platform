@@ -6,7 +6,7 @@ import {
 import { makeTours } from "./immersions.mjs";
 import { generateDossier } from "./e5.mjs";
 import { makeIndex } from "./search.mjs";
-import { inspectProfile } from "./profile.mjs";
+import { inspectProfile, readBuildProfile } from "./profile.mjs";
 import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
 import {
@@ -15,11 +15,10 @@ import {
   mkdirSync,
   copyFileSync,
 } from "node:fs";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 const require = createRequire(import.meta.url);
-const folder = resolve(process.env.PORTFOLIO_CONTENT || "example");
-const profile = JSON.parse(
-  read(join(folder, "profile.json"), "utf8").replace(/^\uFEFF/, ""),
+const { folder, profile, example } = readBuildProfile(
+  process.env.PORTFOLIO_CONTENT,
 );
 inspectProfile(profile);
 const situations = readSituations(folder, profile);
@@ -162,7 +161,7 @@ write(
   JSON.stringify({
     name: "portfolio",
     version: require("../package.json").version,
-    example: !process.env.PORTFOLIO_CONTENT,
+    example,
   }),
 );
 // Sur DEV, le QR code reste un lien public déjà actif. Aucun domaine de recette imprimé.

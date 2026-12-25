@@ -1,7 +1,19 @@
 import assert from "node:assert/strict";
-import { inspectProfile } from "../scripts/profile.mjs";
+import { isDeepStrictEqual } from "node:util";
+import { inspectProfile, readBuildProfile } from "../scripts/profile.mjs";
 import { readFileSync as file, existsSync } from "node:fs";
 const src = JSON.parse(file("generated/profile.json"));
+const version = JSON.parse(file("out/bundle/version.json"));
+assert.equal(version.name, "portfolio");
+if (process.env.PORTFOLIO_CONTENT)
+  assert.equal(
+    version.example,
+    readBuildProfile(process.env.PORTFOLIO_CONTENT).example,
+  );
+if (isDeepStrictEqual(src, readBuildProfile().profile))
+  assert.equal(version.example, true);
+assert.equal(readBuildProfile().example, true);
+assert.equal(readBuildProfile("./example").example, true);
 const wrong = structuredClone(src);
 wrong.contact.privateNotes = "not a public field";
 assert.throws(() => inspectProfile(wrong), /Profile mismatch/);
