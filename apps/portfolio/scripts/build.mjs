@@ -1,3 +1,8 @@
+import {
+  readSituations,
+  attachSituations,
+  writeSituations,
+} from "./situations.mjs";
 import { makeTours } from "./immersions.mjs";
 import { generateDossier } from "./e5.mjs";
 import { makeIndex } from "./search.mjs";
@@ -17,6 +22,8 @@ const profile = JSON.parse(
   read(join(folder, "profile.json"), "utf8").replace(/^\uFEFF/, ""),
 );
 inspectProfile(profile);
+const situations = readSituations(folder, profile);
+attachSituations(profile, situations);
 const prefix = process.env.PORTFOLIO_BASE ?? "/portfolio-v2";
 if (profile.photos.length !== 0 && profile.photos.length !== 4)
   throw Error("Use either zero or four photos");
@@ -101,6 +108,7 @@ if (profile.resume)
     if (!projectIds.has(id)) throw Error("Missing CV project");
 const target = "public/bundle";
 mkdirSync(target, { recursive: true });
+writeSituations(profile, situations, target);
 makeIndex(profile, target);
 mkdirSync("generated", { recursive: true });
 write("generated/profile.json", JSON.stringify(profile));

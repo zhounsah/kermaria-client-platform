@@ -71,6 +71,7 @@ export type Programme = {
     action: string;
     description: string;
     projects: string[];
+    practice?: { id: string; title: string }[];
   }[];
 };
 export type Experience = {

@@ -117,7 +117,7 @@ $("form").onsubmit = async (e) => {
       if (meta) {
         caseBox.add(new Option(d.title, article.id));
         for (const c of meta.codes) available.add(c);
-        add(article, "small", [...meta.units, ...meta.codes].join(" · "));
+        add(article, "small", "Fiche associée · " + [...meta.units, ...meta.codes].join(" · "));
       }
       add(article, "h2", d.title);
       add(article, "p", d.source);

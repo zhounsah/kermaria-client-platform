@@ -85,6 +85,18 @@ export function makeIndex(profile, target) {
           [block.ref, block.name],
           home + "?bloc=" + block.key + "#blocs",
         );
+        for (const row of block.practice || [])
+          add(
+            "Entraînement|Practice",
+            row.title,
+            [
+              block.key,
+              block.name,
+              row.id,
+              "mise en situation|practice scenario",
+            ],
+            "bundle/situations-" + lang + ".html#" + row.id,
+          );
       }
     }
     if (profile.experiences?.length)

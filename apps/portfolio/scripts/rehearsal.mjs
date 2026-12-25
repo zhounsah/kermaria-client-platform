@@ -1,13 +1,16 @@
 // Private rehearsal kit. Deliberately separate from the public build.
 import fs from "node:fs";
 import path from "node:path";
-const [questions, destination, evidenceFile] = process.argv.slice(2);
+import { readSituations } from "./situations.mjs";
+const [questions, destination, evidenceFile, practiceFile] =
+  process.argv.slice(2);
 if (!questions || !destination)
   throw Error("Provide a private question bank and output directory");
 for (const item of [
   questions,
   destination,
   ...(evidenceFile ? [evidenceFile] : []),
+  ...(practiceFile ? [practiceFile] : []),
 ]) {
   const relative = path.relative(
     fs.realpathSync("../.."),
@@ -86,9 +89,76 @@ if (
   Object.keys(resources).some((id) => !cases.some((c) => c.id === id))
 )
   throw Error("Check exercise bank");
+if (practiceFile) {
+  const scenarios = readSituations(
+    process.env.PORTFOLIO_CONTENT || "generated",
+    p,
+  );
+  const extra = JSON.parse(
+    fs.readFileSync(practiceFile, "utf8").replace(/^\uFEFF/, ""),
+  );
+  if (!scenarios.length || !Array.isArray(extra) || extra.length !== 40)
+    throw Error("Expected four practice scenarios and forty questions");
+  for (const s of scenarios) {
+    const rows = extra.filter((q) => q.caseId === s.id);
+    if (rows.length !== 10 || new Set(rows.map((q) => q.level)).size !== 3)
+      throw Error("Check practice coverage for " + s.id);
+    const id = "lab-" + s.id;
+    const prompts = rows.map(({ q, answer, hint, trap, level }, i) => {
+      if (
+        ![q, answer, hint, trap].every(
+          (x) => typeof x === "string" && x.trim(),
+        ) ||
+        ![1, 2, 3].includes(level) ||
+        seen.has(q)
+      )
+        throw Error("Check practice prompt " + s.id + " " + i);
+      seen.add(q);
+      return {
+        id: id + "-" + i,
+        q,
+        a: answer,
+        hint,
+        trap,
+        level: level - 1,
+        mode: "tech",
+      };
+    });
+    cases.push({
+      id,
+      n: cases.length + 1,
+      unit: s.unit,
+      title: s.unit + " · " + tr(s.title),
+      role: "Exercice proposé",
+      org: "Laboratoire",
+      units: [s.unit],
+      period: "Entraînement",
+      matches: [],
+      jury: false,
+      context: tr(s.lead),
+      limit: tr(s.limit),
+      resources: {
+        tip: tr(s.role) + " " + tr(s.observed),
+        status: tr(s.limit),
+      },
+      proofs: s.steps.map((step) => ({
+        name: tr(step.title),
+        body: [step.action, step.check, step.stop].map(tr).join(" "),
+        type: "exercise",
+      })),
+      prompts,
+    });
+  }
+}
 const template = fs.readFileSync("scripts/rehearsal.html", "utf8");
 const html = template.replace("__PRIVATE_BANK__", () =>
   JSON.stringify({ cases, names }).replaceAll("<", "\\u003c"),
 );
-fs.writeFileSync(path.join(destination, "Oral-E5-prive.html"), html);
+fs.writeFileSync(
+  path.join(
+    destination,
+    practiceFile ? "Oral-SISR-prive.html" : "Oral-E5-prive.html",
+  ),
+  html,
+);
 console.log(cases.length, "records", seen.size, "questions");

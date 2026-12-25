@@ -1,0 +1,1532 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Portfolio · E6 / E7</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        color-scheme: light;
+        --paper: #f5f7fc;
+        --card: #fff;
+        --ink: #121e35;
+        --muted: #41516a;
+        --blue: #1745bd;
+        --line: #cbd6e9;
+        --tint: #e4edff;
+        --shade: #b4ceff;
+        --signal: #ff6425;
+        --rust: #983710;
+        --focus: #b33800;
+        --space: clamp(2rem, 4.2vw, 3.8rem);
+        --mono: Consolas, "Liberation Mono", monospace;
+      }
+      :root.dark {
+        color-scheme: dark;
+        --paper: #090e1b;
+        --card: #111e33;
+        --ink: #f3f7ff;
+        --muted: #bfcee8;
+        --blue: #9fc4ff;
+        --line: #324461;
+        --tint: #172e54;
+        --shade: #254981;
+        --signal: #ff824c;
+        --rust: #ffab84;
+        --focus: #ff985e;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        font:
+          1.04rem/1.58 "Segoe UI",
+          Arial,
+          sans-serif;
+        overflow-wrap: anywhere;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      dl,
+      dd,
+      ul {
+        margin: 0;
+      }
+      h1,
+      h2,
+      h3 {
+        letter-spacing: -0.043em;
+        line-height: 1.12;
+        text-wrap: balance;
+      }
+      h1 {
+        font:
+          700 clamp(2.4rem, 5.2vw, 4.8rem) / 1.01 Arial,
+          sans-serif;
+        letter-spacing: -0.058em;
+        margin: 0.22em 0 0.32em;
+      }
+      h2 {
+        font-size: clamp(1.9rem, 3.1vw, 2.7rem);
+      }
+      h3 {
+        font-size: 1.26rem;
+        letter-spacing: -0.025em;
+      }
+      p,
+      dd {
+        color: var(--muted);
+        text-wrap: pretty;
+      }
+      button,
+      a,
+      summary {
+        color: inherit;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      button,
+      a {
+        font:
+          600 0.97rem/1.35 "Segoe UI",
+          Arial,
+          sans-serif;
+        text-decoration: none;
+      }
+      button {
+        border: 0;
+        background: transparent;
+        padding: 0;
+      }
+      a,
+      button {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.55rem;
+      }
+      :focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 4px;
+      }
+      h1:focus {
+        outline: none;
+      }
+      svg {
+        display: block;
+        flex: none;
+      }
+      .icon {
+        width: 1.25rem;
+        height: 1.25rem;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .wrap {
+        width: min(91%, 72rem);
+        margin-inline: auto;
+      }
+      .mono,
+      .num {
+        font: 700 0.83rem/1.4 var(--mono);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--blue);
+      }
+      .skip {
+        position: absolute;
+        z-index: 2;
+        left: 1rem;
+        top: 1rem;
+        transform: translateY(-200%);
+        background: var(--ink);
+        color: var(--paper);
+        padding: 0.7rem 1rem;
+      }
+      .skip:focus {
+        transform: none;
+      }
+      .bar,
+      .tools,
+      .brand,
+      .meta,
+      footer,
+      .question-head {
+        display: flex;
+        align-items: center;
+      }
+      .bar,
+      footer,
+      .question-head {
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      .bar {
+        padding: 1rem 0;
+      }
+      .brand {
+        font:
+          800 1.36rem/1.2 Arial,
+          sans-serif;
+        letter-spacing: -0.06em;
+        gap: 0.6rem;
+      }
+      .brand::before {
+        content: "";
+        width: 23px;
+        height: 20px;
+        transform: skewX(-19deg);
+        background: repeating-linear-gradient(
+          90deg,
+          var(--signal) 0 5px,
+          transparent 5px 9px
+        );
+        margin-left: 3px;
+      }
+      .tools {
+        gap: 0.4rem;
+      }
+      .tools > * {
+        min-width: 44px;
+        border-radius: 50px;
+      }
+      #print {
+        padding: 0 0.85rem;
+      }
+      #language {
+        padding: 0 0.9rem;
+        background: var(--ink);
+        color: var(--paper);
+      }
+      :root:not(.dark) .sun,
+      .dark .moon {
+        display: none;
+      }
+      #cases {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        border-block: 1px solid var(--line);
+      }
+      #cases a {
+        position: relative;
+        min-height: 54px;
+        padding: 0.65rem 0.5rem;
+        gap: 0.7rem;
+        color: var(--muted);
+      }
+      #cases a[aria-current] {
+        background: var(--tint);
+        color: var(--blue);
+        box-shadow: inset 0 -3px var(--blue);
+      }
+      #cases a:not([aria-current]) .num {
+        color: inherit;
+        font-weight: 400;
+      }
+      .hero,
+      .split,
+      .practice {
+        display: grid;
+        align-items: start;
+        gap: clamp(2rem, 5.5vw, 5.5rem);
+      }
+      .hero {
+        grid-template-columns: minmax(0, 1.7fr) minmax(17rem, 1fr);
+        align-items: center;
+        padding: var(--space) 0;
+      }
+      .meta {
+        gap: 0.8rem;
+      }
+      #unit {
+        background: var(--blue);
+        color: var(--card);
+        padding: 0.15rem 0.5rem;
+        border-radius: 0.28rem;
+        font-size: 0.98rem;
+      }
+      #lead {
+        font-size: clamp(1.1rem, 1.6vw, 1.37rem);
+        line-height: 1.47;
+        max-width: 52ch;
+      }
+      .notice {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.5rem;
+        font-size: 0.91rem;
+        margin-top: 1.15rem;
+        line-height: 1.45;
+      }
+      .notice .icon {
+        color: var(--blue);
+        width: 1.1rem;
+        height: 1.1rem;
+        margin-top: 0.11rem;
+      }
+      .diagram {
+        width: 100%;
+        height: auto;
+        color: var(--blue);
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.85;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .face {
+        fill: var(--card);
+      }
+      .side {
+        fill: var(--shade);
+      }
+      .lit {
+        fill: var(--tint);
+      }
+      .hot {
+        fill: var(--signal);
+        stroke: var(--card);
+        stroke-width: 1.4;
+      }
+      .trace {
+        stroke-dasharray: 4 6;
+        opacity: 0.72;
+      }
+      .split,
+      .practice {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
+      }
+      .record,
+      .questions,
+      .rehearsal {
+        padding: var(--space) 0;
+        border-top: 1px solid var(--line);
+      }
+      .record {
+        background: var(--card);
+        border-bottom: 1px solid var(--line);
+      }
+      .record .split {
+        grid-template-rows: auto 1fr;
+        row-gap: 1.8rem;
+      }
+      #facts {
+        grid-column: 2;
+        grid-row: 1/3;
+      }
+      dl > div + div {
+        margin-top: 1.25rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--line);
+      }
+      dt {
+        font-weight: 700;
+        color: var(--ink);
+        letter-spacing: -0.015em;
+        margin-bottom: 0.25rem;
+      }
+      dd {
+        max-width: 70ch;
+      }
+      #projects {
+        list-style: none;
+        padding: 0;
+        margin-top: 0.8rem;
+      }
+      #projects li {
+        border-top: 1px solid var(--line);
+      }
+      #projects a {
+        color: var(--blue);
+        width: 100%;
+        justify-content: space-between;
+        padding: 0.72rem 0.1rem;
+      }
+      #projects a span {
+        min-width: 0;
+      }
+      .rehearsal {
+        border: 0;
+      }
+      .rehearsal h2 {
+        color: var(--blue);
+      }
+      .intro {
+        max-width: 72ch;
+        margin: 0.8rem 0 1.65rem;
+      }
+      .practice {
+        gap: clamp(1.5rem, 3vw, 3rem);
+      }
+      #steps {
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+      }
+      [data-step] {
+        position: relative;
+        justify-content: flex-start;
+        text-align: left;
+        gap: 0.9rem;
+        min-height: 64px;
+        padding: 0.75rem 0.9rem;
+        border-radius: 0.75rem;
+        font-size: 1.04rem;
+      }
+      [data-step] + [data-step]::before {
+        content: "";
+        position: absolute;
+        left: calc(0.9rem + 1.15rem);
+        bottom: calc(50% + 1.15rem);
+        height: calc(50% - 0.6rem);
+        border-left: 1px solid var(--line);
+      }
+      [data-step]:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        left: calc(0.9rem + 1.15rem);
+        top: calc(50% + 1.15rem);
+        height: calc(50% - 1.15rem);
+        border-left: 1px solid var(--line);
+      }
+      [data-step] .num {
+        display: grid;
+        place-items: center;
+        flex: none;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        width: 2.3rem;
+        height: 2.3rem;
+        background: var(--card);
+      }
+      [data-step][aria-selected="true"] {
+        color: var(--blue);
+        background: var(--tint);
+      }
+      [aria-selected="true"] .num {
+        border-color: var(--blue);
+        background: var(--blue);
+        color: var(--card);
+      }
+      [role="tabpanel"] {
+        padding: clamp(1.15rem, 2.8vw, 2rem);
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 1rem;
+      }
+      [role="tabpanel"] h3 {
+        display: none;
+      }
+      [role="tabpanel"] dt {
+        display: flex;
+        gap: 0.65rem;
+        align-items: center;
+        color: var(--blue);
+      }
+      [role="tabpanel"] dt::before {
+        content: "";
+        width: 0.7rem;
+        height: 0.7rem;
+        flex: none;
+        box-sizing: border-box;
+        border: 2px solid currentColor;
+        border-radius: 50%;
+      }
+      [role="tabpanel"] .check dt::before {
+        height: 0.42rem;
+        border-width: 0 0 2px 2px;
+        border-radius: 0;
+        transform: translateY(-0.1rem) rotate(-45deg);
+      }
+      [role="tabpanel"] .stop dt {
+        color: var(--rust);
+      }
+      [role="tabpanel"] .stop dt::before {
+        border-radius: 2px;
+        background: currentColor;
+      }
+      .questions {
+        align-items: start;
+      }
+      .question-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      #expand {
+        color: var(--blue);
+        text-decoration: underline;
+        text-underline-offset: 0.32rem;
+      }
+      details {
+        border-bottom: 1px solid var(--line);
+      }
+      summary {
+        list-style: none;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: baseline;
+        gap: 1rem;
+        min-height: 54px;
+        padding: 1.15rem 0;
+        font-weight: 650;
+        font-size: 1.09rem;
+        line-height: 1.45;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary::after {
+        content: "";
+        width: 1rem;
+        height: 1rem;
+        align-self: center;
+        background:
+          linear-gradient(currentColor, currentColor) center/100% 2px no-repeat,
+          linear-gradient(currentColor, currentColor) center/2px 100% no-repeat;
+      }
+      details[open] summary {
+        color: var(--blue);
+      }
+      details[open] summary::after {
+        background-size:
+          100% 2px,
+          0 0;
+      }
+      details p {
+        padding: 0 1.75rem 1.4rem 2.15rem;
+      }
+      footer {
+        padding: 1.55rem 0 2.4rem;
+        border-top: 1px solid var(--line);
+        flex-wrap: wrap;
+      }
+      footer a:last-child {
+        color: var(--blue);
+      }
+      @media (hover: hover) {
+        .tools > *:hover,
+        #language:hover,
+        #cases a:hover {
+          color: var(--card);
+          background: var(--blue);
+        }
+        #cases a:hover .num {
+          color: inherit;
+        }
+        [data-step]:hover {
+          background: var(--tint);
+          color: var(--blue);
+        }
+        summary:hover,
+        footer a:hover,
+        .brand:hover {
+          color: var(--blue);
+        }
+        #projects a:hover span,
+        footer a:hover {
+          text-decoration: underline;
+          text-underline-offset: 0.25rem;
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        button,
+        a,
+        summary {
+          transition:
+            background-color 0.16s,
+            color 0.16s;
+        }
+        [role="tabpanel"]:not([hidden]),
+        details[open] p {
+          animation: appear 0.18s ease-out;
+        }
+        @keyframes appear {
+          from {
+            opacity: 0.45;
+            transform: translateY(4px);
+          }
+        }
+      }
+      @media (max-width: 50rem) {
+        .hero {
+          grid-template-columns: 1fr;
+          gap: 1.2rem;
+          padding-bottom: 1.5rem;
+        }
+        .diagram {
+          width: min(72%, 17rem);
+          justify-self: center;
+        }
+        .split,
+        .practice {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 1.1rem;
+        }
+        #facts {
+          grid-column: auto;
+          grid-row: auto;
+        }
+        .record .split {
+          grid-template-rows: auto;
+          row-gap: 1.5rem;
+        }
+        .related {
+          margin-top: 0.5rem;
+        }
+        .question-head {
+          flex-direction: row;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 0.45rem 1rem;
+        }
+        #steps {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 0.3rem;
+        }
+        [data-step] {
+          justify-content: center;
+          min-height: 50px;
+          padding: 0.3rem;
+        }
+        [data-step]::before,
+        [data-step]::after {
+          display: none;
+        }
+        [data-step] .step-text {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+          white-space: nowrap;
+        }
+        [role="tabpanel"] h3 {
+          display: block;
+          margin-bottom: 1.3rem;
+        }
+        #cases a {
+          gap: 0.4rem;
+          font-size: 0.92rem;
+        }
+      }
+      @media (max-width: 40rem) {
+        .bar {
+          padding: 0.75rem 0;
+          gap: 0.3rem;
+        }
+        .brand {
+          font-size: 1.15rem;
+          gap: 0.5rem;
+        }
+        .brand::before {
+          height: 17px;
+        }
+        .tools {
+          gap: 0.12rem;
+        }
+        #print {
+          padding: 0;
+        }
+        #print span {
+          display: none;
+        }
+        #language {
+          padding: 0 0.72rem;
+        }
+        #cases {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        #cases a {
+          min-height: 46px;
+          justify-content: flex-start;
+          padding-inline: 0.6rem;
+          gap: 0.65rem;
+        }
+        #cases a:nth-child(-n + 2) {
+          border-bottom: 1px solid var(--line);
+        }
+        #cases a[aria-current] {
+          box-shadow: inset 3px 0 var(--blue);
+        }
+        h1 {
+          font-size: clamp(2rem, 8.5vw, 3rem);
+          margin-block: 0.35em;
+        }
+        summary {
+          gap: 0.6rem;
+          font-size: 1.03rem;
+        }
+        details p {
+          padding: 0 0 1.3rem;
+        }
+        .notice {
+          font-size: 0.875rem;
+        }
+        footer {
+          gap: 0.35rem;
+        }
+      }
+      @media (max-width: 23rem) {
+        .tools {
+          gap: 0;
+        }
+        #language {
+          padding: 0.4rem;
+        }
+        #cases a {
+          gap: 0.35rem;
+          padding-inline: 0.28rem;
+        }
+        .bar {
+          flex-wrap: wrap;
+        }
+      }
+      @media (forced-colors: active) {
+        [aria-current],
+        [aria-selected="true"] {
+          outline: 2px solid Highlight;
+          outline-offset: -3px;
+        }
+        summary::after {
+          content: "+";
+          height: auto;
+        }
+        details[open] summary::after {
+          content: "−";
+        }
+        .diagram {
+          display: none;
+        }
+      }
+      @page {
+        size: A4 portrait;
+        margin: 12mm 14mm;
+      }
+      @media print {
+        :root,
+        :root.dark {
+          color-scheme: light;
+          --ink: #000;
+          --muted: #191919;
+          --blue: #123477;
+          --rust: #692706;
+          --paper: #fff;
+          --card: #fff;
+          --line: #aaa;
+        }
+        * {
+          animation: none !important;
+          transition: none !important;
+          box-shadow: none !important;
+        }
+        body {
+          font:
+            10pt/1.25 "Segoe UI",
+            Arial,
+            sans-serif;
+        }
+        .wrap {
+          width: auto;
+          max-width: none;
+        }
+        header,
+        .skip,
+        .diagram,
+        .notice .icon,
+        #steps,
+        #expand,
+        #projects .icon,
+        footer,
+        summary::after {
+          display: none !important;
+        }
+        .hero,
+        .record,
+        .questions,
+        .rehearsal {
+          padding: 2.5mm 0;
+        }
+        .hero,
+        .split,
+        .practice,
+        .question-head,
+        #projects a,
+        summary,
+        dt {
+          display: block;
+        }
+        #unit {
+          padding: 0;
+          background: none;
+          color: var(--blue);
+        }
+        .meta,
+        .num {
+          font-size: 9pt;
+        }
+        h1 {
+          font-size: 21pt;
+          margin: 2.5mm 0;
+        }
+        h2 {
+          font-size: 17pt;
+          margin: 0 0 3mm;
+        }
+        h3,
+        [role="tabpanel"] h3 {
+          display: block;
+          font-size: 12pt;
+          margin: 0 0 2mm;
+        }
+        #lead {
+          font-size: 12pt;
+          max-width: none;
+        }
+        .notice,
+        .intro {
+          font-size: 10pt;
+          margin: 2mm 0;
+          max-width: none;
+        }
+        h1,
+        h2,
+        h3,
+        summary,
+        dt,
+        .intro,
+        .meta {
+          break-after: avoid;
+        }
+        p,
+        dd {
+          max-width: none;
+          text-wrap: wrap;
+          orphans: 2;
+          widows: 2;
+        }
+        dl > div,
+        li,
+        details,
+        .hero,
+        [role="tabpanel"] {
+          break-inside: avoid;
+        }
+        dl > div + div {
+          margin: 2.5mm 0 0;
+          padding: 0;
+          border: none;
+        }
+        dt,
+        [role="tabpanel"] dt {
+          display: inline;
+          margin: 0;
+        }
+        dt::before,
+        [role="tabpanel"] dt::before {
+          display: none;
+        }
+        dd {
+          display: inline;
+          margin-left: 1.5mm;
+        }
+        .related {
+          margin-top: 4mm;
+        }
+        #projects {
+          margin: 0;
+          padding-left: 5mm;
+          list-style: disc;
+        }
+        #projects li {
+          border: 0;
+        }
+        #projects a {
+          font: inherit;
+          margin: 0;
+          padding: 0.4mm 0;
+          min-height: 0;
+        }
+        [role="tabpanel"],
+        [role="tabpanel"][hidden] {
+          display: block !important;
+          border: 0;
+          border-top: 1px solid var(--line);
+          border-radius: 0;
+          padding: 3mm 0;
+          margin-top: 2mm;
+        }
+        summary {
+          min-height: 0;
+          padding: 1.5mm 0 1mm;
+          font-size: 10.5pt;
+        }
+        summary .num {
+          margin-right: 2mm;
+        }
+        details p {
+          padding: 0 0 1.5mm;
+        }
+        .rehearsal {
+          break-before: page;
+          font-size: 11pt;
+          line-height: 1.42;
+        }
+        .rehearsal::before {
+          content: attr(data-caption);
+          display: block;
+          color: var(--blue);
+          font-weight: bold;
+          margin-bottom: 4mm;
+        }
+        details::details-content {
+          content-visibility: visible;
+          display: block;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <button type="button" class="skip" id="skip" data-copy="skip"></button>
+    <header class="wrap">
+      <div class="bar">
+        <a class="brand" id="home">Portfolio</a>
+        <div class="tools">
+          <button type="button" id="print">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17.5 11.5h.5"
+              />
+            </svg>
+            <span data-copy="print"></span>
+          </button>
+          <button type="button" id="theme" aria-pressed="false">
+            <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.7 14.1A9 9 0 0 1 9.9 3.3a8.7 8.7 0 0 0 10.8 10.8Z" />
+            </svg>
+            <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
+              />
+            </svg>
+          </button>
+          <a id="language"></a>
+        </div>
+      </div>
+      <nav id="cases">
+        <a href="#systemes" data-id="systemes"
+          ><span class="num"></span><span data-copy="systemes"></span
+        ></a>
+        <a href="#multisite" data-id="multisite"
+          ><span class="num"></span><span data-copy="multisite"></span
+        ></a>
+        <a href="#identites" data-id="identites"
+          ><span class="num"></span><span data-copy="identites"></span
+        ></a>
+        <a href="#patrimoine" data-id="patrimoine"
+          ><span class="num"></span><span data-copy="patrimoine"></span
+        ></a>
+      </nav>
+    </header>
+    <main>
+      <div class="hero wrap">
+        <div>
+          <div class="meta mono">
+            <span id="unit"></span><span id="position"></span>
+          </div>
+          <h1 id="title" tabindex="-1"></h1>
+          <p id="lead"></p>
+          <p class="notice">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5" />
+              <path d="M12 11v5m0-9v.5" />
+            </svg>
+            <span data-copy="notice"></span>
+          </p>
+        </div>
+        <svg
+          class="diagram"
+          viewBox="0 0 352 216"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <defs>
+            <pattern
+              id="grid"
+              width="48"
+              height="24"
+              patternUnits="userSpaceOnUse"
+            >
+              <path
+                d="M0 0 48 24M48 0 0 24"
+                stroke="currentColor"
+                fill="none"
+                stroke-width=".8"
+              />
+            </pattern>
+            <radialGradient id="fade">
+              <stop offset=".52" stop-color="white" />
+              <stop offset="1" stop-color="white" stop-opacity="0" />
+            </radialGradient>
+            <mask id="edge">
+              <rect width="352" height="216" fill="url(#fade)" stroke="none" />
+            </mask>
+            <g id="node">
+              <ellipse rx="9" ry="5" class="face" />
+              <ellipse rx="5" ry="3" class="hot" />
+            </g>
+            <g id="rack">
+              <path d="M-74 0 0-37 74 0 0 37Z" class="face" />
+              <path d="M-74 0 0 37V58L-74 21Z" class="lit" />
+              <path d="M74 0 0 37V58L74 21Z" class="side" />
+              <path
+                d="M-63 16l30 15m-30-10 20 10M12 40v9m6-12v9m6-12v9m6-12v9m6-12v9m6-12v9m6-12v9m6-12v9m6-12v9"
+              />
+              <circle class="hot" cx="-13" cy="41" r="4" />
+              <circle class="hot" cx="-23" cy="36" r="3" />
+            </g>
+            <g id="art-systemes">
+              <path class="trace" d="M31 122 176 50 321 122 176 195Z" />
+              <path
+                d="M38 81 104 114M314 81 246 115M32 159 88 131 120 147M320 159 265 131 232 147"
+              />
+              <use href="#node" x="38" y="81" />
+              <use href="#node" x="314" y="81" />
+              <use href="#node" x="32" y="159" />
+              <use href="#node" x="320" y="159" />
+              <use href="#rack" x="176" y="119" />
+              <use href="#rack" x="176" y="86" />
+              <use href="#rack" x="176" y="53" />
+              <g transform="translate(176 53) scale(1 .5) rotate(45)">
+                <path
+                  d="M-31-13h62m-62 13h62m-62 13h62M-13-31v62M0-31v62m13-62v62"
+                  stroke-width="3"
+                />
+                <rect
+                  x="-20"
+                  y="-20"
+                  width="40"
+                  height="40"
+                  rx="3"
+                  class="lit"
+                  stroke-width="3"
+                />
+                <rect x="-11" y="-11" width="22" height="22" class="hot" />
+              </g>
+            </g>
+            <g id="site">
+              <path class="lit" d="M-65 0 0-32.5 65 0 0 32.5Z" />
+              <path class="face" d="M-42-66 0-87 42-66 0-45Z" />
+              <path class="face" d="M-42-66 0-45V21L-42 0Z" />
+              <path class="side" d="M42-66 0-45V21L42 0Z" />
+              <path d="M-29-66 0-80 29-66 0-52Z" class="lit" />
+              <path d="M0-66v-20m-7 1a9 9 0 0 1 14 0m-19-5a16 16 0 0 1 24 0" />
+              <circle class="hot" cy="-86" r="3.8" />
+              <g transform="matrix(1 .5 0 1 -42 -66)">
+                <path
+                  d="M8 13h5m5 0h5m5 0h5M8 25h5m5 0h5m5 0h5M8 37h5m5 0h5m5 0h5"
+                  stroke-width="4"
+                />
+                <path class="lit" d="M15 66V49H27V66Z" />
+              </g>
+              <path d="M8-37 34-50M8-25 34-38M8-13 34-26M8-1 34-14" />
+            </g>
+            <g id="art-multisite">
+              <path
+                class="trace"
+                d="M83 146 181 195 268 151V91M86 147V95L198 39 267 74"
+              />
+              <path
+                d="M87 148 132 170 209 131 231 142 300 108"
+                stroke-width="2.6"
+              />
+              <use href="#node" x="132" y="170" />
+              <use href="#node" x="209" y="131" />
+              <use href="#node" x="231" y="142" />
+              <use href="#site" x="86" y="148" />
+              <use href="#site" x="268" y="112" />
+            </g>
+            <g id="art-identites">
+              <path class="trace" d="M26 126 176 51 326 126 176 201Z" />
+              <path class="lit" d="M39 126 176 58 313 126 176 194Z" />
+              <g transform="matrix(1 -.42 0 1 68 80)">
+                <rect
+                  x="-7"
+                  y="-3"
+                  width="147"
+                  height="100"
+                  rx="9"
+                  class="side"
+                />
+                <rect width="147" height="100" rx="9" class="face" />
+                <rect x="57" y="8" width="33" height="6" rx="3" class="lit" />
+                <rect x="14" y="25" width="51" height="60" rx="5" class="lit" />
+                <circle cx="39.5" cy="45" r="10" class="face" />
+                <path d="M22 76a17.5 17.5 0 1 1 35 0Z" class="side" />
+                <path d="M78 32h52m-52 11h34M78 62h38M78 73h22" />
+                <path d="M67 11v-24a6 6 0 0 1 12 0v24" stroke-width="4" />
+              </g>
+              <g transform="translate(235 68)">
+                <path
+                  d="M0-8Q18 7 48 10V47Q48 81 0 112Q-48 81-48 47V10Q-18 7 0-8Z"
+                  class="side"
+                />
+                <path
+                  d="M0 2Q17 15 39 18V47Q39 76 0 101Q-39 76-39 47V18Q-17 15 0 2Z"
+                  class="face"
+                />
+                <path d="M-13 46V36a13 13 0 0 1 26 0v10" stroke-width="4" />
+                <rect
+                  x="-19"
+                  y="44"
+                  width="38"
+                  height="30"
+                  class="lit"
+                  rx="5"
+                />
+                <circle cy="57" class="hot" r="6" />
+                <path d="M0 60v6" />
+              </g>
+            </g>
+            <g id="art-patrimoine">
+              <path class="trace" d="M23 127 176 50 329 127 176 204Z" />
+              <path class="lit" d="M38 129 176 60 314 129 176 198Z" />
+              <g transform="matrix(1 -.4 0 1 157 67)">
+                <rect
+                  x="-6"
+                  y="-4"
+                  width="125"
+                  height="134"
+                  rx="7"
+                  class="side"
+                />
+                <rect width="125" height="134" rx="7" class="face" />
+                <rect
+                  x="11"
+                  y="13"
+                  width="103"
+                  height="110"
+                  rx="3"
+                  class="lit"
+                />
+                <path d="M37 18V-2H52A11 11 0 0 1 74-2H89V18Z" class="face" />
+                <circle cx="63" cy="-2" r="4" class="hot" />
+                <path
+                  d="M24 39l6 7 11-14m-17 35 6 7 11-14m-17 35 6 7 11-14"
+                  stroke-width="3"
+                />
+                <path
+                  d="M52 35h49M52 44h30M52 63h49M52 72h35M52 91h49M52 100h27"
+                />
+              </g>
+              <g transform="translate(115 99)">
+                <path class="face" d="M-60 0 0-30 60 0 0 30Z" />
+                <path class="lit" d="M-60 0 0 30V93L-60 63Z" />
+                <path class="side" d="M60 0 0 30V93L60 63Z" />
+                <path
+                  d="M-38-11 22 19V41L37 33V11L-23-19Z"
+                  fill="var(--signal)"
+                />
+                <g transform="matrix(1 .5 0 1 -49 23)">
+                  <rect width="37" height="24" rx="2" class="face" />
+                  <path
+                    d="M6 5v14m4-14v14m6-14v14m8-14v14m7-14v14M19 5v14"
+                    stroke-width="2.4"
+                  />
+                </g>
+              </g>
+            </g>
+          </defs>
+          <rect
+            width="352"
+            height="216"
+            stroke="none"
+            fill="url(#grid)"
+            mask="url(#edge)"
+            opacity=".32"
+          />
+          <path
+            d="M28 34h10m-5-5v10M314 34h10m-5-5v10M28 182h10m-5-5v10M314 182h10m-5-5v10"
+            opacity=".6"
+            stroke-width="1.3"
+          />
+          <use id="drawing" href="#art-systemes" />
+        </svg>
+      </div>
+      <section class="record" aria-labelledby="record-heading">
+        <div class="wrap split">
+          <h2 id="record-heading" data-copy="record"></h2>
+          <dl id="facts"></dl>
+          <div class="related">
+            <h3 data-copy="related"></h3>
+            <ul id="projects"></ul>
+          </div>
+        </div>
+      </section>
+      <section class="rehearsal wrap" aria-labelledby="exercise-heading">
+        <h2 id="exercise-heading" data-copy="exercise"></h2>
+        <p class="intro" data-copy="intro"></p>
+        <div class="practice">
+          <div
+            id="steps"
+            role="tablist"
+            aria-labelledby="exercise-heading"
+          ></div>
+          <div id="panels"></div>
+        </div>
+      </section>
+      <section class="questions wrap split" aria-labelledby="oral-heading">
+        <div class="question-head">
+          <h2 id="oral-heading" data-copy="oral"></h2>
+          <button
+            id="expand"
+            type="button"
+            aria-controls="answers"
+            data-copy="expand"
+          ></button>
+        </div>
+        <div id="answers"></div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a id="back">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M20 12H4m7-7-7 7 7 7" />
+        </svg>
+        <span data-copy="back"></span>
+      </a>
+      <a id="next">
+        <span id="next-name"></span>
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M4 12h16m-7-7 7 7-7 7" />
+        </svg>
+      </a>
+    </footer>
+    <template id="arrow">
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+        <path d="M6 18 18 6M6 6h12v12" />
+      </svg>
+    </template>
+    <noscript
+      ><p class="wrap">
+        Activer JavaScript pour consulter les situations.
+        <span lang="en">Enable JavaScript to view the case studies.</span>
+      </p></noscript
+    >
+    <script>
+      "use strict";
+      const data = __DATA__;
+      const lang = data.lang;
+      const other = lang === "en" ? "fr" : "en";
+      const root = document.documentElement;
+      root.lang = lang;
+      const copy = {
+        skip: "Aller à la situation|Skip to the case study",
+        back: "Retour aux blocs|Back to skill areas",
+        menu: "Situations pédagogiques E6 et E7|E6 and E7 case studies",
+        print: "Imprimer|Print",
+        theme: "Mode sombre|Dark mode",
+        systemes: "Systèmes|Systems",
+        multisite: "Multisite|Multiple sites",
+        identites: "Identités|Identities",
+        patrimoine: "Patrimoine|IT assets",
+        position: "Situation|Case study",
+        notice:
+          "Ce support pédagogique ne vaut pas validation officielle de l’ESNA.|This study guide does not imply official approval by ESNA.",
+        record: "Bilan réel|Actual experience",
+        context: "Contexte|Context",
+        role: "Rôle personnel et contributions|My role and other contributions",
+        observed: "Résultats et observations|Results and observations",
+        limit: "Limites des constats|Limits of the evidence",
+        related: "Projets associés|Related projects",
+        exercise: "Exercice proposé|Proposed exercise",
+        intro:
+          "Quatre étapes à répéter en environnement isolé. Ce scénario ne constitue pas un compte rendu d’exécution.|Practise these four steps in an isolated environment. The steps describe a proposed test only.",
+        step: "Étape|Step",
+        action: "Action à mener|Action",
+        check: "Contrôle à effectuer|What to check",
+        stop: "Arrêt ou retour en arrière|When to stop or roll back",
+        oral: "Questions d’oral|Oral exam questions",
+        expand: "Tout déplier|Expand all",
+        collapse: "Tout replier|Collapse all",
+        next: "Situation suivante|Next case study",
+      };
+      function local(value) {
+        const [fr, en] = value.split("|");
+        return (lang === "en" && en ? en : fr).trim();
+      }
+      const t = (key) => local(copy[key]);
+      const get = (id) => document.getElementById(id);
+      const number = (n) => String(n).padStart(2, "0");
+      function add(parent, tag, text, className) {
+        const element = document.createElement(tag);
+        if (text !== undefined) element.textContent = text;
+        if (className) element.className = className;
+        parent.append(element);
+        return element;
+      }
+
+      document.querySelectorAll("[data-copy]").forEach((el) => {
+        el.textContent = t(el.dataset.copy);
+      });
+      const links = [...get("cases").querySelectorAll("[data-id]")];
+      const cases = new Map(data.situations.map((item) => [item.id, item]));
+      for (const link of links)
+        link.querySelector(".num").textContent = cases.get(
+          link.dataset.id,
+        ).unit;
+      get("home").setAttribute("aria-label", "Portfolio · " + t("back"));
+      get("cases").setAttribute("aria-label", t("menu"));
+      for (const id of ["print", "theme"]) {
+        get(id).title = t(id);
+        get(id).setAttribute("aria-label", t(id));
+      }
+      const language = get("language");
+      language.lang = language.hreflang = other;
+      language.textContent = other.toUpperCase();
+      language.title = other === "en" ? "English" : "Français";
+      language.setAttribute(
+        "aria-label",
+        language.textContent + " · " + language.title,
+      );
+      const scheme = matchMedia("(prefers-color-scheme: dark)");
+      let manualTheme = false;
+      function setDark(dark) {
+        root.classList.toggle("dark", dark);
+        get("theme").setAttribute("aria-pressed", String(dark));
+      }
+      setDark(scheme.matches);
+      scheme.addEventListener("change", () => {
+        if (!manualTheme) setDark(scheme.matches);
+      });
+      get("theme").addEventListener("click", () => {
+        manualTheme = true;
+        setDark(!root.classList.contains("dark"));
+      });
+
+      function rows(list, source, fields) {
+        for (const key of fields) {
+          const row = add(list, "div", undefined, key);
+          add(row, "dt", t(key));
+          add(row, "dd", local(source[key]));
+        }
+      }
+      function renderRecord(item) {
+        get("facts").replaceChildren();
+        rows(get("facts"), item, ["context", "role", "observed", "limit"]);
+        const projects = get("projects");
+        projects.replaceChildren();
+        for (const id of item.projects) {
+          const link = add(add(projects, "li"), "a");
+          link.href = "../" + lang + "/" + encodeURIComponent(id) + ".html";
+          add(link, "span", local(data.labels[id]));
+          link.append(get("arrow").content.cloneNode(true));
+        }
+      }
+
+      const steps = get("steps");
+      const panels = get("panels");
+      const narrow = matchMedia("(max-width:50rem)");
+      function orient() {
+        steps.setAttribute(
+          "aria-orientation",
+          narrow.matches ? "horizontal" : "vertical",
+        );
+      }
+      orient();
+      narrow.addEventListener("change", orient);
+      function selectStep(index) {
+        Array.from(steps.children).forEach((tab, i) => {
+          const active = i === index;
+          tab.setAttribute("aria-selected", String(active));
+          tab.tabIndex = active ? 0 : -1;
+          panels.children[i].hidden = !active;
+        });
+      }
+      function renderExercise(item) {
+        steps.replaceChildren();
+        panels.replaceChildren();
+        item.steps.forEach((step, index) => {
+          const title = local(step.title);
+          const name = t("step") + " " + (index + 1) + " · " + title;
+          const tab = add(steps, "button");
+          tab.type = "button";
+          tab.id = "tab-" + index;
+          tab.dataset.step = String(index);
+          tab.setAttribute("role", "tab");
+          tab.setAttribute("aria-controls", "panel-" + index);
+          add(tab, "span", number(index + 1), "num");
+          tab.append(" ");
+          add(tab, "span", title, "step-text");
+          tab.addEventListener("click", () => selectStep(index));
+          const panel = add(panels, "div");
+          panel.id = "panel-" + index;
+          panel.tabIndex = 0;
+          panel.setAttribute("role", "tabpanel");
+          panel.setAttribute("aria-labelledby", tab.id);
+          add(panel, "h3", name);
+          rows(add(panel, "dl"), step, ["action", "check", "stop"]);
+        });
+        selectStep(0);
+      }
+      steps.addEventListener("keydown", (event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        const tab = event.target.closest("[data-step]");
+        if (!tab) return;
+        const index = Number(tab.dataset.step);
+        const count = steps.children.length;
+        let next;
+        switch (event.key) {
+          case "ArrowRight":
+          case "ArrowDown":
+            next = (index + 1) % count;
+            break;
+          case "ArrowLeft":
+          case "ArrowUp":
+            next = (index + count - 1) % count;
+            break;
+          case "Home":
+            next = 0;
+            break;
+          case "End":
+            next = count - 1;
+            break;
+          default:
+            return;
+        }
+        event.preventDefault();
+        selectStep(next);
+        steps.children[next].focus();
+      });
+
+      const answers = get("answers");
+      const expand = get("expand");
+      function allOpen() {
+        return Array.from(answers.children).every((el) => el.open);
+      }
+      function updateExpand() {
+        expand.textContent = t(allOpen() ? "collapse" : "expand");
+      }
+      expand.addEventListener("click", () => {
+        const open = !allOpen();
+        for (const details of answers.children) details.open = open;
+        updateExpand();
+      });
+      function renderQuestions(item) {
+        answers.replaceChildren();
+        item.questions.forEach(({ q, a }, index) => {
+          const details = add(answers, "details");
+          const summary = add(details, "summary");
+          add(summary, "span", number(index + 1), "num").setAttribute(
+            "aria-hidden",
+            "true",
+          );
+          add(summary, "span", local(q));
+          add(details, "p", local(a));
+          details.addEventListener("toggle", updateExpand);
+        });
+        updateExpand();
+      }
+
+      function focusTitle() {
+        get("title").focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+        if (get("title").getBoundingClientRect().bottom > window.innerHeight)
+          get("title").scrollIntoView();
+      }
+      get("skip").addEventListener("click", focusTitle);
+      for (const link of links) {
+        link.addEventListener("click", (event) => {
+          if (
+            link.hash === location.hash &&
+            !event.ctrlKey &&
+            !event.metaKey &&
+            !event.shiftKey &&
+            !event.altKey
+          ) {
+            event.preventDefault();
+            focusTitle();
+          }
+        });
+      }
+      function render(moveFocus) {
+        let index = links.findIndex((link) => link.hash === location.hash);
+        if (index < 0) {
+          index = 0;
+          history.replaceState(null, "", links[0].hash);
+        }
+        const link = links[index];
+        const item = cases.get(link.dataset.id);
+        for (const entry of links) entry.removeAttribute("aria-current");
+        link.setAttribute("aria-current", "location");
+        const next = links[(index + 1) % links.length];
+        get("next").href = next.hash;
+        get("next-name").textContent = t("next") + " · " + t(next.dataset.id);
+        language.href = "situations-" + other + ".html" + link.hash;
+        get("drawing").setAttribute("href", "#art-" + item.id);
+        get("home").href = get("back").href =
+          (lang === "en" ? "../en.html" : "../index.html") +
+          "?bloc=" +
+          item.unit +
+          "#blocs";
+        get("unit").textContent = item.unit;
+        get("position").textContent =
+          t("position") +
+          " " +
+          number(index + 1) +
+          " / " +
+          number(links.length);
+        get("title").textContent = local(item.title);
+        get("lead").textContent = local(item.lead);
+        document.title = local(item.title) + " · " + item.unit + " · Portfolio";
+        document.querySelector(".rehearsal").dataset.caption =
+          item.unit + " · " + local(item.title);
+        renderRecord(item);
+        renderExercise(item);
+        renderQuestions(item);
+        if (moveFocus) focusTitle();
+      }
+      window.addEventListener("hashchange", () => render(true));
+      render(false);
+
+      // Afficher toutes les étapes et réponses à l’impression, puis restaurer la lecture.
+      let printState;
+      window.addEventListener("beforeprint", () => {
+        if (printState) return;
+        document
+          .querySelector("main")
+          .append(document.querySelector(".rehearsal"));
+        printState = {
+          hidden: Array.from(panels.children).filter((el) => el.hidden),
+          closed: Array.from(answers.children).filter((el) => !el.open),
+        };
+        for (const panel of printState.hidden) panel.hidden = false;
+        for (const details of printState.closed) details.open = true;
+      });
+      window.addEventListener("afterprint", () => {
+        if (!printState) return;
+        document
+          .querySelector(".questions")
+          .before(document.querySelector(".rehearsal"));
+        for (const panel of printState.hidden) panel.hidden = true;
+        for (const details of printState.closed) details.open = false;
+        printState = undefined;
+        updateExpand();
+      });
+      get("print").addEventListener("click", () => window.print());
+    </script>
+  </body>
+</html>

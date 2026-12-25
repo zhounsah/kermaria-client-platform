@@ -59,6 +59,23 @@ try {
       assert.equal(new URL(p.url()).hash, "#blocs");
       await p.reload();
       await checkBlock(key);
+      const cases =
+        profile.training.blocks.find((b) => b.key === key)?.practice || [];
+      if (cases.length) {
+        const links = p.locator("#unit .practice-cards a");
+        assert.equal(await links.count(), cases.length);
+        const first = cases[0];
+        await links.first().click();
+        await p.waitForURL(
+          url + "/bundle/situations-" + lang + ".html#" + first.id,
+        );
+        assert.equal(
+          await p.textContent("h1"),
+          first.title.split("|")[Number(lang === "en")],
+        );
+        await p.click("#back");
+        await checkBlock(key);
+      }
     }
     await p.goto(home + "#projects");
     await p.click("#find");

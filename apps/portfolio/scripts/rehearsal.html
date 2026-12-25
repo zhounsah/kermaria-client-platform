@@ -7,7 +7,7 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'"
     />
-    <title>Atelier oral · E5</title>
+    <title>Atelier oral · BTS SIO SISR</title>
     <style>
       * {
         box-sizing: border-box;
@@ -430,6 +430,7 @@
             .replaceAll(">", "&gt;")
             .replaceAll('"', "&quot;");
         const types = {
+          exercise: "Étape proposée",
           plan: "Étude ou plan",
           note: "Documentation",
           account: "Témoignage",
@@ -507,8 +508,9 @@
             "</select></label>"
           );
         }
+        const trainingCount = cases.filter((c) => c.unit).length;
         const projectOpts = [
-          ["", "Toutes les réalisations"],
+          ["", "Tous les sujets"],
           ...cases.map((c) => [c.id, c.title]),
         ];
         const codeOpts = [
@@ -562,9 +564,13 @@
         function startPage(focus = true) {
           top("home");
           view.innerHTML =
-            '<small class="orange">RC24 / ' +
-            cases.length +
-            " fiches · " +
+            '<small class="orange">RC25 / ' +
+            (cases.length - trainingCount) +
+            " fiches E5" +
+            (trainingCount
+              ? " · " + trainingCount + " scénarios E6 et E7"
+              : "") +
+            " · " +
             bank.length +
             ' questions</small><h1>Prépare ta soutenance</h1><p>Explique ce que tu as fait, montre une trace et précise ce qu’elle permet de conclure.</p><div class="layout"><div class="panel"><div class="rate" id="modes">' +
             Object.entries(modes)
@@ -580,7 +586,20 @@
               )
               .join("") +
             '</div><p class="quiet" id="help"></p><div class="fields">' +
-            select("source", "Réalisation", projectOpts, pref.source) +
+            (trainingCount
+              ? select(
+                  "scope",
+                  "Parcours",
+                  [
+                    ["", "Tous les parcours"],
+                    ["E5", "E5 · Réalisations"],
+                    ["E6", "E6 · Administration"],
+                    ["E7", "E7 · Cybersécurité"],
+                  ],
+                  pref.scope,
+                )
+              : "") +
+            select("source", "Sujet", projectOpts, pref.source) +
             select("skill", "Compétence de la fiche", codeOpts, pref.skill) +
             select(
               "level",
@@ -604,6 +623,22 @@
             '<p>Les résultats viennent de ton autoévaluation. Les notes officielles relèvent du jury.</p><button id="see">Voir ma progression</button><details><summary>Conservation des données</summary><p>Les identifiants des questions, dates et appréciations restent dans ce navigateur pour ce fichier. Aucune voix ni réponse enregistrée. Exporte un bilan avant de déplacer le fichier.</p></details></div></div>';
           let pool = [];
           function update() {
+            pref.scope = $("#scope")?.value || "";
+            const selected = cases.find((c) => c.id === $("#source").value);
+            const matchesScope = (c) =>
+              !pref.scope || (c.unit || "E5") === pref.scope;
+            for (const [i, c] of cases.entries())
+              $("#source").options[i + 1].hidden = !matchesScope(c);
+            if (selected && !matchesScope(selected)) $("#source").value = "";
+            const scenario = Boolean(
+              (pref.scope && pref.scope !== "E5") ||
+                ($("#source").value && selected?.unit),
+            );
+            $("#skill").disabled = scenario;
+            if (scenario) $("#skill").value = "";
+            const job = document.querySelector('[data-mode="job"]');
+            job.disabled = scenario;
+            if (scenario && activeMode === "job") activeMode = "free";
             pref.source = $("#source").value;
             pref.skill = $("#skill").value;
             pref.level = $("#level").value;
@@ -621,6 +656,7 @@
             }[activeMode];
             pool = bank.filter(
               (q) =>
+                matchesScope(q.c) &&
                 (!pref.source || q.c.id === pref.source) &&
                 (!pref.skill || q.c.matches.some((m) => m.id === pref.skill)) &&
                 (pref.level === "" || q.level === Number(pref.level)) &&
@@ -690,7 +726,12 @@
             label +
             "</small><h1>" +
             e(c.title) +
-            '</h1><p>Présente le besoin, ton rôle, une décision, un contrôle, une pièce et une limite. Ne donne aucun identifiant interne.</p><div id="clock" role="timer"></div><div class="bar"><i></i></div><div class="row"><button id="pause">Pause</button><button class="go" id="next">' +
+            (c.unit
+              ? "</h1><p>" +
+                e(c.context) +
+                " Distingue tes observations des contrôles que tu proposes en laboratoire."
+              : "</h1><p>Présente le besoin, ton rôle, une décision, un contrôle, une pièce et une limite. Ne donne aucun identifiant interne.") +
+            '</p><div id="clock" role="timer"></div><div class="bar"><i></i></div><div class="row"><button id="pause">Pause</button><button class="go" id="next">' +
             (prep ? "Passer à l’exposé" : "Passer aux questions") +
             "</button></div></div>";
           let remaining = n * 1000,
@@ -743,7 +784,9 @@
         }
         function evidence(c) {
           const advice = c.resources
-            ? '<div class="box"><small>Pour le jury</small><p>' +
+            ? '<div class="box"><small>' +
+              (c.unit ? "Faits observés et limites" : "Pour le jury") +
+              "</small><p>" +
               e(c.resources.tip) +
               '</p><p class="quiet">' +
               e(c.resources.status) +
@@ -801,9 +844,21 @@
             e(q.q) +
             "</h1><div>" +
             badges(c) +
-            '</div><p class="quiet">Repères de la réalisation, à justifier par tes actions.</p><div class="row"><button id="hint">Indice</button><button id="answer" class="go">Voir les repères</button></div><div id="clue" class="box" hidden></div><div id="guide" hidden><div class="box"><small>Repères de réponse</small><p>' +
+            '</div><p class="quiet">' +
+            (c.unit
+              ? "Exercice en laboratoire. Distingue tes essais réels des contrôles proposés."
+              : "Repères de la réalisation, à justifier par tes actions.") +
+            '</p><div class="row"><button id="hint">Indice</button><button id="answer" class="go">Voir les repères</button></div><div id="clue" class="box" hidden></div><div id="guide" hidden><div class="box"><small>Repères de réponse</small><p>' +
             e(q.a) +
-            "</p></div><details><summary>Pièces et limites de la fiche</summary>" +
+            "</p>" +
+            (q.trap
+              ? "<small>Piège à éviter</small><p>" + e(q.trap) + "</p>"
+              : "") +
+            "</div><details><summary>" +
+            (c.unit
+              ? "Faits, limites et exercice proposé"
+              : "Pièces et limites de la fiche") +
+            "</summary>" +
             evidence(c) +
             '</details><h3>Comment as-tu répondu ?</h3><div class="rate">' +
             grades
@@ -815,9 +870,11 @@
           let step = 0;
           $("#hint").onclick = () => {
             const clues = [
-              c.role + " · " + c.period,
+              q.hint || c.role + " · " + c.period,
               "Appuie-toi sur " + c.proofs.map((p) => p.name).join(" / "),
-              c.pending || c.matches.map((m) => names[m.id]).join(" · "),
+              c.limit ||
+                c.pending ||
+                c.matches.map((m) => names[m.id]).join(" · "),
             ];
             $("#clue").hidden = false;
             $("#clue").textContent = clues[step++];
@@ -893,6 +950,115 @@
           $("#history").onclick = progress;
           focusTitle();
         }
+        const csvValue = (value) =>
+          String(value).replace(/^[=+@-]/, "'" + "$&");
+        function mergeReport(text) {
+          const lines = text
+            .replace(/^\uFEFF/, "")
+            .trim()
+            .split(/\r?\n/);
+          const headings =
+            '"Date locale";"Mode";"Réalisation";"Question";"Appréciation"';
+          if (lines.shift() !== headings || !lines.length) throw Error();
+          const key = (r) =>
+            [r.id, r.mode, r.grade, Math.floor(r.at / 1000)].join("|");
+          const known = new Set(historyRows.map(key)),
+            added = [];
+          let unmatched = 0,
+            repeats = 0;
+          for (const row of lines) {
+            if (row.length > 4000) throw Error();
+            const cols = row.split('";"');
+            if (cols.length !== 5 || !row.startsWith('"') || !row.endsWith('"'))
+              throw Error();
+            cols[0] = cols[0].slice(1);
+            cols[4] = cols[4].slice(0, -1);
+            const [date, label, title, question, grade] = cols.map((x) =>
+              x.replaceAll('""', '"'),
+            );
+            const found = bank.find(
+              (x) =>
+                csvValue(x.q) === question && csvValue(x.c.title) === title,
+            );
+            const mode = Object.keys(modes).find((k) => modes[k] === label);
+            const match = date.match(
+              /^(\d{1,2})\/(\d{1,2})\/(\d{4})[\s,]+(\d{1,2}):(\d{2}):(\d{2})$/,
+            );
+            if (!mode || !match || !grades.includes(grade)) throw Error();
+            const [d, m, y, h, min, s] = match.slice(1).map(Number);
+            const parsed = new Date(y, m - 1, d, h, min, s);
+            if (
+              y < 2020 ||
+              parsed.getDate() !== d ||
+              parsed.getMonth() + 1 !== m ||
+              parsed.getHours() !== h ||
+              parsed.getMinutes() !== min ||
+              parsed.getSeconds() !== s
+            )
+              throw Error();
+            if (!found) {
+              unmatched++;
+              continue;
+            }
+            const r = {
+              id: found.id,
+              mode,
+              grade: grades.indexOf(grade),
+              at: +parsed,
+            };
+            if (known.has(key(r))) {
+              repeats++;
+              continue;
+            }
+            known.add(key(r));
+            added.push(r);
+          }
+          if (added.length) {
+            historyRows = historyRows.concat(added).sort((a, b) => a.at - b.at);
+            persist();
+          }
+          return (
+            added.length +
+            " réponse(s) ajoutée(s) · " +
+            repeats +
+            " doublon(s) · " +
+            unmatched +
+            " question(s) inconnue(s)."
+          );
+        }
+        function moduleStats() {
+          if (!trainingCount) return "";
+          return (
+            '<h2>Par parcours</h2><div class="cards">' +
+            ["E5", "E6", "E7"]
+              .map((unit) => {
+                const qs = bank.filter((q) => (q.c.unit || "E5") === unit);
+                const tried = qs.filter((q) => last(q.id));
+                const retry = tried.filter((q) => last(q.id).grade < 2).length;
+                return (
+                  '<div class="box"><small>' +
+                  unit +
+                  "</small><p>" +
+                  tried.length +
+                  " / " +
+                  qs.length +
+                  " travaillées · " +
+                  retry +
+                  ' à reprendre</p><div class="bar"><i style="width:' +
+                  (100 * tried.length) / qs.length +
+                  '%"></i></div><button data-train="' +
+                  unit +
+                  '">' +
+                  (retry ? "Revoir" : "Travailler") +
+                  " " +
+                  unit +
+                  "</button></div>"
+                );
+              })
+              .join("") +
+            "</div>"
+          );
+        }
         function progress() {
           top("progress");
           const weak = bank.filter((q) => last(q.id)?.grade < 2);
@@ -921,7 +1087,9 @@
             stats() +
             '<div class="row"><button id="retry" class="go" ' +
             (!weak.length ? "disabled" : "") +
-            '>Retravailler mes réponses</button><button id="save">Exporter le bilan CSV</button></div><details><summary>Suivi par compétence associée</summary><p>Une fiche peut illustrer plusieurs compétences. Une question peut donc apparaître dans plusieurs groupes. Ces chiffres mesurent ta pratique.</p>' +
+            '>Retravailler mes réponses</button><button id="save">Exporter le bilan CSV</button><button id="load">Importer un bilan CSV</button><input id="report" type="file" accept=".csv,text/csv" hidden></div><p id="feedback" role="status">Pour reprendre sur cet appareil, importe un bilan de l’atelier RC24 ou RC25. Les heures sont locales. Les doublons sont ignorés.</p>' +
+            moduleStats() +
+            "<details><summary>Suivi par compétence associée</summary><p>Une fiche peut illustrer plusieurs compétences. Une question peut donc apparaître dans plusieurs groupes. Ces chiffres mesurent ta pratique.</p>" +
             bySkill +
             '</details><h2 style="margin-top:26px">Historique</h2>' +
             (entries(historyRows.slice(-80)) ||
@@ -931,6 +1099,38 @@
             pref = { source: "", skill: "", level: "", weak: true };
             activeMode = "free";
             startPage();
+          };
+          for (const b of document.querySelectorAll("[data-train]")) {
+            b.onclick = () => {
+              const scope = b.dataset.train;
+              pref = {
+                source: "",
+                skill: "",
+                level: "",
+                scope,
+                weak: weak.some((q) => (q.c.unit || "E5") === scope),
+              };
+              activeMode = "free";
+              startPage();
+            };
+          }
+          const report = $("#report");
+          $("#load").onclick = () => report.click();
+          report.onchange = async () => {
+            const file = report.files[0];
+            if (!file) return;
+            report.value = "";
+            try {
+              if (file.size > 5 * 1024 * 1024) throw Error();
+              const text = await file.text();
+              if (!report.isConnected) return;
+              const info = mergeReport(text);
+              progress();
+              $("#feedback").textContent = info;
+            } catch {
+              $("#feedback").textContent =
+                "Bilan non reconnu. Utilise le CSV original de l’atelier (5 Mo maximum). Aucun résultat ajouté.";
+            }
           };
           $("#save").disabled = !historyRows.length;
           $("#save").onclick = () => {
@@ -956,14 +1156,7 @@
             const csv = rows
               .map((row) =>
                 row
-                  .map(
-                    (x) =>
-                      '"' +
-                      String(x)
-                        .replace(/^[=+@-]/, "'" + "$&")
-                        .replaceAll('"', '""') +
-                      '"',
-                  )
+                  .map((x) => '"' + csvValue(x).replaceAll('"', '""') + '"')
                   .join(";"),
               )
               .join("\r\n");
@@ -971,7 +1164,9 @@
             a.href = URL.createObjectURL(
               new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" }),
             );
-            a.download = "Bilan-oral-E5.csv";
+            a.download = trainingCount
+              ? "Bilan-oral-SISR.csv"
+              : "Bilan-oral-E5.csv";
             a.click();
             setTimeout(() => URL.revokeObjectURL(a.href), 2000);
           };
@@ -1024,10 +1219,18 @@
                   '<p class="quiet">' +
                   e(c.role) +
                   " · " +
-                  (c.jury ? "Extrait jury disponible" : "Synthèse seule") +
+                  (c.unit
+                    ? "Scénario de révision"
+                    : c.jury
+                      ? "Extrait jury disponible"
+                      : "Synthèse seule") +
                   "</p><details><summary>" +
                   c.proofs.length +
-                  (c.proofs.length > 1 ? " pièces" : " pièce") +
+                  (c.unit
+                    ? " étapes"
+                    : c.proofs.length > 1
+                      ? " pièces"
+                      : " pièce") +
                   " à expliquer</summary>" +
                   evidence(c) +
                   '</details><button data-project="' +

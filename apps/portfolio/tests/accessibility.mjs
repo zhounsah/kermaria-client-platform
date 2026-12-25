@@ -99,6 +99,13 @@ try {
       await page.locator(".model").waitFor();
       await check("model");
     }
+    for (const block of profile.training?.blocks || []) {
+      for (const row of block.practice || []) {
+        await visit("bundle/situations-" + prefix + ".html#" + row.id);
+        await page.click("#expand");
+        await check("practice-" + row.id);
+      }
+    }
     await page.close();
   }
 } finally {

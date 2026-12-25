@@ -144,6 +144,31 @@ for (const [kind, engine] of Object.entries(engines)) {
       await page.keyboard.press("End");
       await page.locator(".qr img").evaluate((img) => img.decode());
       await page.click("#finish");
+      if (profile.training?.blocks.some((block) => block.practice?.length)) {
+        const key = compact ? "multisite" : "identites";
+        await page.goto(
+          local.url + "/bundle/situations-" + lang + ".html#" + key,
+        );
+        await page.waitForSelector('[aria-current][data-id="' + key + '"]');
+        await page.focus("#tab-0");
+        await page.keyboard.press("End");
+        assert.equal(
+          await page.getAttribute("#tab-3", "aria-selected"),
+          "true",
+        );
+        assert(await page.isVisible("#panel-3"));
+        await page.click("#expand");
+        assert.equal(await page.locator("details[open]").count(), 4);
+        await page.click("#language");
+        await page.waitForURL(
+          local.url +
+            "/bundle/situations-" +
+            (compact ? "en" : "fr") +
+            ".html#" +
+            key,
+        );
+        await page.waitForSelector('[aria-current][data-id="' + key + '"]');
+      }
       console.log(kind, lang, fallback ? "static fallback" : "3D", "OK");
       await page.close();
     }

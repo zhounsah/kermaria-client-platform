@@ -145,7 +145,7 @@ try {
         );
         assert.equal(
           await page.locator("#unit a").count(),
-          block.projects.length,
+          block.projects.length + (block.practice?.length || 0),
         );
       }
     }

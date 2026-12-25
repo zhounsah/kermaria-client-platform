@@ -116,6 +116,32 @@ function ProgrammePanel({
           </small>
           <h3>{t(current.action)}</h3>
           <p>{t(current.description)}</p>
+          {current.practice?.length ? (
+            <div className="practice-cards">
+              <strong>{t("Mises en situation guidées|Guided practice")}</strong>
+              {current.practice.map(({ id, title }, i) => (
+                <a
+                  key={id}
+                  href={
+                    base +
+                    "/bundle/situations-" +
+                    (en ? "en" : "fr") +
+                    ".html#" +
+                    id
+                  }
+                >
+                  <span aria-hidden="true">0{i + 1}</span>
+                  <b>{t(title)}</b>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              ))}
+              <p>
+                {t(
+                  "Scénarios d’entraînement à partir de mes réalisations.|Practice scenarios based on my projects.",
+                )}
+              </p>
+            </div>
+          ) : null}
           <p className="examples-note">
             {t(
               "Sélection de travaux liés au bloc|Selected examples for this unit",

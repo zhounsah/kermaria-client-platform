@@ -125,6 +125,13 @@ try {
     const items = JSON.parse(
       readFileSync("out/bundle/search-" + lang + ".json", "utf8"),
     );
+    const practice =
+      data.training?.blocks.flatMap((b) => b.practice || []) || [];
+    if (practice.length) {
+      const key = "bundle/situations-" + lang + ".html";
+      assert.ok(existsSync("out/" + key));
+      ids.set(key, new Set(practice.map((s) => s.id)));
+    }
     if (data.e5) {
       const key = "bundle/e5-" + lang + ".html";
       ids.set(

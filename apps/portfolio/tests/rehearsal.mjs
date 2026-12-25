@@ -23,6 +23,29 @@ try {
   await p.goto(pathToFileURL(resolve(filename)).href);
   const cases = (await p.locator("#source option").count()) - 1;
   assert(cases > 0);
+  const extended = await p.locator("#scope").count();
+  if (extended) {
+    assert.equal(cases, 24);
+    for (const unit of ["E6", "E7"]) {
+      await p.selectOption("#scope", unit);
+      assert.match(await p.innerText("#available"), /sur 20 disponibles/);
+      assert(await p.isDisabled("#skill"));
+      assert(await p.isDisabled('[data-mode="job"]'));
+      await p.selectOption("#count", "1");
+      await p.click("#start");
+      assert.match(await p.innerText(".question-card"), new RegExp(unit));
+      await p.click("#hint");
+      assert((await p.innerText("#clue")).length > 10);
+      await p.click("#answer");
+      assert.match(await p.innerText("#guide"), /Piège à éviter/i);
+      await p.click("#finish");
+      await p.click("#again");
+    }
+    await p.selectOption("#scope", "E5");
+    assert.match(await p.innerText("#available"), /sur 160 disponibles/);
+    assert(await p.isEnabled("#skill"));
+    await p.selectOption("#scope", "");
+  }
   await p.click("#files");
   assert.equal(await p.locator("article").count(), cases);
   await p.locator("article button").first().click();
@@ -37,9 +60,44 @@ try {
   const event = p.waitForEvent("download");
   await p.click("#save");
   const dl = await event;
-  assert.equal(dl.suggestedFilename(), "Bilan-oral-E5.csv");
+  assert.equal(
+    dl.suggestedFilename(),
+    extended ? "Bilan-oral-SISR.csv" : "Bilan-oral-E5.csv",
+  );
   await p.reload();
   await p.click("#progress");
+  const restored = await b.newPage({
+    offline: true,
+    viewport: { width: 375, height: 812 },
+  });
+  restored.setDefaultTimeout(4500);
+  await restored.goto(pathToFileURL(resolve(filename)).href);
+  await restored.click("#progress");
+  assert(await restored.isDisabled("#save"));
+  const file = await dl.path();
+  await restored.setInputFiles("#report", file);
+  await restored
+    .locator("#feedback")
+    .filter({ hasText: "1 réponse(s) ajoutée(s)" })
+    .waitFor();
+  await restored.setInputFiles("#report", file);
+  await restored
+    .locator("#feedback")
+    .filter({ hasText: "1 doublon" })
+    .waitFor();
+  await restored.setInputFiles("#report", {
+    name: "broken.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from("Date;Unknown"),
+  });
+  await restored
+    .locator("#feedback")
+    .filter({ hasText: "Bilan non reconnu" })
+    .waitFor();
+  await restored.click(extended ? '[data-train="E5"]' : "#retry");
+  await restored.click("#start");
+  assert.equal(await restored.innerText(".question"), q);
+  await restored.close();
   await p.click("#retry");
   await p.click("#start");
   assert.equal(await p.locator(".question").innerText(), q);
