@@ -16,6 +16,11 @@ import {
   isPortalRoleAllowed,
 } from "@/lib/public-route-config";
 import { JsonLd, localBusinessJsonLd, webSiteJsonLd } from "@/lib/seo";
+import { ProfessionalQualifications } from "@/components/ProfessionalQualifications";
+import {
+  MICROSOFT_LEARN_PROFILE_URL,
+  PROFESSIONAL_QUALIFICATIONS,
+} from "@/lib/professional-qualifications";
 import { SitePageFrame } from "@/components/SitePageFrame";
 import { VitrineHero } from "@/components/VitrineHero";
 import { AssistanceHomeLink } from "@/components/AssistancePages";
@@ -254,6 +259,10 @@ export default async function HomePage() {
         </div>
       </section>
       </SitePageFrame>
+      <ProfessionalQualifications
+        qualifications={PROFESSIONAL_QUALIFICATIONS}
+        microsoftLearnProfileUrl={MICROSOFT_LEARN_PROFILE_URL}
+      />
       <AssistanceHomeLink />
     </>
   );
