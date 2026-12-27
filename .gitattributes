@@ -1,4 +1,5 @@
 * text=auto
+apps/webportal/assets/partners/**/*.svg binary
 
 .gitattributes text eol=lf
 .gitignore text eol=lf

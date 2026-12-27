@@ -16,6 +16,7 @@ import {
   isPortalRoleAllowed,
 } from "@/lib/public-route-config";
 import { JsonLd, localBusinessJsonLd, webSiteJsonLd } from "@/lib/seo";
+import { TechnologyPartners } from "@/components/TechnologyPartners";
 import { SitePageFrame } from "@/components/SitePageFrame";
 import { VitrineHero } from "@/components/VitrineHero";
 import { AssistanceHomeLink } from "@/components/AssistancePages";
@@ -254,6 +255,7 @@ export default async function HomePage() {
         </div>
       </section>
       </SitePageFrame>
+      <TechnologyPartners />
       <AssistanceHomeLink />
     </>
   );

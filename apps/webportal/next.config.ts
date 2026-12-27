@@ -61,6 +61,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   output: "standalone",
+  outputFileTracingIncludes: { "/": ["./assets/partners/veeam/*.svg"] },
   transpilePackages: ["@kermaria/shared"],
   /**
    * Hotes autorises a charger les ressources de developpement (`_next/*`,

@@ -1,7 +1,7 @@
 {
     "name": "kermaria-client-platform",
-    "version": "2.2.1-hotfix.1",
-    "displayVersion": "2.2.1-hotfix.1",
+    "version": "2.2.1-hotfix.2",
+    "displayVersion": "2.2.1",
     "private": true,
     "workspaces": [
         "apps/webportal",

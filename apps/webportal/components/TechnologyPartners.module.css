@@ -1,0 +1,83 @@
+.partners {
+  /* Même alignement que les sections CMS, sans animation d’entrée sur les badges. */
+  animation: none !important;
+  max-width: min(var(--site-content), calc(100% - 2 * var(--site-gutter)));
+  margin-inline: auto;
+  padding-block: var(--site-section);
+  overflow-wrap: anywhere;
+}
+
+.partners h2 {
+  margin: 0 0 clamp(24px, 3vw, 42px);
+  font-size: clamp(30px, 3.6vw, 54px);
+  line-height: 1.08;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+
+.partner {
+  display: grid;
+  align-items: center;
+  gap: 24px clamp(32px, 5vw, 80px);
+  padding-top: 32px;
+  border-top: 1px solid var(--site-line);
+}
+
+.partner + .partner { margin-top: 40px; }
+.partner h3 {
+  margin: 0;
+  font-size: 26px;
+  letter-spacing: -.04em;
+}
+
+.partner h3::before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 30px;
+  height: 4px;
+  margin-right: 12px;
+  background: var(--site-blue);
+}
+
+.partner p {
+  margin: 12px 0 0;
+  max-width: 72ch;
+  font-size: clamp(16px, 1.25vw, 18px);
+  line-height: 1.6;
+  color: var(--site-body);
+}
+
+.partner small {
+  grid-column: 1 / -1;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--site-muted);
+}
+
+.badges {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 16px;
+  padding: clamp(16px, 2.5vw, 38px);
+  background: #fff;
+  border: 1px solid var(--site-line);
+  border-radius: var(--site-radius);
+}
+
+.badges img {
+  width: min(45%, 164px);
+  height: auto;
+}
+
+@media (min-width: 900px) {
+  .partner:has(.badges) { grid-template-columns: 1.4fr 1fr; }
+  .partner:not(:has(.badges)) > div {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    column-gap: 32px;
+  }
+  .partner:not(:has(.badges)) h3 { grid-row: span 2; }
+  .partner:not(:has(.badges)) p:first-of-type { margin: 0; }
+}
