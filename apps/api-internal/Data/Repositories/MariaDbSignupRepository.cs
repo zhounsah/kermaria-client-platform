@@ -163,7 +163,8 @@ public sealed class MariaDbSignupRepository : ISignupRepository
             request.CustomerReference,
             displayName,
             billingEmail,
-            "active");
+            "active",
+            request.CustomerId);
     }
 
     public Task<int> CountRecentSignupsByEmailAsync(
@@ -671,8 +672,19 @@ public sealed class MariaDbSignupRepository : ISignupRepository
             transaction,
             cancellationToken);
 
-        await using (var guard = connection.CreateCommand())
+        if (request.InviteExistingCustomer)
         {
+            var invitation = await PrepareAdminInvitationAsync(connection, transaction, request, cancellationToken);
+            if (invitation is null)
+            {
+                return null;
+            }
+
+            request = invitation;
+        }
+        else
+        {
+            await using var guard = connection.CreateCommand();
             guard.Transaction = transaction;
             guard.CommandText =
                 """
@@ -719,8 +731,9 @@ public sealed class MariaDbSignupRepository : ISignupRepository
             ?? throw new InvalidOperationException("Portal user display name is required.");
         var legacyAddress = BuildLegacyAddress(request.Customer);
 
-        await using (var customerCommand = connection.CreateCommand())
+        if (!request.InviteExistingCustomer)
         {
+            await using var customerCommand = connection.CreateCommand();
             customerCommand.Transaction = transaction;
             customerCommand.CommandText =
                 """
@@ -838,7 +851,9 @@ public sealed class MariaDbSignupRepository : ISignupRepository
             userCommand.Parameters.AddWithValue("@customer_id", request.CustomerId);
             userCommand.Parameters.AddWithValue("@subject", $"signup-{request.UserId}");
             userCommand.Parameters.AddWithValue("@email", portalEmail);
-            userCommand.Parameters.AddWithValue("@email_verified_at", request.EmailVerified ? DateTime.UtcNow : DBNull.Value);
+            userCommand.Parameters.AddWithValue(
+                "@email_verified_at",
+                request.EmailVerified && !request.InviteExistingCustomer ? DateTime.UtcNow : DBNull.Value);
             userCommand.Parameters.AddWithValue(
                 "@password_hash",
                 DbValue(request.InitialPasswordHash));
@@ -942,8 +957,90 @@ public sealed class MariaDbSignupRepository : ISignupRepository
             request.CustomerReference,
             request.UserId,
             koxoUniqueIdentifier,
-            billingEmail,
+            request.InviteExistingCustomer ? portalEmail : billingEmail,
             portalDisplayName);
+    }
+
+    private static async Task<SignupApprovalRequest?> PrepareAdminInvitationAsync(
+        MySqlConnection connection,
+        MySqlTransaction transaction,
+        SignupApprovalRequest request,
+        CancellationToken cancellationToken)
+    {
+        string customerId;
+        SignupCustomerData customer;
+        await using (var lookup = connection.CreateCommand())
+        {
+            lookup.Transaction = transaction;
+            lookup.CommandText =
+                """
+                SELECT id, display_name, customer_type, billing_email, phone,
+                    address_line_1, address_line_2, postal_code, city, country
+                FROM customers
+                WHERE external_reference = @reference AND status = 'active' AND is_demo = FALSE
+                FOR UPDATE;
+                """;
+            lookup.Parameters.AddWithValue("@reference", request.CustomerReference);
+            await using var reader = await lookup.ExecuteReaderAsync(cancellationToken);
+            if (!await reader.ReadAsync(cancellationToken))
+            {
+                return null;
+            }
+
+            customerId = MariaDbIdentifierReader.ReadRequired(reader, "id");
+            customer = new SignupCustomerData(
+                ReadNullableString(reader, "customer_type"),
+                reader.GetString("display_name"),
+                ReadNullableString(reader, "billing_email"),
+                ReadNullableString(reader, "phone"),
+                ReadNullableString(reader, "address_line_1"),
+                ReadNullableString(reader, "address_line_2"),
+                ReadNullableString(reader, "postal_code"),
+                ReadNullableString(reader, "city"),
+                ReadNullableString(reader, "country"));
+        }
+
+        await using var insert = connection.CreateCommand();
+        insert.Transaction = transaction;
+        insert.CommandText =
+            """
+            INSERT INTO signup_pending (
+                id, status, company_name, contact_name, email, self_service_flow,
+                customer_type, address_line_1, address_line_2, postal_code, city_structured, country_structured,
+                personal_title, given_name, surname, birth_date, initials, is_primary_contact,
+                created_at, updated_at
+            )
+            SELECT @id, 'email_verified', @company, @contact, @email, @flow,
+                @customer_type, @address_line_1, @address_line_2, @postal_code, @city, @country,
+                @personal_title, @given_name, @surname, @birth_date, @initials, TRUE,
+                UTC_TIMESTAMP(6), UTC_TIMESTAMP(6)
+            WHERE NOT EXISTS (
+                SELECT 1 FROM portal_users WHERE customer_id = @customer_id OR email = @email
+            ) AND NOT EXISTS (
+                SELECT 1 FROM signup_pending
+                WHERE email = @email AND status IN ('email_pending', 'email_verified', 'approved')
+            );
+            """;
+        insert.Parameters.AddWithValue("@id", request.SignupId);
+        insert.Parameters.AddWithValue("@company", customer.DisplayName);
+        insert.Parameters.AddWithValue("@contact", request.PrimaryUser.DisplayName);
+        insert.Parameters.AddWithValue("@email", request.PrimaryUser.Email);
+        insert.Parameters.AddWithValue("@flow", AdminPortalInvitation.Flow);
+        insert.Parameters.AddWithValue("@customer_id", customerId);
+        insert.Parameters.AddWithValue("@customer_type", DbValue(customer.CustomerType));
+        insert.Parameters.AddWithValue("@address_line_1", DbValue(customer.AddressLine1));
+        insert.Parameters.AddWithValue("@address_line_2", DbValue(customer.AddressLine2));
+        insert.Parameters.AddWithValue("@postal_code", DbValue(customer.PostalCode));
+        insert.Parameters.AddWithValue("@city", DbValue(customer.City));
+        insert.Parameters.AddWithValue("@country", DbValue(customer.Country));
+        insert.Parameters.AddWithValue("@personal_title", DbValue(request.PrimaryUser.PersonalTitle));
+        insert.Parameters.AddWithValue("@given_name", DbValue(request.PrimaryUser.GivenName));
+        insert.Parameters.AddWithValue("@surname", DbValue(request.PrimaryUser.Surname));
+        insert.Parameters.AddWithValue("@birth_date", DbDateValue(request.PrimaryUser.BirthDate));
+        insert.Parameters.AddWithValue("@initials", DbValue(request.PrimaryUser.Initials));
+        return await insert.ExecuteNonQueryAsync(cancellationToken) == 1
+            ? request with { CustomerId = customerId, Customer = customer }
+            : null;
     }
 
     public async Task<bool> RejectAsync(
@@ -1068,19 +1165,65 @@ public sealed class MariaDbSignupRepository : ISignupRepository
         await command.ExecuteNonQueryAsync(cancellationToken);
     }
 
+    private static async Task VerifyAdminInvitationAsync(
+        MySqlConnection connection,
+        MySqlTransaction transaction,
+        string signupId,
+        string portalUserId,
+        string tokenHash,
+        DateTime nowUtc,
+        CancellationToken cancellationToken)
+    {
+        await using var command = connection.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText =
+            """
+            UPDATE signup_pending AS invitation
+            INNER JOIN portal_users AS portal_user ON portal_user.id = invitation.approved_user_id
+            INNER JOIN customers AS customer ON customer.id = portal_user.customer_id
+            SET portal_user.email_verified_at = @now, invitation.email_verified_at = @now
+            WHERE invitation.id = @signup_id
+              AND invitation.approved_user_id = @user_id
+              AND invitation.approved_customer_id = customer.id
+              AND invitation.self_service_flow = @flow
+              AND invitation.status = 'approved'
+              AND invitation.password_setup_token_hash = @token_hash
+              AND invitation.password_setup_expires_at > @now
+              AND portal_user.password_hash IS NULL
+              AND portal_user.status = 'active'
+              AND customer.status = 'active';
+            """;
+        command.Parameters.AddWithValue("@signup_id", signupId);
+        command.Parameters.AddWithValue("@user_id", portalUserId);
+        command.Parameters.AddWithValue("@flow", AdminPortalInvitation.Flow);
+        command.Parameters.AddWithValue("@token_hash", tokenHash);
+        command.Parameters.AddWithValue("@now", nowUtc);
+        if (await command.ExecuteNonQueryAsync(cancellationToken) == 0)
+        {
+            throw new InvalidOperationException(AdminPortalInvitation.TokenUnavailable);
+        }
+    }
+
     public async Task SetPasswordAsync(
         string signupId,
         string portalUserId,
         string passwordHash,
         PortalPasswordSecret? koxoSecret,
         DateTime atUtc,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        string? invitationTokenHash = null)
     {
         await using var connection = new MySqlConnection(
             _configuration.ConnectionString);
         await connection.OpenAsync(cancellationToken);
         await using var transaction =
             await connection.BeginTransactionAsync(cancellationToken);
+
+        if (invitationTokenHash is not null)
+        {
+            await VerifyAdminInvitationAsync(
+                connection, transaction, signupId, portalUserId, invitationTokenHash, atUtc, cancellationToken);
+        }
 
         await using (var userCommand = connection.CreateCommand())
         {
@@ -1303,13 +1446,20 @@ public sealed class MariaDbSignupRepository : ISignupRepository
         string passwordHash,
         PortalPasswordSecret? koxoSecret,
         DateTime atUtc,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        string? invitationTokenHash = null)
     {
         await using var connection = new MySqlConnection(
             _configuration.ConnectionString);
         await connection.OpenAsync(cancellationToken);
         await using var transaction =
             await connection.BeginTransactionAsync(cancellationToken);
+
+        if (invitationTokenHash is not null)
+        {
+            await VerifyAdminInvitationAsync(
+                connection, transaction, signupId, portalUserId, invitationTokenHash, atUtc, cancellationToken);
+        }
 
         // Le compte, verrouille : sa reference client et son identifiant KoXo
         // sont relus sous le meme verrou que l'ecriture.

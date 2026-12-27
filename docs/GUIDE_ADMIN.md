@@ -260,6 +260,18 @@ automatiques. L'alignement des donnees est documente dans
 
 ---
 
+## Inviter le premier utilisateur d'une fiche client
+
+Dans **Relation client → Clients**, ouvrez la fiche existante, puis **Inviter un utilisateur portail** dans la section qui affiche les utilisateurs portail. Le formulaire est proposé pour une fiche active sans utilisateur portail.
+
+1. Vérifiez ou remplacez l'adresse préremplie par celle du titulaire autorisé. Renseignez son état civil pour l'amorçage habituel de l'identité dans l'annuaire.
+2. Cliquez sur **Envoyer l’invitation**. Le titulaire utilise le lien à usage unique pour définir son mot de passe. En cas d'échec de l'envoi ou d'expiration du lien, **Suivre l’invitation** ouvre la fiche qui permet de le renvoyer. Un renvoi invalide le lien précédent.
+3. Après connexion, le titulaire retrouve les documents déjà partagés dans **Mes documents et factures**. Si le règlement par carte est proposé, il peut cliquer sur **Payer via Stripe** sur la facture.
+
+L'utilisateur est rattaché à la référence client sélectionnée. Le paiement et l'émission restent gérés par les parcours de facturation existants.
+
+---
+
 ## 7. Active Directory - `/admin/customers/[ref]/ad`
 
 Menu **Relation client > Clients** puis fiche client.

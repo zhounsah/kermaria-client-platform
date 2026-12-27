@@ -125,6 +125,20 @@ export interface AdminCustomerDetail {
   recentAuditLogs: AdminAuditLogEntry[];
 }
 
+export interface AdminCustomerPortalInvitationPayload {
+  email: string;
+  personalTitle: string;
+  givenName: string;
+  surname: string;
+  birthDate: string;
+}
+
+export interface AdminCustomerPortalInvitationResponse {
+  code: "PORTAL_INVITATION_SENT" | "PORTAL_INVITATION_EMAIL_PENDING";
+  message: string;
+  signupId: string;
+}
+
 export interface AdminCustomerCreatePayload {
   customerType: "individual" | "professional" | "association";
   displayName: string;

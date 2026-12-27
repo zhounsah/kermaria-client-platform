@@ -887,7 +887,7 @@ check("la creation admin reutilise le domaine client sans creer d acces", () => 
   assert.match(signupRepoMaria, /INSERT INTO customers/);
   const manualMethod = signupService.slice(
     signupService.indexOf("public async Task<(SignupOperationResult Result, AdminCustomerCreateResponse? Customer)> CreateManualCustomerAsync"),
-    signupService.indexOf("public async Task<SignupOperationResult> SubmitAsync"),
+    signupService.indexOf("public async Task<(SignupOperationResult Result, string? SignupId)> InviteCustomerPortalUserAsync"),
   );
   assert.doesNotMatch(manualMethod, /_emailDispatch|_activeDirectoryService|_koxo|_passwordService|ApproveAsync|portal_users/,
     "La creation de fiche client ne doit pas emprunter le workflow d acces portail.");
@@ -896,6 +896,25 @@ check("la creation admin reutilise le domaine client sans creer d acces", () => 
   assert.match(adminCustomerRoute, /handleAdminMutation/);
   assert.match(adminCustomerForm, /Aucun accès portail, mot de passe,\s*e-mail, paiement ou provisioning/);
   assert.doesNotMatch(adminCustomerForm, /password|mot de passe temporaire/i);
+});
+
+const adminInvitationRoute = await read(
+  "app/api/admin/customers/[customerReference]/portal-invitations/route.ts",
+);
+const adminInvitationForm = await read("components/AdminCustomerPortalInvitation.tsx");
+const adminCustomerPage = await read("app/admin/customers/[customerReference]/page.tsx");
+check("l’invitation portail part de la fiche existante et emprunte la mutation admin", () => {
+  assert.match(adminCustomerPage, /<AdminCustomerPortalInvitation[\s\S]{0,300}customer\.portalUserCount === 0/);
+  assert.match(adminInvitationForm, /Inviter un utilisateur portail/);
+  assert.match(adminInvitationForm, /requestBffJson<AdminCustomerPortalInvitationResponse>/);
+  assert.match(adminInvitationRoute, /handleAdminMutation[\s\S]{0,1250}encodeURIComponent\(customerReference\)/);
+  const endpoint = programCs.slice(
+    programCs.indexOf('"/internal/admin/customers/{customerReference}/portal-invitations"'),
+    programCs.indexOf('app.MapDelete(\n    "/internal/admin/customers/{customerReference}"'),
+  );
+  assert.match(endpoint, /ResolveAdminSessionAsync/);
+  assert.match(endpoint, /InviteCustomerPortalUserAsync/);
+  assert.match(endpoint, /auditService\.RecordAsync/);
 });
 
 // Invariant : tout compte client principal possede une identite AD. Les trois

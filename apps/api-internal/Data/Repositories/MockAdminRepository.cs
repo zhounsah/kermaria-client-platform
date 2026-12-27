@@ -60,19 +60,45 @@ public sealed class MockAdminRepository : IAdminRepository
         string customerReference,
         CancellationToken cancellationToken)
     {
+        lock (_signupStore.PrimaryIdentitySync)
+        {
+            return Task.FromResult(DeleteCustomerIfEmpty(customerReference));
+        }
+    }
+
+    private AdminCustomerDeleteResponse DeleteCustomerIfEmpty(string customerReference)
+    {
         var candidate = _signupStore.ManualCustomersByEmail.FirstOrDefault(entry =>
             string.Equals(entry.Value.CustomerReference, customerReference,
                 StringComparison.Ordinal));
-        if (string.IsNullOrEmpty(candidate.Key))
+        if (string.IsNullOrEmpty(candidate.Key)
+            || _authenticationStore.Users.Values.Any(user => user.CustomerId == candidate.Value.CustomerId))
         {
-            return Task.FromResult(new AdminCustomerDeleteResponse(
+            return new AdminCustomerDeleteResponse(
                 "CUSTOMER_DELETE_BLOCKED",
-                "Ce client ne peut pas être supprimé car il possède un historique à conserver."));
+                "Ce client ne peut pas être supprimé car il possède un historique à conserver.");
         }
 
         _signupStore.ManualCustomersByEmail.TryRemove(candidate.Key, out _);
-        return Task.FromResult(new AdminCustomerDeleteResponse(
-            "CUSTOMER_DELETED", "La fiche client a été supprimée définitivement."));
+        return new AdminCustomerDeleteResponse(
+            "CUSTOMER_DELETED", "La fiche client a été supprimée définitivement.");
+    }
+
+    private AdminCustomerDetail GetManualCustomer(ManualCustomerCreateResult customer)
+    {
+        var users = _authenticationStore.Users.Values
+            .Where(user => user.CustomerId == customer.CustomerId)
+            .ToArray();
+        var profile = new ClientProfile(
+            customer.DisplayName, customer.CustomerReference, users.FirstOrDefault()?.DisplayName ?? "",
+            customer.BillingEmail, "", "", "", "", customer.Status);
+        return new AdminCustomerDetail(
+            customer.CustomerId, profile, "2026-01-01T00:00:00Z", "2026-01-01T00:00:00Z",
+            users.Length, users.Count(user => user.Status == "active"),
+            _authenticationStore.Sessions.Values.Count(session =>
+                users.Any(user => user.Id == session.UserId)
+                && session.RevokedAtUtc is null && session.ExpiresAtUtc > DateTime.UtcNow),
+            0, 0, 0, 0, 0, [], [], [], [], [], [], []);
     }
 
     public Task<AdminCustomerDetail?> GetCustomerAsync(
@@ -84,7 +110,9 @@ public sealed class MockAdminRepository : IAdminRepository
                 MockPortalData.Profile.CustomerReference,
                 StringComparison.Ordinal))
         {
-            return Task.FromResult<AdminCustomerDetail?>(null);
+            var customer = _signupStore.ManualCustomersByEmail.Values
+                .FirstOrDefault(candidate => candidate.CustomerReference == customerReference);
+            return Task.FromResult(customer is null ? null : GetManualCustomer(customer));
         }
 
         var serviceRequests = new[]

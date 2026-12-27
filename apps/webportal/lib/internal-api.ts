@@ -1757,6 +1757,7 @@ export type SignupAdminDetail = {
 
 export type SignupAdminAccountAccess = {
   customerReference: string | null;
+  invitedFromCustomer?: boolean;
   passwordDefined: boolean;
   passwordSetupExpiresAt: string | null;
   adProvisioningStatus: string | null;

@@ -7,6 +7,7 @@ using Kermaria.ApiInternal.Services.ActiveDirectory;
 using Kermaria.ApiInternal.Services.Email;
 using Kermaria.ApiInternal.Services.Provisioning;
 using Microsoft.Extensions.Logging;
+using MySqlConnector;
 
 namespace Kermaria.ApiInternal.Services;
 
@@ -47,6 +48,12 @@ public interface ISignupService
 
     Task<(SignupOperationResult Result, AdminCustomerCreateResponse? Customer)> CreateManualCustomerAsync(
         AdminCustomerCreatePayload payload,
+        CancellationToken cancellationToken);
+
+    Task<(SignupOperationResult Result, string? SignupId)> InviteCustomerPortalUserAsync(
+        string customerReference,
+        AdminCustomerPortalInvitationPayload payload,
+        string correlationId,
         CancellationToken cancellationToken);
 
     Task<SignupSelfServiceOperationResult> CompleteSelfServiceVpsAsync(
@@ -263,6 +270,75 @@ public sealed class SignupService : ISignupService
                 created.DisplayName,
                 created.BillingEmail,
                 created.Status));
+    }
+
+    public async Task<(SignupOperationResult Result, string? SignupId)> InviteCustomerPortalUserAsync(
+        string customerReference,
+        AdminCustomerPortalInvitationPayload payload,
+        string correlationId,
+        CancellationToken cancellationToken)
+    {
+        var email = NormalizeEmail(payload.Email);
+        var title = NormalizePersonalTitle(payload.PersonalTitle);
+        var givenName = NormalizeOptional(payload.GivenName, MaxNameLength);
+        var surname = NormalizeOptional(payload.Surname, MaxNameLength);
+        var birthDate = NormalizeBirthDate(payload.BirthDate);
+        var displayName = NormalizeOptional($"{givenName} {surname}", MaxNameLength);
+        if (email is null || email.Length > 254 || title is null || givenName is null || surname is null
+            || birthDate is null || displayName is null
+            || string.CompareOrdinal(birthDate, DateTime.UtcNow.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)) >= 0)
+        {
+            return (new SignupOperationResult(false, "INVALID_REQUEST",
+                "Renseignez une adresse e-mail valide et l'état civil du titulaire."), null);
+        }
+
+        var token = GenerateToken();
+        var runtime = await _settings.GetSignupConfigurationAsync(_configuration, cancellationToken);
+        var request = new SignupApprovalRequest(
+            Guid.NewGuid().ToString("D"),
+            string.Empty,
+            customerReference,
+            new SignupCustomerData(null, null, null, null, null, null, null, null, null),
+            new SignupUserData(title, givenName, surname, birthDate, NormalizeInitials(null, givenName, surname),
+                displayName, email, null, true),
+            Guid.NewGuid().ToString("D"),
+            HashToken(token),
+            DateTime.UtcNow.AddHours(runtime.PasswordSetupTokenTtlHours),
+            InviteExistingCustomer: true);
+        SignupApprovalResult? approved;
+        try
+        {
+            approved = await _repository.ApproveAsync(request, cancellationToken);
+        }
+        catch (MySqlException exception) when (exception.Number == 1062)
+        {
+            approved = null;
+        }
+
+        if (approved is null)
+        {
+            return (new SignupOperationResult(false, "PORTAL_INVITATION_CONFLICT",
+                "L'invitation exige une fiche active sans utilisateur et une adresse libre de toute inscription ou de tout accès portail."), null);
+        }
+
+        EmailDispatchResult? delivery = null;
+        try
+        {
+            delivery = await _emailDispatch.SendAccountApprovedAsync(
+                approved.Email, approved.ContactName, BuildUrl("/set-password", token),
+                correlationId, cancellationToken);
+        }
+        catch (Exception exception) when (exception is not OperationCanceledException)
+        {
+            // Ne pas journaliser l'exception du transport : elle peut contenir l'adresse ou le lien.
+            _logger.LogWarning("Portal invitation delivery failed correlation_id {CorrelationId}", correlationId);
+        }
+
+        return delivery?.Succeeded == true
+            ? (new SignupOperationResult(true, "PORTAL_INVITATION_SENT",
+                "Invitation envoyée. Le titulaire pourra définir son mot de passe."), approved.SignupId)
+            : (new SignupOperationResult(true, "PORTAL_INVITATION_EMAIL_PENDING",
+                "L'utilisateur est rattaché, mais l'e-mail n'a pas pu être envoyé. Renvoyez le lien depuis le suivi de l'invitation."), approved.SignupId);
     }
 
     public async Task<SignupOperationResult> SubmitAsync(
@@ -1074,6 +1150,12 @@ public sealed class SignupService : ISignupService
                 "Demande introuvable.");
         }
 
+        if (record.SelfServiceFlow == AdminPortalInvitation.Flow)
+        {
+            return new SignupOperationResult(false, "INVALID_STATE",
+                "Le titulaire doit définir son mot de passe depuis le lien d'invitation.");
+        }
+
         if (!IsAwaitingPasswordSetup(record))
         {
             return new SignupOperationResult(
@@ -1213,8 +1295,9 @@ public sealed class SignupService : ISignupService
                 $"Le mot de passe doit comporter entre {MinPasswordLength} et {MaxPasswordLength} caracteres.");
         }
 
+        var tokenHash = HashToken(normalizedToken);
         var target = await _repository.FindApprovedByPasswordHashAsync(
-            HashToken(normalizedToken),
+            tokenHash,
             cancellationToken);
         if (target is null)
         {
@@ -1241,7 +1324,8 @@ public sealed class SignupService : ISignupService
         var passwordError = await ApplyPasswordAsync(
             record,
             password,
-            cancellationToken);
+            cancellationToken,
+            record.SelfServiceFlow == AdminPortalInvitation.Flow ? tokenHash : null);
         if (passwordError is not null)
         {
             return passwordError;
@@ -1289,7 +1373,8 @@ public sealed class SignupService : ISignupService
     private async Task<SignupOperationResult?> ApplyPasswordAsync(
         SignupPendingRecord record,
         string password,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        string? invitationTokenHash = null)
     {
         if (record.ApprovedUserId is null)
         {
@@ -1304,7 +1389,7 @@ public sealed class SignupService : ISignupService
             // Annuaire desactive : seul le portail recoit le mot de passe.
             // L'amorcage, cree avec le compte, reste en attente et sera repris
             // par un nouveau mot de passe une fois l'annuaire ouvert.
-            return await StorePortalPasswordAsync(record, password, null, cancellationToken);
+            return await StorePortalPasswordAsync(record, password, null, cancellationToken, invitationTokenHash);
         }
 
         if (!_adConfiguration.ConfigurationValid)
@@ -1337,13 +1422,15 @@ public sealed class SignupService : ISignupService
                 record,
                 password,
                 koxoSecret,
-                cancellationToken);
+                cancellationToken,
+                invitationTokenHash);
         }
 
         return await BootstrapPrimaryIdentityPasswordAsync(
             record,
             password,
-            cancellationToken);
+            cancellationToken,
+            invitationTokenHash);
     }
 
     /// <summary>
@@ -1368,7 +1455,8 @@ public sealed class SignupService : ISignupService
     private async Task<SignupOperationResult?> BootstrapPrimaryIdentityPasswordAsync(
         SignupPendingRecord record,
         string password,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        string? invitationTokenHash = null)
     {
         // Fail-closed avant tout point de non-retour : sans magasin
         // exploitable, le jeton serait consomme pour un secret qui
@@ -1395,7 +1483,12 @@ public sealed class SignupService : ISignupService
                 passwordHash,
                 koxoSecret,
                 DateTime.UtcNow,
-                cancellationToken);
+                cancellationToken,
+                invitationTokenHash);
+        }
+        catch (InvalidOperationException exception) when (exception.Message == AdminPortalInvitation.TokenUnavailable)
+        {
+            return TokenInvalid();
         }
         catch (Exception exception) when (exception is not OperationCanceledException)
         {
@@ -1425,7 +1518,8 @@ public sealed class SignupService : ISignupService
         SignupPendingRecord record,
         string password,
         PortalPasswordSecret? koxoSecret,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        string? invitationTokenHash = null)
     {
         var passwordHash = _passwordService.HashPassword(
             record.ApprovedUserId!,
@@ -1442,7 +1536,12 @@ public sealed class SignupService : ISignupService
                 passwordHash,
                 koxoSecret,
                 DateTime.UtcNow,
-                cancellationToken);
+                cancellationToken,
+                invitationTokenHash);
+        }
+        catch (InvalidOperationException exception) when (exception.Message == AdminPortalInvitation.TokenUnavailable)
+        {
+            return TokenInvalid();
         }
         catch (Exception exception) when (exception is not OperationCanceledException)
         {
@@ -2857,7 +2956,8 @@ public sealed class SignupService : ISignupService
                     record.LastPasswordSyncStatus,
                     record.KoxoExportStatus,
                     record.ApprovedUserSamAccountName,
-                    record.ApprovedUserPrincipalName));
+                    record.ApprovedUserPrincipalName,
+                    record.SelfServiceFlow == AdminPortalInvitation.Flow));
 
     // Deux formes sont legitimes : une formule (`PresetCode` + palier de
     // stockage personnel) ou une selection directe de composants sans formule.

@@ -95,7 +95,14 @@ public sealed record SignupApprovalRequest(
     string? InitialPasswordHash = null,
     bool EmailVerified = true,
     string? SelfServiceFlow = null,
-    PortalPasswordSecret? InitialKoxoSecret = null);
+    PortalPasswordSecret? InitialKoxoSecret = null,
+    bool InviteExistingCustomer = false);
+
+public static class AdminPortalInvitation
+{
+    public const string Flow = "admin_invitation";
+    public const string TokenUnavailable = "INVITATION_TOKEN_UNAVAILABLE";
+}
 
 /// <summary>
 /// Etats de l'amorcage de l'identite AD du compte principal.
@@ -273,7 +280,8 @@ public sealed record ManualCustomerCreateResult(
     string CustomerReference,
     string DisplayName,
     string BillingEmail,
-    string Status);
+    string Status,
+    string CustomerId);
 
 public interface ISignupRepository
 {
@@ -434,7 +442,8 @@ public interface ISignupRepository
         string passwordHash,
         PortalPasswordSecret? koxoSecret,
         DateTime atUtc,
-        CancellationToken cancellationToken);
+        CancellationToken cancellationToken,
+        string? invitationTokenHash = null);
 
     /// <summary>
     /// Identifiant <c>CLI-NNNNNN</c> publie dans le CSV KoXo pour cet
@@ -493,7 +502,8 @@ public interface ISignupRepository
         string passwordHash,
         PortalPasswordSecret? koxoSecret,
         DateTime atUtc,
-        CancellationToken cancellationToken);
+        CancellationToken cancellationToken,
+        string? invitationTokenHash = null);
 
     /// <summary>
     /// <c>koxo_pending</c> -&gt; <c>directory_ready</c> en figeant l'objectGUID.

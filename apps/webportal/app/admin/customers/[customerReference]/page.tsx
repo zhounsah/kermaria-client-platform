@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 
 import { AdminDataTable } from "@/components/AdminDataTable";
 import { AdminCustomerDeleteAction } from "@/components/AdminCustomerDeleteAction";
+import { AdminCustomerPortalInvitation } from "@/components/AdminCustomerPortalInvitation";
 import { AuditEventBadge } from "@/components/AuditEventBadge";
 import { EmptyState } from "@/components/EmptyState";
 import { ErrorState } from "@/components/ErrorState";
@@ -170,8 +171,12 @@ export default async function AdminCustomerDetailPage({
                 {customer.activePortalUserCount} actif(s) sur {customer.portalUserCount}
               </span>
             </div>
-            <StatusBadge label="Lecture seule" tone="info" />
           </div>
+          <AdminCustomerPortalInvitation
+            customerReference={identity.customerReference}
+            billingEmail={identity.email ?? ""}
+            canInvite={identity.accountStatus === "active" && customer.portalUserCount === 0}
+          />
           <div className="security-item">
             <div>
               <strong>Sessions actives</strong>

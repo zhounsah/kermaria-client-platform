@@ -5906,6 +5906,51 @@ app.MapPost(
             operation.Customer,
             statusCode: StatusCodes.Status201Created);
     });
+app.MapPost(
+    "/internal/admin/customers/{customerReference}/portal-invitations",
+    async (
+        string customerReference,
+        HttpContext context,
+        ISignupService signupService,
+        IAuthenticationService authenticationService,
+        IAuditService auditService) =>
+    {
+        const string action = "admin.customers.portal_invitation";
+        var actor = await ResolveAdminSessionAsync(context, authenticationService, auditService, action);
+        var payload = await ReadPayload<AdminCustomerPortalInvitationPayload>(context)
+            ?? throw new PortalValidationException();
+        var invitation = await signupService.InviteCustomerPortalUserAsync(
+            customerReference, payload, context.GetCorrelationId(), context.RequestAborted);
+        var result = invitation.Result;
+
+        await auditService.RecordAsync(
+            new AuditEvent(
+                context.GetCorrelationId(), action,
+                result.Succeeded ? "success" : "refused",
+                ReasonCode: result.Code,
+                TargetType: "customer",
+                TargetReference: customerReference,
+                ActorUserId: actor.UserId,
+                SourceAddress: context.Connection.RemoteIpAddress?.ToString()),
+            context.RequestAborted);
+
+        if (!result.Succeeded)
+        {
+            return Results.Json(
+                new ApiError(result.Code, result.Message, context.GetCorrelationId()),
+                statusCode: result.Code == "PORTAL_INVITATION_CONFLICT"
+                    ? StatusCodes.Status409Conflict
+                    : StatusCodes.Status400BadRequest);
+        }
+
+        return Results.Json(new
+        {
+            code = result.Code,
+            message = result.Message,
+            signupId = invitation.SignupId
+        }, statusCode: StatusCodes.Status201Created);
+    });
+
 app.MapDelete(
     "/internal/admin/customers/{customerReference}",
     async (

@@ -1,5 +1,12 @@
 namespace Kermaria.ApiInternal.Contracts;
 
+public sealed record AdminCustomerPortalInvitationPayload(
+    string? Email,
+    string? PersonalTitle,
+    string? GivenName,
+    string? Surname,
+    string? BirthDate);
+
 public sealed record PendingBillingV2SelectionSummary(
     string SignupId,
     string Status,
@@ -78,7 +85,8 @@ public sealed record SignupAdminAccountAccess(
     string? LastPasswordSyncStatus,
     string? KoxoExportStatus,
     string? SamAccountName,
-    string? UserPrincipalName);
+    string? UserPrincipalName,
+    bool InvitedFromCustomer = false);
 
 public sealed record SignupAdminSummary(
     string Id,

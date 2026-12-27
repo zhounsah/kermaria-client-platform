@@ -1,0 +1,62 @@
+.invitation {
+  container: customer-invitation / inline-size;
+  margin-block-end: 16px;
+}
+
+.trigger {
+  display: inline-flex;
+  gap: 8px;
+  list-style: none;
+}
+
+.trigger::-webkit-details-marker {
+  display: none;
+}
+
+.invitation[open] .chevron {
+  rotate: 180deg;
+}
+
+.invitation .form {
+  gap: 16px;
+  margin-block-start: 12px;
+  padding: clamp(12px, 4cqi, 20px);
+  background: var(--surface-muted);
+  box-shadow: none;
+}
+
+.hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.form .fields {
+  gap: 14px 16px;
+}
+
+.fields label,
+.fields input,
+.fields select {
+  min-width: 0;
+}
+
+.email {
+  grid-column: 1 / -1;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@container customer-invitation (max-width: 28rem) {
+  .form .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .actions > button {
+    inline-size: 100%;
+  }
+}

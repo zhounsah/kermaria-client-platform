@@ -240,49 +240,51 @@ export function AdminSignupActions({
             ) : null}
           </div>
 
-          <form
-            className="form-card compact-form-card signup-password-form"
-            noValidate
-            onSubmit={handleInitializePassword}
-          >
-            <label>
-              Initialisation par mes soins
-              <input
-                autoComplete="new-password"
-                disabled={isWorking}
-                minLength={MIN_PASSWORD_LENGTH}
-                onChange={(event) => setPassword(event.target.value)}
-                required
-                type="password"
-                value={password}
-              />
-            </label>
-            <label>
-              Confirmez le mot de passe
-              <input
-                autoComplete="new-password"
-                disabled={isWorking}
-                minLength={MIN_PASSWORD_LENGTH}
-                onChange={(event) => setConfirmPassword(event.target.value)}
-                required
-                type="password"
-                value={confirmPassword}
-              />
-            </label>
-            <p className="field-hint">
-              Le mot de passe n&apos;est jamais stocké en clair. Cette action
-              invalide aussi l&apos;ancien lien de définition s&apos;il existait
-              encore et déclenche la synchronisation AD quand elle est active.
-            </p>
-            <button className="button" disabled={isWorking} type="submit">
-              Initialiser le mot de passe
-            </button>
-          </form>
+          {accountAccess?.invitedFromCustomer ? null : (
+            <form
+              className="form-card compact-form-card signup-password-form"
+              noValidate
+              onSubmit={handleInitializePassword}
+            >
+              <label>
+                Initialisation par mes soins
+                <input
+                  autoComplete="new-password"
+                  disabled={isWorking}
+                  minLength={MIN_PASSWORD_LENGTH}
+                  onChange={(event) => setPassword(event.target.value)}
+                  required
+                  type="password"
+                  value={password}
+                />
+              </label>
+              <label>
+                Confirmez le mot de passe
+                <input
+                  autoComplete="new-password"
+                  disabled={isWorking}
+                  minLength={MIN_PASSWORD_LENGTH}
+                  onChange={(event) => setConfirmPassword(event.target.value)}
+                  required
+                  type="password"
+                  value={confirmPassword}
+                />
+              </label>
+              <p className="field-hint">
+                Le mot de passe n&apos;est jamais stocké en clair. Cette action
+                invalide aussi l&apos;ancien lien de définition s&apos;il existait
+                encore et déclenche la synchronisation AD quand elle est active.
+              </p>
+              <button className="button" disabled={isWorking} type="submit">
+                Initialiser le mot de passe
+              </button>
+            </form>
+          )}
 
           <div className="signup-password-email">
             <p className="field-hint">
-              Si vous préférez laisser le client choisir lui-même son mot de
-              passe, vous pouvez renvoyer un nouveau lien à usage unique. La
+              Vous pouvez renvoyer un lien à usage unique pour que le titulaire
+              définisse son mot de passe. La
               création ou la synchronisation vers clients.home.bzh se fera au
               moment où il définira ce mot de passe.
             </p>

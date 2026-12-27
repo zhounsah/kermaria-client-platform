@@ -147,7 +147,8 @@ public sealed class MockSignupRepository : ISignupRepository
             request.CustomerReference,
             displayName,
             email,
-            "active");
+            "active",
+            request.CustomerId);
         if (!_store.ManualCustomersByEmail.TryAdd(email, created))
         {
             throw new InvalidOperationException("CUSTOMER_EMAIL_ALREADY_USED");
@@ -359,13 +360,62 @@ public sealed class MockSignupRepository : ISignupRepository
         SignupApprovalRequest request,
         CancellationToken cancellationToken)
     {
+        lock (_store.PrimaryIdentitySync)
+        {
+            if (!request.InviteExistingCustomer)
+            {
+                return Task.FromResult(Approve(request));
+            }
+
+            var customer = _store.ManualCustomersByEmail.Values.FirstOrDefault(
+                candidate => candidate.CustomerReference == request.CustomerReference
+                    && candidate.Status == "active");
+            var email = request.PrimaryUser.Email!;
+            if (customer is null
+                || _authenticationStore.Users.Values.Any(user => user.CustomerId == customer.CustomerId)
+                || _authenticationStore.Users.ContainsKey(email)
+                || _rows.Values.Any(row => row.Email == email
+                    && row.Status is "email_pending" or "email_verified" or "approved"))
+            {
+                return Task.FromResult<SignupApprovalResult?>(null);
+            }
+
+            var signup = new MockSignupRow
+            {
+                Id = request.SignupId,
+                Status = "email_verified",
+                CompanyName = customer.DisplayName,
+                ContactName = request.PrimaryUser.DisplayName!,
+                Email = email,
+                Customer = request.Customer with
+                {
+                    DisplayName = customer.DisplayName,
+                    BillingEmail = customer.BillingEmail
+                },
+                PrimaryUser = request.PrimaryUser,
+                SelfServiceFlow = AdminPortalInvitation.Flow,
+                CreatedAtUtc = DateTime.UtcNow,
+                UpdatedAtUtc = DateTime.UtcNow
+            };
+            _rows[signup.Id] = signup;
+            var invitation = Approve(request with { CustomerId = customer.CustomerId, Customer = signup.Customer });
+            if (invitation is null)
+            {
+                _rows.TryRemove(signup.Id, out _);
+            }
+            return Task.FromResult(invitation);
+        }
+    }
+
+    private SignupApprovalResult? Approve(SignupApprovalRequest request)
+    {
         if (!_rows.TryGetValue(request.SignupId, out var row)
             || (request.EmailVerified
                 ? row.Status != "email_verified"
                 : row.Status != "email_pending"
                   || !string.Equals(row.SelfServiceFlow, request.SelfServiceFlow, StringComparison.Ordinal)))
         {
-            return Task.FromResult<SignupApprovalResult?>(null);
+            return null;
         }
 
         if (request.InitialKoxoSecret is not null && SealSink is null)
@@ -377,7 +427,7 @@ public sealed class MockSignupRepository : ISignupRepository
         if (_store.PrimaryIdentityBootstraps.ContainsKey(request.UserId))
         {
             // Unicite de la migration 096 : un compte n'a qu'un amorcage.
-            return Task.FromResult<SignupApprovalResult?>(null);
+            return null;
         }
 
         var email = request.PrimaryUser.Email
@@ -440,14 +490,14 @@ public sealed class MockSignupRepository : ISignupRepository
             SealSink!.AttachSealed(request.UserId, request.InitialKoxoSecret);
         }
 
-        return Task.FromResult<SignupApprovalResult?>(new SignupApprovalResult(
+        return new SignupApprovalResult(
             request.SignupId,
             request.CustomerId,
             request.CustomerReference,
             request.UserId,
             koxoUniqueIdentifier,
             email,
-            displayName));
+            displayName);
     }
 
     public Task<bool> RejectAsync(
@@ -558,7 +608,47 @@ public sealed class MockSignupRepository : ISignupRepository
         string passwordHash,
         PortalPasswordSecret? koxoSecret,
         DateTime atUtc,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        string? invitationTokenHash = null)
+    {
+        lock (_store.PrimaryIdentitySync)
+        {
+            var invitation = VerifyAdminInvitation(signupId, portalUserId, invitationTokenHash, atUtc);
+            SetPassword(signupId, portalUserId, passwordHash, koxoSecret);
+            if (invitation is not null)
+            {
+                invitation.EmailVerifiedAtUtc = atUtc;
+            }
+            return Task.CompletedTask;
+        }
+    }
+
+    private MockSignupRow? VerifyAdminInvitation(
+        string signupId, string portalUserId, string? invitationTokenHash, DateTime atUtc)
+    {
+        if (invitationTokenHash is null)
+        {
+            return null;
+        }
+        if (!_rows.TryGetValue(signupId, out var row)
+            || row.SelfServiceFlow != AdminPortalInvitation.Flow
+            || row.Status != "approved"
+            || row.ApprovedUserId != portalUserId
+            || row.PasswordSetupTokenHash != invitationTokenHash
+            || row.PasswordSetupExpiresAtUtc is not { } expiry || expiry <= atUtc
+            || !_authenticationStore.Users.TryGetValue(row.Email, out var user)
+            || user.Id != portalUserId || user.PasswordHash is not null || user.Status != "active")
+        {
+            throw new InvalidOperationException(AdminPortalInvitation.TokenUnavailable);
+        }
+        return row;
+    }
+
+    private void SetPassword(
+        string signupId,
+        string portalUserId,
+        string passwordHash,
+        PortalPasswordSecret? koxoSecret)
     {
         if (koxoSecret is not null)
         {
@@ -632,7 +722,6 @@ public sealed class MockSignupRepository : ISignupRepository
             throw;
         }
 
-        return Task.CompletedTask;
     }
 
     public Task<string?> GetKoxoUniqueIdentifierAsync(
@@ -697,10 +786,13 @@ public sealed class MockSignupRepository : ISignupRepository
         string passwordHash,
         PortalPasswordSecret? koxoSecret,
         DateTime atUtc,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        string? invitationTokenHash = null)
     {
         lock (_store.PrimaryIdentitySync)
         {
+            var invitation = VerifyAdminInvitation(signupId, portalUserId, invitationTokenHash, atUtc);
+
             if (HasUserLink(portalUserId))
             {
                 throw new InvalidOperationException("PRIMARY_IDENTITY_ALREADY_LINKED");
@@ -812,6 +904,10 @@ public sealed class MockSignupRepository : ISignupRepository
                 }
 
                 throw;
+            }
+            if (invitation is not null)
+            {
+                invitation.EmailVerifiedAtUtc = atUtc;
             }
         }
 

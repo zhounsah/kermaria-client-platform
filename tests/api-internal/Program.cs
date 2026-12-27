@@ -171,6 +171,13 @@ async Task<int> RunAsync(string[] arguments)
         }
     }
 
+    if (arguments.Length == 1 && arguments[0] is "--admin-customer-invitation" or "--admin-customer-invitation-schema")
+    {
+        await RunAdminCustomerInvitationTestsAsync(arguments[0].EndsWith("-schema", StringComparison.Ordinal));
+        Console.WriteLine("Invitation portail : refus, rattachement, mot de passe et accès à la facture vérifiés.");
+        return 0;
+    }
+
     if (arguments.Length == 1
         && string.Equals(arguments[0], "--admin-customer-creation", StringComparison.Ordinal))
     {
@@ -8394,13 +8401,15 @@ static SignupService NewSignupService(
     MockSignupStore signupStore,
     MockAuthenticationStore authStore,
     SignupRuntimeConfiguration startup,
-    IApplicationSettingsService settings)
+    IApplicationSettingsService settings,
+    ISignupRepository? repository = null,
+    TestEmailDispatchService? email = null)
 {
     var adConfiguration = CreateDisabledAdConfiguration();
     var adMembershipStore = new MockAdGroupMembershipStore();
     return new SignupService(
-        new MockSignupRepository(signupStore, authStore),
-        new TestEmailDispatchService(),
+        repository ?? new MockSignupRepository(signupStore, authStore),
+        email ?? new TestEmailDispatchService(),
         new PortalPasswordService(),
         NewAuthenticationService(authStore, settings),
         new MockActiveDirectoryService(adConfiguration, adMembershipStore),
@@ -11456,6 +11465,150 @@ static async Task RunAdminCustomerCreationTestsAsync()
         "L e-mail invalide doit etre refuse par le domaine signup.");
 }
 
+static async Task RunAdminCustomerInvitationTestsAsync(bool useMariaDb)
+{
+    var ct = CancellationToken.None;
+    var store = new MockSignupStore();
+    var authStore = CreateMockAuthenticationStore();
+    var settings = new ApplicationSettingsService(
+        new TestApplicationSettingsRepository(), NullLogger<ApplicationSettingsService>.Instance);
+    var email = new TestEmailDispatchService { AccountApprovedDeliverySucceeds = false };
+    SqlRuntimeConfiguration? sql = null;
+    if (useMariaDb)
+    {
+        var connectionString = Environment.GetEnvironmentVariable("INVITATION_TEST_MARIADB_CONNECTION")
+            ?? throw new InvalidOperationException("Configurez INVITATION_TEST_MARIADB_CONNECTION.");
+        var database = new MySqlConnector.MySqlConnectionStringBuilder(connectionString);
+        Ensure(database.Server == "127.0.0.1" && database.Database == "kermaria_invitation_dev",
+            "Ce test écrit uniquement dans une base de recette MariaDB locale dédiée.");
+        sql = new SqlRuntimeConfiguration(PortalPersistenceMode.MariaDb, "mariadb", connectionString, "test", true);
+    }
+
+    ISignupRepository repository = sql is null
+        ? new MockSignupRepository(store, authStore)
+        : new MariaDbSignupRepository(sql);
+    IAuthenticationRepository authRepository = sql is null
+        ? new MockAuthenticationRepository(authStore)
+        : new MariaDbAuthenticationRepository(sql);
+    var service = NewSignupService(
+        store, authStore, new SignupRuntimeConfiguration(false, 3, 10, 24, 24, false), settings,
+        repository, email);
+    var suffix = Guid.NewGuid().ToString("N")[..12];
+    var targetId = Guid.NewGuid().ToString("D");
+    var otherId = Guid.NewGuid().ToString("D");
+    var targetReference = $"CLI-I{suffix}";
+    var otherReference = $"CLI-J{suffix}";
+    var targetEmail = $"compta-{suffix}@example.invalid";
+    var portalEmail = $"titulaire-{suffix}@example.invalid";
+    var customer = new SignupCustomerData(
+        "professional", "Atelier exemple", targetEmail, null, "1 rue du Test", null, "75001", "Paris", "France");
+    await repository.CreateManualCustomerAsync(new(targetId, targetReference, customer), ct);
+    await repository.CreateManualCustomerAsync(new(otherId, otherReference,
+        customer with { BillingEmail = $"autre-{suffix}@example.invalid" }), ct);
+    var documentId = sql is null ? null : await InsertIssuedInvitationTestDocumentAsync(
+        sql, targetId, otherId, suffix);
+
+    var payload = new AdminCustomerPortalInvitationPayload(portalEmail, "madame", "Alice", "Martin", "1988-03-22");
+    var invalid = await service.InviteCustomerPortalUserAsync(
+        targetReference, payload with { BirthDate = "bad date" }, "test-invitation", ct);
+    Ensure(!invalid.Result.Succeeded, "L’état civil invalide doit être refusé.");
+    var requests = await Task.WhenAll(
+        service.InviteCustomerPortalUserAsync(targetReference, payload, "test-invitation", ct),
+        service.InviteCustomerPortalUserAsync(targetReference, payload, "test-invitation-concurrente", ct));
+    var invited = requests.Single(result => result.Result.Succeeded);
+    Ensure(invited.Result.Code == "PORTAL_INVITATION_EMAIL_PENDING",
+        "Un échec d’envoi doit laisser un accès rattaché dont le lien peut être renvoyé.");
+    Ensure(requests.Single(result => !result.Result.Succeeded).Result.Code == "PORTAL_INVITATION_CONFLICT",
+        "Deux invitations concurrentes ne doivent pas créer deux comptes.");
+    var signupId = invited.SignupId ?? throw new InvalidOperationException("Identifiant d’invitation absent.");
+    var credential = await authRepository.FindUserByEmailAsync(portalEmail, ct)
+        ?? throw new InvalidOperationException("Identité portail absente.");
+    Ensure(credential.CustomerId == targetId && credential.CustomerReference == targetReference
+        && credential.Role == PortalRoles.ClientUser && credential.PasswordHash is null,
+        "L’identité doit être créée sur le client existant avec le rôle client, sans mot de passe initial.");
+    Ensure(!(await repository.GetPortalUserEmailVerificationStateAsync(credential.Id, ct)).EmailVerified,
+        "L’adresse doit rester non vérifiée avant activation.");
+    Ensure(!(await service.InviteCustomerPortalUserAsync(otherReference, payload, "test-dup", ct)).Result.Succeeded,
+        "Une identité existante ne doit jamais être déplacée vers un autre client.");
+    Ensure(!(await service.InitializePasswordAsync(signupId, "NOT_A_REAL_INVITATION_PASSWORD", ct)).Succeeded,
+        "Seul le destinataire du lien peut activer l’invitation.");
+
+    email.AccountApprovedDeliverySucceeds = true;
+    Ensure((await service.ResendPasswordSetupEmailAsync(signupId, "test-renvoi", ct)).Succeeded,
+        "Le renvoi d’invitation doit fonctionner sur la même demande.");
+    Ensure(email.PasswordSetupMessages.Count == 2 && email.PasswordSetupMessages.All(mail => mail.Email == portalEmail),
+        "L’invitation et son renvoi doivent cibler le titulaire et pas l’adresse de facturation.");
+    var oldToken = ReadSetupToken(email.PasswordSetupMessages[0].Url);
+    var newToken = ReadSetupToken(email.PasswordSetupMessages[1].Url);
+    Ensure(!(await service.ValidateSetPasswordTokenAsync(oldToken, ct)).Succeeded,
+        "Le renvoi révoque le lien précédent.");
+    var activation = await Task.WhenAll(
+        service.SetPasswordAsync(newToken, "NOT_A_REAL_INVITATION_PASSWORD", ct),
+        service.SetPasswordAsync(newToken, "NOT_A_REAL_INVITATION_PASSWORD", ct));
+    Ensure(activation.Count(result => result.Succeeded) == 1,
+        "Le même lien d’activation doit pouvoir être consommé exactement une fois.");
+    Ensure((await repository.GetPortalUserEmailVerificationStateAsync(credential.Id, ct)).EmailVerified,
+        "La consommation du lien doit vérifier l’adresse e-mail.");
+
+    var authentication = new AuthenticationService(
+        authRepository, new PortalPasswordService(), new SessionTokenService(), new NoopAuditService(),
+        new AuthRuntimeConfiguration(TimeSpan.FromHours(1), 5, TimeSpan.FromMinutes(10)), settings);
+    var login = await authentication.CreateSessionAsync(
+        new LoginRequest(portalEmail, "NOT_A_REAL_INVITATION_PASSWORD"), "test-invitation", null, null, ct);
+    var session = await authentication.ResolveSessionAsync(login.SessionToken, "test-invitation", null, ct);
+    Ensure(session.CustomerId == targetId && session.CustomerReference == targetReference,
+        "La connexion doit ouvrir une session rattachée à la fiche d’origine.");
+
+    if (sql is not null)
+    {
+        var documents = new MariaDbCommercialDocumentRepository(sql);
+        var document = await documents.GetClientDocumentAsync(session, documentId!, ct);
+        Ensure(document?.Status == "issued" && document.TotalAmountCents == 25000,
+            "La facture émise avant l’invitation doit être accessible et conserver son statut et son montant.");
+        Ensure(await documents.GetClientDocumentAsync(session with { CustomerId = otherId }, documentId!, ct) is null,
+            "La même facture reste inaccessible depuis une autre fiche.");
+    }
+}
+
+static string ReadSetupToken(string url)
+    => Uri.UnescapeDataString(new Uri(url).Query.Split("token=", 2)[1].Split('&')[0]);
+
+static async Task<string> InsertIssuedInvitationTestDocumentAsync(
+    SqlRuntimeConfiguration sql, string targetId, string authorCustomerId, string suffix)
+{
+    await using var connection = new MySqlConnector.MySqlConnection(sql.ConnectionString);
+    await connection.OpenAsync();
+    await using var command = connection.CreateCommand();
+    command.CommandText =
+        """
+        INSERT INTO portal_users (
+            id, customer_id, identity_provider_subject, email, display_name, status, role, created_at, updated_at
+        ) VALUES (
+            @author, @author_customer, @subject, @email, 'Auteur de recette', 'active', 'internal_admin',
+            UTC_TIMESTAMP(6), UTC_TIMESTAMP(6)
+        );
+
+        INSERT INTO commercial_documents (
+            id, customer_id, document_type, status, title, internal_reference,
+            subtotal_amount_cents, tax_amount_cents, total_amount_cents, disclaimer,
+            created_by_user_id, created_at, updated_at, shared_at
+        ) VALUES (
+            @id, @customer_id, 'billing_document', 'issued', 'Facture de recette', @reference,
+            20833, 4167, 25000, '', @author, UTC_TIMESTAMP(6), UTC_TIMESTAMP(6), UTC_TIMESTAMP(6)
+        );
+        """;
+    var documentId = Guid.NewGuid().ToString("D");
+    command.Parameters.AddWithValue("@id", documentId);
+    command.Parameters.AddWithValue("@customer_id", targetId);
+    command.Parameters.AddWithValue("@author", Guid.NewGuid().ToString("D"));
+    command.Parameters.AddWithValue("@author_customer", authorCustomerId);
+    command.Parameters.AddWithValue("@email", $"auteur-{suffix}@example.invalid");
+    command.Parameters.AddWithValue("@subject", $"auteur-{suffix}");
+    command.Parameters.AddWithValue("@reference", $"COM-RECETTE-{suffix}");
+    await command.ExecuteNonQueryAsync();
+    return documentId;
+}
+
 sealed class RunningApi : IDisposable
 {
     public RunningApi(Process process, StringBuilder logs)
@@ -11902,6 +12055,8 @@ sealed class TestEmailDispatchService : IEmailDispatchService
 {
     public List<string> VerificationUrls { get; } = [];
     public bool VerificationDeliverySucceeds { get; set; } = true;
+    public bool AccountApprovedDeliverySucceeds { get; set; } = true;
+    public List<(string Email, string Url)> PasswordSetupMessages { get; } = [];
     public Task<EmailDispatchResult> SendInvoiceIssuedAsync(
         string documentId,
         string correlationId,
@@ -11943,7 +12098,10 @@ sealed class TestEmailDispatchService : IEmailDispatchService
         string setPasswordUrl,
         string correlationId,
         CancellationToken cancellationToken)
-        => Task.FromResult(new EmailDispatchResult(true, "noop", string.Empty));
+    {
+        PasswordSetupMessages.Add((email, setPasswordUrl));
+        return Task.FromResult(new EmailDispatchResult(AccountApprovedDeliverySucceeds, "test", string.Empty));
+    }
 
     public Task<EmailDispatchResult> SendAccountRejectedAsync(
         string email,
