@@ -136,7 +136,7 @@ export function ProfessionalQualifications({
     <>
       {qualifications.length > 0 && (
         <section className={styles.section} aria-labelledby="qualifications-professionnelles">
-          <h2 id="qualifications-professionnelles">Certifications et qualifications professionnelles</h2>
+          <h2 id="qualifications-professionnelles">Qualifications Microsoft</h2>
           {qualifications.map((qualification) => (
             <QualificationCard key={qualification.credentialId} qualification={qualification} />
           ))}

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { AccreditationCollection } from "@/lib/professional-accreditations";
+import { countAccreditations, type AccreditationCollection } from "@/lib/professional-accreditations";
 import qualificationStyles from "./ProfessionalQualifications.module.css";
 import styles from "./ProfessionalAccreditations.module.css";
 
@@ -11,7 +11,7 @@ const monthFormat = new Intl.DateTimeFormat("fr-FR", {
 
 export function ProfessionalAccreditations({ collection }: { collection: AccreditationCollection }) {
   const { id, title, holder, groups, completedTraining } = collection;
-  const total = groups.reduce((count, group) => count + group.accreditations.length, 0);
+  const total = countAccreditations(collection);
   const trainingTitleId = `${id}-formations`;
 
   return (

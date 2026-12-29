@@ -14,6 +14,10 @@ export type AccreditationCollection = {
   completedTraining: readonly { provider: string; title: string }[];
 };
 
+export function countAccreditations(collection: AccreditationCollection) {
+  return collection.groups.reduce((count, group) => count + group.accreditations.length, 0);
+}
+
 const badgeDirectory = "/qualifications/veeam";
 const salesBadgeSize = { width: 2048, height: 1243 };
 const technicalBadgeSize = { width: 617, height: 375 };

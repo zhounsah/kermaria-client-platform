@@ -66,6 +66,7 @@ const PUBLIC_ROUTE_ENTRIES: PublicRouteEntry[] = [
     priority: 0.75,
     contentKey: "page:infrastructure",
   },
+  { path: "/qualifications", changeFrequency: "monthly", priority: 0.7 },
   { path: "/contact", changeFrequency: "monthly", priority: 0.7 },
   { path: "/demander-mes-donnees", changeFrequency: "yearly", priority: 0.4 },
   {

@@ -14,6 +14,7 @@ export const PUBLIC_ROUTES = [
   "/ressources",
   "/solutions",
   "/a-propos",
+  "/qualifications",
   "/infrastructure",
   "/contact",
   // La même route reste l'espace « Mes services » sur l'hôte dashboard.

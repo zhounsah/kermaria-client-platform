@@ -1,0 +1,83 @@
+.homeSummary,
+.pageHeader {
+  width: 100%;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+
+.homeSummary {
+  max-width: min(var(--site-content), calc(100% - 2 * var(--site-gutter)));
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px 36px;
+  padding: clamp(24px, 4vw, 52px);
+  margin-bottom: var(--site-section);
+  border: 1px solid var(--site-line);
+  border-radius: var(--site-radius);
+  background: var(--site-white);
+  scroll-margin-top: 6rem;
+}
+
+.homeSummary h2 {
+  margin: 0;
+  font-size: clamp(28px, 3.2vw, 44px);
+  line-height: 1.12;
+  scroll-margin-top: 6rem;
+}
+
+.homeSummary p,
+.pageHeader p {
+  margin: 12px 0 0;
+  max-width: 62ch;
+  color: var(--site-body);
+  font-size: clamp(16px, 1.4vw, 19px);
+  line-height: 1.6;
+}
+
+.homeSummary a {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+
+.page > section {
+  max-width: 100%;
+}
+
+.pageHeader {
+  padding-block: clamp(42px, 6vw, 80px) clamp(28px, 4vw, 52px);
+  border-bottom: 1px solid var(--site-line);
+}
+
+.pageHeader h1 {
+  margin: 0;
+  max-width: 22ch;
+  font-size: clamp(38px, 5.2vw, 72px);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+
+.sectionLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 20px;
+}
+
+.sectionLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--site-blue);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.sectionLinks a:hover {
+  color: var(--site-blue-hover);
+}

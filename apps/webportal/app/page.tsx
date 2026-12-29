@@ -17,13 +17,7 @@ import {
 } from "@/lib/public-route-config";
 import { JsonLd, localBusinessJsonLd, webSiteJsonLd } from "@/lib/seo";
 import { TechnologyPartners } from "@/components/TechnologyPartners";
-import { ProfessionalQualifications } from "@/components/ProfessionalQualifications";
-import { ProfessionalAccreditations } from "@/components/ProfessionalAccreditations";
-import { VEEAM_ACCREDITATIONS } from "@/lib/professional-accreditations";
-import {
-  MICROSOFT_LEARN_PROFILE_URL,
-  PROFESSIONAL_QUALIFICATIONS,
-} from "@/lib/professional-qualifications";
+import { QualificationsHomeSummary } from "@/components/QualificationsHomeSummary";
 import { SitePageFrame } from "@/components/SitePageFrame";
 import { VitrineHero } from "@/components/VitrineHero";
 import { AssistanceHomeLink } from "@/components/AssistancePages";
@@ -263,11 +257,7 @@ export default async function HomePage() {
       </section>
       </SitePageFrame>
       <TechnologyPartners />
-      <ProfessionalQualifications
-        qualifications={PROFESSIONAL_QUALIFICATIONS}
-        microsoftLearnProfileUrl={MICROSOFT_LEARN_PROFILE_URL}
-      />
-      <ProfessionalAccreditations collection={VEEAM_ACCREDITATIONS} />
+      <QualificationsHomeSummary />
       <AssistanceHomeLink />
     </>
   );
