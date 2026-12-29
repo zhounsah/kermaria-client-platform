@@ -16,6 +16,8 @@ export const PUBLIC_ROUTES = [
   "/solutions",
   "/a-propos",
   "/qualifications",
+  // La route d’image Next.js ne doit pas être cherchée comme article du CMS.
+  "/opengraph-image",
   "/infrastructure",
   "/contact",
   // La même route reste l'espace « Mes services » sur l'hôte dashboard.

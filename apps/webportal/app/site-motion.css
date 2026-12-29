@@ -310,7 +310,7 @@ html:has(.public-motion-paused) { scroll-behavior: auto !important; }
   69% { transform: translateY(-.035em); }
 }
 .public-main .h1-letter-word { display: inline-block; white-space: nowrap; }
-.public-main .h1-letter-word-long { display: inline; white-space: normal; }
+.public-main .h1-letter-word-long { display: inline-block; max-width: 100%; white-space: normal; }
 .public-main .h1-letter { display: inline-block; }
 @keyframes panel-enter { from { transform: translateY(14px); } to { transform: translateY(0); } }
 @keyframes hero-enter { from { transform: translateY(22px); } to { transform: translateY(0); } }

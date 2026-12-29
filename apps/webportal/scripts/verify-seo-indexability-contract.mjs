@@ -13,6 +13,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { uniqueSitemapEntries } from "../lib/sitemap-entries.ts";
+import { getShareImage, shareCards } from "../lib/share-cards.ts";
 
 import nextConfig, { NOINDEX_ROUTE_PREFIXES } from "../next.config.ts";
 import {
@@ -44,6 +45,7 @@ const PUBLIC_PATHS = [
   "/offres/pack-essentiel",
   "/services",
   "/qualifications",
+  "/opengraph-image",
   "/assistance-maintenance/particuliers",
   "/assistance-maintenance/professionnels",
   "/test-restauration-sauvegarde",
@@ -650,6 +652,16 @@ assert.doesNotMatch(
 // 20. Une image Open Graph par defaut existe a la racine, et la carte
 //     Twitter l'exploite : `summary` sans image n'a aucun interet.
 const ogImageSource = await read("app/opengraph-image.tsx");
+assert.equal(getShareImage("/").url, "/opengraph-image");
+assert.equal(getShareImage("/test-restauration-sauvegarde").url, "/partage/restauration.png");
+assert.equal(getShareImage("/contact?non-reference").url, "/opengraph-image");
+assert.equal(publicMetadataSource.match(/images:\s*\[image\]/g)?.length, 2);
+for (const path of sitemapPaths) {
+  const image = getShareImage(path);
+  const id = image.url.match(/^\/partage\/([a-z]+)\.png$/)?.[1];
+  assert.ok(image.url === "/opengraph-image" || Object.hasOwn(shareCards, id));
+  assert.ok(image.alt.startsWith("Zachary IT"));
+}
 for (const field of ["alt", "size", "contentType"]) {
   assert.match(
     ogImageSource,

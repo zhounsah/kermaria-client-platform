@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { BRAND_NAME } from "@/lib/brand-identity";
 import { PUBLIC_SITE_URL } from "@/lib/public-route-config";
+import { getShareImage } from "@/lib/share-cards";
 
 // Le suffixe des titres et le `og:site_name` portent le nom commercial, pas
 // la denomination juridique : c'est le nom du site que Google doit retenir.
@@ -49,6 +50,7 @@ export function buildPublicMetadata({
   const pageTitle = title.endsWith(brandSuffix)
     ? title.slice(0, -brandSuffix.length)
     : title;
+  const image = getShareImage(path);
   return {
     title: pageTitle,
     ...(description ? { description } : {}),
@@ -57,6 +59,7 @@ export function buildPublicMetadata({
       title: pageTitle,
       ...(description ? { description } : {}),
       url: path,
+      images: [image],
       type,
       siteName: PUBLIC_SITE_NAME,
       locale: "fr_FR",
@@ -64,6 +67,7 @@ export function buildPublicMetadata({
     twitter: {
       card: "summary_large_image",
       title: pageTitle,
+      images: [image],
       ...(description ? { description } : {}),
     },
     ...(robots ? { robots } : {}),

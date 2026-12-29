@@ -48,27 +48,36 @@ export function PublicCommercialTariffCatalog({
       </header>
 
       {categories.length > 1 ? (
-        <div className="commercial-tariffs-filters" aria-label="Filtrer les services par besoin">
-          <button
-            aria-pressed={selectedCategory === "all"}
-            className={selectedCategory === "all" ? "is-selected" : undefined}
-            onClick={() => setSelectedCategory("all")}
-            type="button"
-          >
-            Tous les services
-          </button>
-          {categories.map((category) => (
+        <>
+          <label className="tariff-mobile-category">
+            Filtrer les services par besoin
+            <select value={selectedCategory} onChange={(event) => setSelectedCategory(event.target.value)}>
+              <option value="all">Tous les services</option>
+              {categories.map((category) => <option value={category} key={category}>{category}</option>)}
+            </select>
+          </label>
+          <div className="commercial-tariffs-filters" role="group" aria-label="Filtrer les services par besoin">
             <button
-              aria-pressed={selectedCategory === category}
-              className={selectedCategory === category ? "is-selected" : undefined}
-              key={category}
-              onClick={() => setSelectedCategory(category)}
+              aria-pressed={selectedCategory === "all"}
+              className={selectedCategory === "all" ? "is-selected" : undefined}
+              onClick={() => setSelectedCategory("all")}
               type="button"
             >
-              {category}
+              Tous les services
             </button>
-          ))}
-        </div>
+            {categories.map((category) => (
+              <button
+                aria-pressed={selectedCategory === category}
+                className={selectedCategory === category ? "is-selected" : undefined}
+                key={category}
+                onClick={() => setSelectedCategory(category)}
+                type="button"
+              >
+                {category}
+              </button>
+            ))}
+          </div>
+        </>
       ) : null}
 
       <div className="commercial-tariffs-groups">

@@ -22,3 +22,9 @@ La copie éditoriale se gère séparément de Git. Cette livraison prévoit huit
 4. Suivre séparément la lecture du sitemap, l’indexation des deux pages Assistance et les clics des pages commerciales. Une réponse HTTP 200 ne garantit aucune position dans les résultats.
 
 Le contrat de qualité des textes vérifie désormais la description effectivement rendue par le catalogue des offres et l’accord grammatical dans les deux sources. Le test antérieur recherchait une phrase absente de la version déjà déployée.
+
+## Partages et petits écrans
+
+L’image de partage de la racine est une route réservée dans le WebPortal. Les métadonnées des pages enfants indiquent explicitement le visuel Open Graph et Twitter. Vingt variantes thématiques sont générées à la compilation sous `/partage/`, en plus de l’image générale. La liste fixe de thèmes évite toute génération de texte libre depuis une requête. Tester les URL réelles des images, le type PNG et les dimensions 1200 × 630 en complément des métadonnées HTML.
+
+Les services autorisent les retours à la ligne dans les boutons longs. En dessous de 761 px, les filtres de tarifs sont rassemblés dans un sélecteur natif lié au même état que les boutons sur ordinateur. Contrôler au minimum les pages Sauvegarde, VPN et Bureau Windows à 320, 390 et 960 px. Un document sans défilement horizontal peut tout de même contenir une colonne coupée.
