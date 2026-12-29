@@ -18,6 +18,8 @@ import {
 import { JsonLd, localBusinessJsonLd, webSiteJsonLd } from "@/lib/seo";
 import { TechnologyPartners } from "@/components/TechnologyPartners";
 import { ProfessionalQualifications } from "@/components/ProfessionalQualifications";
+import { ProfessionalAccreditations } from "@/components/ProfessionalAccreditations";
+import { VEEAM_ACCREDITATIONS } from "@/lib/professional-accreditations";
 import {
   MICROSOFT_LEARN_PROFILE_URL,
   PROFESSIONAL_QUALIFICATIONS,
@@ -265,6 +267,7 @@ export default async function HomePage() {
         qualifications={PROFESSIONAL_QUALIFICATIONS}
         microsoftLearnProfileUrl={MICROSOFT_LEARN_PROFILE_URL}
       />
+      <ProfessionalAccreditations collection={VEEAM_ACCREDITATIONS} />
       <AssistanceHomeLink />
     </>
   );
