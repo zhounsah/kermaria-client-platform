@@ -3,6 +3,10 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { connection } from "next/server";
 import { AnimatedPublicH1 } from "@/components/AnimatedPublicH1";
 
+import { ServiceBreadcrumb } from "@/components/PublicServiceComponents";
+import { BRAND_NAME } from "@/lib/brand-identity";
+import { PUBLIC_SITE_URL } from "@/lib/public-route-config";
+import { breadcrumbJsonLd, JsonLd } from "@/lib/seo";
 import { ManagedMarkdown } from "@/components/ManagedMarkdown";
 import {
   getEditorialRedirect,
@@ -64,11 +68,42 @@ export default async function EditorialSeoPage({
   await connection();
 
   const page = result.data;
+  // Les guides classés et publics figurent dans la bibliothèque de ressources.
+  const guide = Boolean(page.categoryId && !page.noIndex);
+  const crumbs = [
+    { name: "Ressources", path: "/ressources" },
+    { name: page.title, path },
+  ];
   return (
     <article className="seo-editorial-page">
+      {guide ? (
+        <>
+          <JsonLd data={breadcrumbJsonLd(PUBLIC_SITE_URL, crumbs)} />
+          <JsonLd data={{
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: page.title,
+            description: page.seoDescription ?? page.summary ?? undefined,
+            inLanguage: "fr-FR",
+            mainEntityOfPage: new URL(page.canonicalUrl ?? path, PUBLIC_SITE_URL).href,
+            author: { "@type": "Organization", name: BRAND_NAME, url: PUBLIC_SITE_URL },
+            ...(page.publishedAt ? { datePublished: page.publishedAt } : {}),
+            dateModified: page.updatedAt,
+          }} />
+          <ServiceBreadcrumb items={crumbs} />
+        </>
+      ) : null}
       <header className="seo-editorial-header">
         {page.categoryName ? <p className="eyebrow">{page.categoryName}</p> : null}
         <AnimatedPublicH1 text={page.title} />
+        {guide ? (
+          <p className="managed-content-updated">
+            Par {BRAND_NAME} · Mis à jour le{" "}
+            <time dateTime={page.updatedAt}>
+              {new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "Europe/Paris" }).format(new Date(page.updatedAt))}
+            </time>
+          </p>
+        ) : null}
         {page.summary ? (
           <p className="seo-editorial-summary">{page.summary}</p>
         ) : null}

@@ -1,0 +1,88 @@
+.guide {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-top: 24px;
+  overflow-wrap: anywhere;
+  color: var(--site-body);
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.6;
+}
+
+.guide h1, .guide h2, .guide p { margin: 0; }
+.guide h2 { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.2; letter-spacing: -.035em; }
+.guide a:not(:global(.button)) { text-decoration: underline; text-underline-offset: .2em; color: var(--site-blue); }
+.intro { padding-block: clamp(28px, 4vw, 56px); }
+.intro h1 {
+  margin-block: 12px 20px;
+  font-size: clamp(34px, 5vw, 66px);
+  line-height: 1.06;
+  letter-spacing: -.05em;
+  text-wrap: balance;
+}
+.intro p:last-child { font-size: clamp(18px, 1.65vw, 22px); max-width: 68ch; }
+.example { padding-left: 22px; border-left: 4px solid var(--site-blue); max-width: 80ch; }
+.example h2 { font-size: 1.2em; margin-bottom: 6px; }
+.sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(290px, 1fr);
+  align-items: start;
+  gap: clamp(24px, 5vw, 64px);
+  margin-block: clamp(36px, 5vw, 64px);
+}
+.sheet .note { margin-block: 10px 24px; font-size: .92em; color: var(--site-muted); }
+.checks { margin: 0; list-style: none; padding: 0; border-top: 1px solid var(--site-line); }
+.checks li { border-bottom: 1px solid var(--site-line); }
+.checks label { display: flex; gap: 16px; padding-block: 18px; cursor: pointer; }
+.checks input { margin-top: 4px; flex: 0 0 22px; width: 22px; height: 22px; accent-color: var(--site-blue); }
+.checks strong { display: block; color: var(--site-ink); margin-bottom: 2px; }
+.report {
+  display: grid;
+  gap: 20px;
+  padding: clamp(18px, 2.6vw, 34px);
+  background: var(--site-soft);
+  border-radius: var(--site-radius);
+}
+.report label { display: grid; gap: 6px; font-weight: 650; color: var(--site-ink); }
+.report input {
+  width: 100%; min-width: 0; font: inherit; color: inherit;
+  background: white; border: 1px solid var(--site-muted);
+  border-radius: 4px; padding: 8px 12px;
+}
+.report strong { color: var(--site-blue); }
+.report p { margin-top: 6px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 22px; }
+.guide :global(.button) { white-space: normal; text-align: center; }
+.after { max-width: 75ch; }
+.after h2 { margin-top: 36px; }
+.after p { margin-top: 12px; }
+.printOnly { display: none; }
+
+@media (max-width: 780px) {
+  .sheet { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media print {
+  :global(body):has(.guide) :global(.public-header),
+  :global(body):has(.guide) :global(.public-footer),
+  :global(body):has(.guide) :global(.skip-link),
+  .guide nav, .guide .report button, .note, .after, .blankStatus { display: none !important; }
+  :global(.public-main):has(.guide) { width: 100%; padding: 0; }
+  .guide { font: 10.5pt/1.38 Arial, sans-serif; color: black; padding: 0; }
+  .intro { padding: 0 0 10pt; }
+  .intro h1 { margin: 4pt 0; font-size: 18pt; }
+  .intro p:last-child { font-size: 10pt; max-width: none; }
+  .example { max-width: none; }
+  .guide h2 { font-size: 13pt; }
+  .sheet { display: block; margin: 14pt 0; }
+  .checks { margin-top: 6pt; }
+  .checks label { padding: 6pt 0; gap: 8pt; }
+  .checks input { width: 12pt; height: 12pt; flex-basis: 12pt; }
+  .report { padding: 10pt 0 0; gap: 5pt; display: grid; grid-template-columns: 1fr 1fr; }
+  .report label { display: flex; align-items: center; }
+  .report input { width: 70pt; padding: 3pt; appearance: textfield; box-shadow: none !important; outline: 0 !important; }
+  .report input::-webkit-inner-spin-button { display: none; }
+  .report > :not(label) { grid-column: 1 / -1; }
+  .printOnly { display: block; }
+  .report .printOnly { border-bottom: 1px solid #72819a; padding-bottom: 13pt; }
+  .guide > .printOnly { border-top: 2px solid var(--site-blue); padding-top: 6pt; font-weight: 700; }
+}

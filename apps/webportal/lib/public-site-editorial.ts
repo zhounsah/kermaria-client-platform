@@ -5,6 +5,9 @@ export const QUALIFICATIONS_FOOTER_LINK = {
   label: "Qualifications",
 } as const;
 
+export const HOME_HERO_LEAD =
+  "À Guichen et à distance, Zachary IT accompagne les PME, commerces et associations pour la maintenance, le réseau et la sauvegarde.";
+
 /**
  * Les mises en page publiées avant la refonte restent en base. Cette projection
  * ne touche qu'aux libellés exacts du modèle initial ; un texte modifié dans
@@ -15,7 +18,8 @@ const legacyText = new Map<string, string>([
   ["Une informatique fiable, simplement.", "Votre informatique suit votre activité."],
   ["L'informatique de votre activité, suivie de près.", "Votre informatique suit votre activité."],
   ["Votre informatique doit suivre votre activité.", "Votre informatique suit votre activité."],
-  ["Dépannage, installation, protection de vos fichiers et conseils : Zachary IT vous accompagne à la maison comme au travail.", "Maintenance, réseau, sauvegarde et accès à distance pour les professionnels, indépendants et petites structures."],
+  ["Dépannage, installation, protection de vos fichiers et conseils : Zachary IT vous accompagne à la maison comme au travail.", HOME_HERO_LEAD],
+  ["Maintenance, réseau, sauvegarde et accès à distance pour les professionnels, indépendants et petites structures.", HOME_HERO_LEAD],
   ["Trouver une solution", "Demander un devis"],
   ["Demander un conseil", "Voir les services"],
   ["Quelle est votre situation ?", "Une aide adaptée à votre organisation"],

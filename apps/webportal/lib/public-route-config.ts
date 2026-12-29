@@ -12,6 +12,7 @@ export const PUBLIC_ROUTES = [
   "/souscription",
   "/diagnostic",
   "/ressources",
+  "/test-restauration-sauvegarde",
   "/solutions",
   "/a-propos",
   "/qualifications",

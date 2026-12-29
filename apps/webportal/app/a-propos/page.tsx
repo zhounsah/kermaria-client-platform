@@ -7,9 +7,9 @@ import { buildPublicMetadata } from "@/lib/public-metadata";
 
 export const metadata: Metadata = buildPublicMetadata({
   // Le gabarit du layout ajoute deja « | Zachary IT ».
-  title: "À propos",
+  title: "Zachary Hounsa-Hounkpa, informaticien à Guichen",
   description:
-    "Découvrez Zachary IT, entreprise de services informatiques à Guichen : approche, accompagnement, transparence et personne derrière l’entreprise.",
+    "Découvrez Zachary Hounsa-Hounkpa, votre interlocuteur chez Zachary IT à Guichen, ses qualifications Microsoft et Veeam et son accompagnement des TPE.",
   path: "/a-propos",
 });
 

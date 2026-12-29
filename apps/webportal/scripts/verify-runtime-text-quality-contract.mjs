@@ -53,9 +53,13 @@ const readWebportal = (path) => readFile(new URL(`../${path}`, import.meta.url),
 const readApi = (path) => readFile(new URL(`../../api-internal/${path}`, import.meta.url), "utf8");
 
 const offersPage = await readWebportal("app/offres/page.tsx");
+const offersCopy = await readWebportal("lib/public-packs.ts");
 assert.match(offersPage, /Quatre offres conçues/);
-assert.match(offersPage, /Ces offres sont pensées/);
-assert.doesNotMatch(offersPage, /Quatre offres conçus|Ces offres sont pensés/);
+// La description vient désormais du catalogue administrable.
+assert.match(offersPage, /presentPublicPackCatalogContent\(contentResult\.data\)/);
+assert.match(offersPage, /\{content\.pageDescription\}/);
+assert.match(offersCopy, /Comparez les services inclus, les options/);
+assert.doesNotMatch(offersPage + offersCopy, /Quatre offres conçus|Ces offres sont pensés/);
 
 const storefrontContent = await readWebportal("lib/storefront-content.ts");
 for (const category of [

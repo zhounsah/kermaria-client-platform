@@ -85,6 +85,14 @@ export default async function RessourcesPage() {
         </p>
       </header>
 
+      <section className="wiki-section" aria-labelledby="restauration-title">
+        <h2 id="restauration-title">Fiche pratique à imprimer</h2>
+        <Link className="wiki-list-item" href="/test-restauration-sauvegarde">
+          <strong>Tester la restauration d’une sauvegarde</strong>
+          <span>Vérifiez un fichier témoin en cinq étapes et comparez la durée de récupération à votre objectif.</span>
+        </Link>
+      </section>
+
       {resourceGroups.length > 0 ? (
         <section aria-labelledby="ressources-list-title" className="wiki-section">
           <div>

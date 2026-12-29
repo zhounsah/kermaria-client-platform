@@ -9,6 +9,7 @@ import type {
 } from "@kermaria/shared";
 
 import { BillingV2DirectCartAdd } from "@/components/BillingV2DirectCartAdd";
+import { serviceEnquiryHref } from "@/lib/service-enquiry";
 import { ASSISTANCE_SERVICE_CODE, assistanceContactHref, findAssistanceOffer, orderAssistanceTiers } from "@/lib/assistance-offers";
 
 type PublicCommercialTariffCatalogProps = {
@@ -101,6 +102,8 @@ function CommercialTariffCard({
   service: PublicCommercialService;
 }) {
   const assistance = service.id === ASSISTANCE_SERVICE_CODE;
+  const assistanceQuote = assistance && service.requiresQuote;
+  const quoteHref = assistance ? null : serviceEnquiryHref(service);
   const tiers = assistance ? orderAssistanceTiers(service.tiers.filter((tier) => tier.selectable)) : service.tiers;
   return (
     <article className="commercial-tariff-card">
@@ -128,7 +131,7 @@ function CommercialTariffCard({
                     + {formatMoney(fee)} TTC de mise en service{frenchNetHint(fee)}
                   </span>
                 ))}
-                {assistance && service.orderingMode === "quote" && findAssistanceOffer(tier.id) ? (
+                {assistanceQuote && findAssistanceOffer(tier.id) ? (
                   <Link href={assistanceContactHref(findAssistanceOffer(tier.id)!)}>Demander un devis pour {tier.label}</Link>
                 ) : null}
               </li>
@@ -149,7 +152,7 @@ function CommercialTariffCard({
       </div>
 
       <div className="commercial-tariff-actions">
-        {service.directlyOrderable ? (
+        {service.directlyOrderable && !service.requiresQuote ? (
           <div id={`ajouter-${slug(service.id)}`}>
             <BillingV2DirectCartAdd
               currency={currency}
@@ -158,11 +161,20 @@ function CommercialTariffCard({
               service={service}
             />
           </div>
+        ) : quoteHref ? (
+          <Link
+            className="button"
+            href={quoteHref}
+            prefetch={false}
+            aria-label={`${service.primaryCta.label} pour ${service.name}`}
+          >
+            {service.primaryCta.label}
+          </Link>
         ) : (
           <Link
             className="button"
-            href={assistance && service.orderingMode === "quote" ? "/assistance-maintenance" : service.primaryCta.href}
-          >{assistance && service.orderingMode === "quote" ? "Comparer les formules" : service.primaryCta.label}</Link>
+            href={assistanceQuote ? "/assistance-maintenance" : service.primaryCta.href}
+          >{assistanceQuote ? "Comparer les formules" : service.primaryCta.label}</Link>
         )}
         {service.secondaryCta ? (
           <Link className="service-inline-link" href={service.secondaryCta.href}>

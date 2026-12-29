@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { headers } from "next/headers";
 import { connection } from "next/server";
+import { uniqueSitemapEntries } from "@/lib/sitemap-entries";
 import {
   buildPackSheetContentKey,
   getManagedContentRegistry,
@@ -50,6 +51,7 @@ const PUBLIC_ROUTE_ENTRIES: PublicRouteEntry[] = [
   { path: "/diagnostic", changeFrequency: "monthly", priority: 0.8 },
   { path: "/decouvrir-espace-client", changeFrequency: "monthly", priority: 0.75 },
   { path: "/ressources", changeFrequency: "weekly", priority: 0.75 },
+  { path: "/test-restauration-sauvegarde", changeFrequency: "monthly", priority: 0.75 },
   // `/solutions` est volontairement absente : portail d'acces client et non
   // page vitrine, elle est retiree de l'index par ses metadonnees `robots`
   // (`app/solutions/page.tsx`). Un sitemap qui declare une URL non
@@ -119,8 +121,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const wikiHostKind = getWikiHostKind(host);
 
   if (wikiHostKind) {
-    return editorialEntries.data
-      .filter((entry) => entry.contentType === "wiki_article" && entry.publicPath)
+    return uniqueSitemapEntries(editorialEntries.data
+      .filter((entry) => entry.contentType === "wiki_article" && entry.publicPath && !entry.noIndex)
       .map((entry) => {
         const updatedAt = new Date(entry.updatedAt);
         return {
@@ -131,7 +133,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           changeFrequency: "weekly" as const,
           priority: 0.6,
         };
-      });
+      }));
   }
 
   const baseUrl = getPortalPublicUrlFromHeaders(headerList);
@@ -164,10 +166,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ),
   );
 
-  return [
+  return uniqueSitemapEntries([
     ...staticEntries,
     ...editorialEntries.data
-      .filter((entry) => entry.contentType !== "wiki_article" && entry.publicPath)
+      .filter((entry) => entry.contentType !== "wiki_article" && entry.publicPath && !entry.noIndex)
       .map((entry) => {
         const url = new URL(entry.publicPath!, baseUrl).toString();
         const updatedAt = new Date(entry.updatedAt);
@@ -180,5 +182,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           priority: entry.contentType === "wiki_article" ? 0.6 : 0.7,
         };
       }),
-  ];
+  ]);
 }

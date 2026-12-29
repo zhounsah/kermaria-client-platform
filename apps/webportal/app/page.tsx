@@ -36,9 +36,9 @@ import { HOME_HERO } from "@/lib/home-hero-content";
  */
 export const metadata: Metadata = {
   ...buildPublicMetadata({
-    title: "Zachary IT | Maintenance, réseau et sauvegarde à Guichen",
+    title: "Zachary IT | Prestataire informatique à Guichen (35)",
     description:
-      "Zachary IT accompagne PME, commerces, indépendants et associations à Guichen pour la maintenance informatique, le réseau, la sauvegarde et les accès à distance.",
+      "À Guichen, en Ille-et-Vilaine, Zachary IT accompagne PME, commerces et associations en maintenance informatique, réseau et sauvegarde. Demandez un devis.",
     path: "/",
   }),
 };

@@ -67,15 +67,15 @@ export const ASSISTANCE_OFFERS: readonly AssistanceOffer[] = [
 export const ASSISTANCE_AUDIENCES = {
   particuliers: {
     label: "Particuliers",
-    title: "Votre informatique, bien accompagnée.",
-    description: "Comparez le nombre d’ordinateurs couverts, le temps d’assistance et le suivi prévu pour votre foyer.",
+    title: "Assistance informatique pour votre foyer",
+    description: "À Guichen et à distance, comparez les formules selon le nombre d’ordinateurs à la maison, le temps d’aide et les contrôles inclus.",
     coverage: "De 1 à 4 ordinateurs du foyer",
     unit: "TTC / mois",
   },
   professionnels: {
     label: "Professionnels",
-    title: "Le suivi adapté à vos postes.",
-    description: "Comparez l’assistance et la maintenance prévues pour chaque poste, selon les besoins de votre activité.",
+    title: "Maintenance informatique pour votre entreprise",
+    description: "Depuis Guichen, Zachary IT accompagne les TPE et PME à distance. Comparez le temps d’assistance par poste, le suivi préventif et les bilans inclus.",
     coverage: "Un abonnement par poste",
     unit: "HT indicatif / poste / mois",
   },

@@ -208,7 +208,7 @@ export function PublicShell({
     routeClickRef.current = false;
     const frame = window.requestAnimationFrame(() => {
       mainRef.current?.focus({ preventScroll: true });
-      if (resetScroll) window.scrollTo({ top: 0, behavior: "instant" });
+      if (resetScroll && !window.location.hash) window.scrollTo({ top: 0, behavior: "instant" });
     });
     return () => window.cancelAnimationFrame(frame);
   }, [pathname]);

@@ -12,6 +12,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
+import { uniqueSitemapEntries } from "../lib/sitemap-entries.ts";
 
 import nextConfig, { NOINDEX_ROUTE_PREFIXES } from "../next.config.ts";
 import {
@@ -42,6 +43,10 @@ const PUBLIC_PATHS = [
   "/offres",
   "/offres/pack-essentiel",
   "/services",
+  "/qualifications",
+  "/assistance-maintenance/particuliers",
+  "/assistance-maintenance/professionnels",
+  "/test-restauration-sauvegarde",
   "/vpn-ou-bureau-a-distance-que-choisir",
   "/tarifs",
   "/services/cloud-hebergement",
@@ -209,6 +214,16 @@ assert.deepEqual(
 
 // 6. Aucune URL du sitemap ne doit pointer vers une route en noindex.
 const sitemapSource = await read("app/sitemap.ts");
+const guideUrl = "https://zachary-it.fr/vpn-ou-bureau-a-distance-que-choisir";
+const dated = { url: guideUrl, lastModified: new Date("2026-10-10") };
+assert.deepEqual(uniqueSitemapEntries([
+  { url: guideUrl, priority: 0.7 },
+  { url: "https://zachary-it.fr/" },
+  dated,
+  { url: guideUrl, lastModified: new Date("2026-09-10") },
+]), [{ ...dated, priority: 0.7 }, { url: "https://zachary-it.fr/" }]);
+assert.match(sitemapSource, /uniqueSitemapEntries\(\[\s*\.\.\.staticEntries/);
+assert.match(sitemapSource, /!entry\.noIndex/);
 const sitemapPaths = [...sitemapSource.matchAll(/path:\s*"([^"]+)"/g)].map(
   (match) => match[1],
 );

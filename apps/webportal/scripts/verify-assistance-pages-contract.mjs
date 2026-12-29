@@ -28,6 +28,13 @@ for (const path of [
 ]) assert.ok(sitemap.includes(`path: "${path}"`), `Sitemap: ${path}`);
 assert.match(pages, /getBillingV2FormulesCatalog\(\)/);
 assert.match(pages, /assistanceDisplayPrice/);
+const audienceMetadata = await read("app/assistance-maintenance/[public]/page.tsx");
+for (const source of [pages, audienceMetadata]) {
+  assert.match(source, /buildPublicCommercialCatalog\(result\.data\)/);
+  assert.match(source, /assistanceOffersFor\(catalog\.services, audience\)/);
+}
+assert.match(audienceMetadata, /available \? \{\} : \{ robots: CONTENT_UNAVAILABLE_ROBOTS \}/);
+assert.doesNotMatch(audienceMetadata, /service\.code\.startsWith/);
 assert.match(offers, /item\.id === offer\.code && item\.selectable/);
 assert.ok(pages.indexOf('className={styles.whySubscribe}') < pages.indexOf('className={styles.choiceSection}'));
 assert.match(pages, /service\.directlyOrderable/);

@@ -4,6 +4,8 @@ import type { PublicCommercialService, PublicCommercialTier } from "@kermaria/sh
 import { getBillingV2FormulesCatalog } from "@/lib/internal-api";
 import { AnimatedPublicH1, LetterWave } from "@/components/AnimatedPublicH1";
 import { buildPublicCommercialCatalog } from "@/lib/public-commercial-catalog";
+import { PUBLIC_SITE_URL } from "@/lib/public-route-config";
+import { breadcrumbJsonLd, JsonLd } from "@/lib/seo";
 import {
   ASSISTANCE_AUDIENCES, assistanceCartHref, assistanceContactHref,
   assistanceDisplayPrice, assistanceOfferName, assistanceOffersFor,
@@ -120,6 +122,10 @@ export async function AssistanceAudiencePage({ audience }: { audience: Assistanc
   const catalog = buildPublicCommercialCatalog(result.data);
   const offers = assistanceOffersFor(catalog.services, audience);
   return <div className={styles.page}>
+    <JsonLd data={breadcrumbJsonLd(PUBLIC_SITE_URL, [
+      { name: "Assistance & maintenance", path: "/assistance-maintenance" },
+      { name: group.label, path: `/assistance-maintenance/${audience}` },
+    ])} />
     <nav aria-label="Fil d’Ariane" className={styles.breadcrumb}>
       <Link href="/">Accueil</Link><span aria-hidden="true">/</span>
       <Link href="/assistance-maintenance">Assistance &amp; maintenance</Link><span aria-hidden="true">/</span>
