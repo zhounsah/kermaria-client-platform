@@ -9,6 +9,7 @@ import { usePathname } from "next/navigation";
 import { BrandLogo } from "@/components/BrandLogo";
 import { BillingV2CartHeaderLink } from "@/components/BillingV2CartHeaderLink";
 import { SitePageFrame } from "@/components/SitePageFrame";
+import { QUALIFICATIONS_FOOTER_LINK } from "@/lib/public-site-editorial";
 import { SERVICE_CATEGORIES } from "@/lib/public-services";
 
 const publicHref = (pathname: string) => pathname;
@@ -66,6 +67,7 @@ const footerDiscoverLinks: readonly PublicFooterLink[] = [
   { href: publicHref("/diagnostic"), label: "Trouver ma solution" },
   { href: publicHref("/a-propos"), label: "À propos" },
   { href: publicHref("/infrastructure"), label: "Notre fonctionnement" },
+  QUALIFICATIONS_FOOTER_LINK,
 ];
 
 const footerLegalLinks: readonly PublicFooterLink[] = [

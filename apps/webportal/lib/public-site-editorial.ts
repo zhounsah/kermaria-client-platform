@@ -1,5 +1,10 @@
 import type { SitePageBlock, SitePageBlockItem, SitePageLayout } from "@kermaria/shared";
 
+export const QUALIFICATIONS_FOOTER_LINK = {
+  href: "/qualifications",
+  label: "Qualifications",
+} as const;
+
 /**
  * Les mises en page publiées avant la refonte restent en base. Cette projection
  * ne touche qu'aux libellés exacts du modèle initial ; un texte modifié dans
@@ -92,18 +97,30 @@ function itemWithCopy(item: SitePageBlockItem, pageKey: string): SitePageBlockIt
 
 function blockWithCopy(block: SitePageBlock, pageKey: string): SitePageBlock {
   if (pageKey !== "/" && pageKey !== "/footer" && pageKey !== "/contact") return block;
+  const title = copy(block.title);
+  const items = block.items
+    ?.filter((item) => !(pageKey === "/" && block.type === "services"
+      && item.title === "Une aide quand il faut"
+      && item.body === "Obtenez une réponse quand un outil bloque, et un suivi pour éviter que les problèmes s'accumulent."))
+    .map((item) => itemWithCopy(item, pageKey)) ?? null;
+  const isDiscoverColumn = pageKey === "/footer" && block.type === "footer_links"
+    && (block.id === "discover" || title === "Découvrir");
+  const addQualifications = isDiscoverColumn && !items?.some(
+    (item) => item.href?.replace(/\/$/, "") === QUALIFICATIONS_FOOTER_LINK.href,
+  );
   return {
     ...block,
-    title: copy(block.title),
+    title,
     body: copy(block.body),
     label: copy(block.label),
     href: pageKey === "/" && block.type === "hero" && block.label === "Trouver une solution"
       ? "/contact" : block.href,
-    items: block.items
-      ?.filter((item) => !(pageKey === "/" && block.type === "services"
-        && item.title === "Une aide quand il faut"
-        && item.body === "Obtenez une réponse quand un outil bloque, et un suivi pour éviter que les problèmes s'accumulent."))
-      .map((item) => itemWithCopy(item, pageKey)) ?? null,
+    items: addQualifications ? [...(items ?? []), {
+      title: QUALIFICATIONS_FOOTER_LINK.label,
+      href: QUALIFICATIONS_FOOTER_LINK.href,
+      body: null,
+      label: null,
+    }] : items,
   };
 }
 
